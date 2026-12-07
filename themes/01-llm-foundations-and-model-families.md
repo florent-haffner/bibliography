@@ -105,7 +105,7 @@ Review of the MoE architecture in large language models: theoretical foundations
 
 ### Panferov (2026): LLM Family Expansion via Distillation and Quantization
 
-Studies how to grow a model family cheaply. Smaller models are created by pre-training distillation from a large teacher's logits, which speeds up convergence and improves downstream quality with far fewer training tokens, and quantization then adds further low-cost variants. A practical recipe to offer several model sizes without pre-training each one from scratch.
+Validates pre-training distillation and quantization as a cheap way to extend an open model family to new sizes and hardware formats. Starting from the open-recipe Apertus 8B, the authors distill Apertus-v1.1 models of 0.5B, 1.5B and 4B parameters on 1.7T permissively licensed tokens, using the teacher's logits for faster convergence and better accuracy with far less compute. Quantization along the Pareto frontier of compression methods then fills the gaps between sizes at even lower cost.
 
 ## See also
 

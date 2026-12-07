@@ -115,7 +115,7 @@ Systematic literature review of RAG from 2018 to 2025, covering academic studies
 
 ### Wedge (2026): Reducing Hallucinations in Complex Question Answering using Simple Graph-based Retrieval-Augmented Generation
 
-Explores whether a lightweight graph structure with a simple retrieval strategy can reduce hallucinations in complex question answering over proprietary information, without costly fine-tuning or heavy GraphRAG pipelines. The long version details how the graph is built, how retrieval works over it, and an evaluation against standard vector-based RAG on complex questions.
+Complex questions that are multi-hop, multi-entity and cross-document are where RAG still hallucinates. The authors build an agentic system that combines vector search with graph query tools over a lightweight graph with a simple schema, built from a curated subset of English Wikipedia. On MoNaCo, a hard Wikipedia QA benchmark, the graph tools raise the precision and recall of factual correctness, halve the number of hallucinated answers and give the best fine-grained truthfulness score, for a modest increase in tokens.
 
 ## See also
 

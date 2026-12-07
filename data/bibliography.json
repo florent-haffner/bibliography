@@ -315,7 +315,7 @@
       "arxiv": "2605.29128",
       "doi": null,
       "url": null,
-      "summary": "Studies how to grow a model family cheaply. Smaller models are created by pre-training distillation from a large teacher's logits, which speeds up convergence and improves downstream quality with far fewer training tokens, and quantization then adds further low-cost variants. A practical recipe to offer several model sizes without pre-training each one from scratch.",
+      "summary": "Validates pre-training distillation and quantization as a cheap way to extend an open model family to new sizes and hardware formats. Starting from the open-recipe Apertus 8B, the authors distill Apertus-v1.1 models of 0.5B, 1.5B and 4B parameters on 1.7T permissively licensed tokens, using the teacher's logits for faster convergence and better accuracy with far less compute. Quantization along the Pareto frontier of compression methods then fills the gaps between sizes at even lower cost.",
       "file": "01 - LLM Foundations and Model Families/Panferov - 2026_LLM family expansion via distillation and quantization.pdf"
     },
     {
@@ -524,7 +524,7 @@
       "arxiv": "2606.05901",
       "doi": null,
       "url": null,
-      "summary": "Explores whether a lightweight graph structure with a simple retrieval strategy can reduce hallucinations in complex question answering over proprietary information, without costly fine-tuning or heavy GraphRAG pipelines. The long version details how the graph is built, how retrieval works over it, and an evaluation against standard vector-based RAG on complex questions.",
+      "summary": "Complex questions that are multi-hop, multi-entity and cross-document are where RAG still hallucinates. The authors build an agentic system that combines vector search with graph query tools over a lightweight graph with a simple schema, built from a curated subset of English Wikipedia. On MoNaCo, a hard Wikipedia QA benchmark, the graph tools raise the precision and recall of factual correctness, halve the number of hallucinated answers and give the best fine-grained truthfulness score, for a modest increase in tokens.",
       "file": "02 - RAG Retrieval and Embeddings/Wedge - 2026_Reducing Hallucinations in Complex Question Answering using Simple Graph-based Retrieval-Augmented Generation (long version).pdf"
     },
     {
@@ -942,7 +942,7 @@
       "arxiv": "2604.25850",
       "doi": null,
       "url": null,
-      "summary": "Harness engineering is still manual because the space of editable components is heterogeneous, trajectories bury the useful signal, and the effect of an edit is hard to attribute. Agentic Harness Engineering closes the loop with three observability pillars, starting with a file-level representation of every harness component so that changes stay explicit and revertible, and automatically evolves coding-agent harnesses that improve on benchmarks.",
+      "summary": "Automates coding-agent harness engineering with a closed loop built on three observability pillars: each editable component is a file, so edits are explicit and revertible; millions of trajectory tokens are distilled into a layered evidence corpus; and each edit comes with a prediction checked in the next round. Ten iterations lift Terminal-Bench 2 pass@1 from 69.7% to 77.0%, above Codex's human-designed harness (71.9%), and the evolved harness transfers to SWE-bench Verified and other model families; gains come from tools, middleware and memory rather than the prompt.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Lin - 2026_Agentic Harness Engineering- Observability-Driven Automatic Evolution of Coding-Agent Harnesses.pdf"
     },
     {
@@ -964,7 +964,7 @@
       "arxiv": "2606.09498",
       "doi": null,
       "url": null,
-      "summary": "Agent performance depends jointly on the base model and on its harness, and good harness design is model-specific, yet harnesses are still engineered by human experts, which scales poorly as models multiply. Self-Harness lets an LLM agent improve its own operating harness in an iterative loop, without human engineers or a stronger external agent, and reports consistent gains across models and agentic benchmarks.",
+      "summary": "Lets an LLM agent improve its own harness, without human engineers or a stronger external agent. The loop has three stages: weakness mining finds model-specific failure patterns in execution traces, harness proposal suggests small targeted edits, and proposal validation keeps an edit only after regression tests. Starting from a minimal harness, on Terminal-Bench 2.0, SWE-bench Verified and AppWorld with MiniMax M2.5, Qwen3.5-35B-A3B and GLM-5, all nine combinations improve on held-in and held-out tasks, by up to 132% relative.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Zhang - 2026_Self-Harness- Harnesses That Improve Themselves.pdf"
     },
     {
@@ -1261,7 +1261,7 @@
       "arxiv": "2605.21071",
       "doi": null,
       "url": null,
-      "summary": "Even legal-specific RAG systems still hallucinate at varying rates, and existing evaluation frameworks lack the granularity to show where things go wrong. This benchmark evaluates legal RAG at the level of individual claims in the generated answers, so that retrieval performance and generation performance can be analyzed separately and in detail.",
+      "summary": "Introduces ClaimRAG-LAW, a legal RAG benchmark in French and English that, unlike earlier English-only, expert-centered benchmarks, covers questions from both legal experts and non-experts with diverse, realistic question types. Answers are evaluated at the claim level, a claim being a minimal self-contained factual statement, which separates retrieval failures from generation failures. Applied to state-of-the-art legal RAG systems, it exposes limitations in retrieval, generation and claim-level grounding.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Das - 2026_Fine-grained Claim-level RAG Benchmark for Law.pdf"
     },
     {

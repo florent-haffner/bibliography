@@ -94,7 +94,7 @@ End-to-end benchmark and evaluation method for legal RAG: 4,876 passages from th
 
 ### Das (2026): Fine-grained Claim-level RAG Benchmark for Law
 
-Even legal-specific RAG systems still hallucinate at varying rates, and existing evaluation frameworks lack the granularity to show where things go wrong. This benchmark evaluates legal RAG at the level of individual claims in the generated answers, so that retrieval performance and generation performance can be analyzed separately and in detail.
+Introduces ClaimRAG-LAW, a legal RAG benchmark in French and English that, unlike earlier English-only, expert-centered benchmarks, covers questions from both legal experts and non-experts with diverse, realistic question types. Answers are evaluated at the claim level, a claim being a minimal self-contained factual statement, which separates retrieval failures from generation failures. Applied to state-of-the-art legal RAG systems, it exposes limitations in retrieval, generation and claim-level grounding.
 
 ## See also
 

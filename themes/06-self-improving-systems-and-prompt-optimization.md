@@ -61,7 +61,7 @@ An LLM system's performance depends on its harness, the code that decides what t
 
 ### Lin (2026): Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses
 
-Harness engineering is still manual because the space of editable components is heterogeneous, trajectories bury the useful signal, and the effect of an edit is hard to attribute. Agentic Harness Engineering closes the loop with three observability pillars, starting with a file-level representation of every harness component so that changes stay explicit and revertible, and automatically evolves coding-agent harnesses that improve on benchmarks.
+Automates coding-agent harness engineering with a closed loop built on three observability pillars: each editable component is a file, so edits are explicit and revertible; millions of trajectory tokens are distilled into a layered evidence corpus; and each edit comes with a prediction checked in the next round. Ten iterations lift Terminal-Bench 2 pass@1 from 69.7% to 77.0%, above Codex's human-designed harness (71.9%), and the evolved harness transfers to SWE-bench Verified and other model families; gains come from tools, middleware and memory rather than the prompt.
 
 ### Ye (2026): Meta Context Engineering via Agentic Skill Evolution
 
@@ -69,7 +69,7 @@ Current context engineering relies on manually crafted harnesses, such as fixed 
 
 ### Zhang (2026): Self-Harness: Harnesses That Improve Themselves
 
-Agent performance depends jointly on the base model and on its harness, and good harness design is model-specific, yet harnesses are still engineered by human experts, which scales poorly as models multiply. Self-Harness lets an LLM agent improve its own operating harness in an iterative loop, without human engineers or a stronger external agent, and reports consistent gains across models and agentic benchmarks.
+Lets an LLM agent improve its own harness, without human engineers or a stronger external agent. The loop has three stages: weakness mining finds model-specific failure patterns in execution traces, harness proposal suggests small targeted edits, and proposal validation keeps an edit only after regression tests. Starting from a minimal harness, on Terminal-Bench 2.0, SWE-bench Verified and AppWorld with MiniMax M2.5, Qwen3.5-35B-A3B and GLM-5, all nine combinations improve on held-in and held-out tasks, by up to 132% relative.
 
 ## See also
 
