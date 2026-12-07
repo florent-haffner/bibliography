@@ -139,7 +139,7 @@
       "arxiv": "1301.3781",
       "doi": null,
       "url": null,
-      "summary": "Word2vec: the CBOW and Skip-gram architectures learn high-quality word vectors at low compute cost.",
+      "summary": "Introduces two log-linear architectures, CBOW and Skip-gram, that learn continuous word vectors from very large corpora at a fraction of the cost of earlier neural language models. Vectors trained on 1.6 billion words in under a day capture syntactic and semantic regularities, measured with a new word-analogy test set. The ancestor of the dense embeddings used in retrieval.",
       "file": "01 - LLM Foundations and Model Families/Mikolov - 2013_Efficient Estimation Word Representation in Vector Space.pdf"
     },
     {
@@ -150,7 +150,7 @@
       "arxiv": "1706.03762",
       "doi": null,
       "url": null,
-      "summary": "Introduces the Transformer, built entirely on attention with no recurrence or convolution; better translation quality and far more parallelizable.",
+      "summary": "Proposes the Transformer, a sequence-to-sequence architecture that drops recurrence and convolutions and relies only on multi-head self-attention with positional encodings. On WMT 2014 English-German and English-French translation it sets new BLEU records while training much faster, because attention is fully parallelizable. This architecture underlies virtually every modern LLM.",
       "file": "01 - LLM Foundations and Model Families/Vaswani - 2017_Attention is all you need.pdf"
     },
     {
@@ -161,7 +161,7 @@
       "arxiv": "1810.04805",
       "doi": null,
       "url": null,
-      "summary": "BERT: deep bidirectional pre-training (masked LM and next-sentence prediction), then fine-tuning with a single output layer; state of the art on GLUE and SQuAD.",
+      "summary": "Pre-trains a deep bidirectional Transformer encoder on unlabeled text with two objectives: masked language modeling and next-sentence prediction. The pre-trained model is then fine-tuned with a single extra output layer for each downstream task. BERT set new state-of-the-art results on eleven NLP benchmarks, including GLUE and SQuAD, and made pre-train-then-fine-tune the default recipe.",
       "file": "01 - LLM Foundations and Model Families/Devlin - 2018_BERT - Pre-training Deep Bidirectional Transformers for Language Understanding.pdf"
     },
     {
@@ -172,7 +172,7 @@
       "arxiv": null,
       "doi": null,
       "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
-      "summary": "GPT-1: unsupervised generative pre-training of a Transformer decoder, followed by task-specific discriminative fine-tuning.",
+      "summary": "Shows that generative pre-training of a Transformer decoder on a large unlabeled corpus, followed by discriminative fine-tuning with task-aware input transformations, transfers well to language understanding. With minimal architecture changes it improves the state of the art on 9 of 12 tasks (entailment, QA, semantic similarity, classification). The first model of the GPT line.",
       "file": "01 - LLM Foundations and Model Families/Radford - 2018_GPT - Improving Language Understanding by Generative Pre-training.pdf"
     },
     {
@@ -183,7 +183,7 @@
       "arxiv": "2001.08361",
       "doi": null,
       "url": null,
-      "summary": "Loss follows a power law in model size, data and compute; larger models are more sample-efficient.",
+      "summary": "Measures how the cross-entropy loss of Transformer language models depends on parameters, dataset size and training compute: each follows a power law over more than seven orders of magnitude, while width or depth matter little. Simple equations predict overfitting and training speed and give the compute-optimal allocation, which favors very large models trained on comparatively modest data and stopped before convergence.",
       "file": "01 - LLM Foundations and Model Families/Kaplan - 2020_Scaling Laws for Neural Language Models.pdf"
     },
     {
@@ -194,7 +194,7 @@
       "arxiv": "2104.10350",
       "doi": null,
       "url": null,
-      "summary": "Energy and carbon footprint of T5, Meena, GShard, Switch and GPT-3; sparse models, datacenter and hardware choices cut CO2e by 100 to 1,000 times.",
+      "summary": "Estimates the energy use and carbon footprint of training T5, Meena, GShard, Switch Transformer and GPT-3, and corrects earlier estimates for neural architecture search. Large but sparsely activated models, efficient datacenters, ML accelerators and low-carbon grid locations can together cut emissions by roughly 100 to 1,000 times. The authors call for reporting energy and CO2e as a standard metric.",
       "file": "01 - LLM Foundations and Model Families/Patterson - 2021_Carbon Emissions and Large Neural Network Training.pdf"
     },
     {
@@ -205,7 +205,7 @@
       "arxiv": "2112.11446",
       "doi": null,
       "url": null,
-      "summary": "Gopher (280B, DeepMind): effect of scale across 152 tasks, large gains in knowledge and smaller ones in reasoning; analysis of toxicity and bias.",
+      "summary": "DeepMind trains a family of Transformer models up to 280B parameters (Gopher) and evaluates them on 152 tasks. Scale brings large gains in reading comprehension, fact-checking and toxic-language identification, but much smaller ones in logical and mathematical reasoning. The report also analyzes the training data, toxicity and bias, and discusses the safety of language models.",
       "file": "01 - LLM Foundations and Model Families/Rae - 2021_Scaling Language Models- Methods, Analysis & Insights from Training Gopher.pdf"
     },
     {
@@ -216,7 +216,7 @@
       "arxiv": "2307.09288",
       "doi": null,
       "url": null,
-      "summary": "Llama 2 (7B to 70B) and Llama 2-Chat: pre-training, SFT and RLHF with a focus on safety; competitive open models.",
+      "summary": "Meta releases pre-trained and chat-tuned models from 7B to 70B parameters. Llama 2-Chat is aligned through supervised fine-tuning and RLHF with separate helpfulness and safety reward models. It outperforms open chat models on most benchmarks and, in human evaluations of helpfulness and safety, comes close to closed models; the paper documents its safety work in detail.",
       "file": "01 - LLM Foundations and Model Families/Touvron - 2023_Llama 2- Open Foundation and Fine-Tuned Chat Models.pdf"
     },
     {
@@ -227,7 +227,7 @@
       "arxiv": "2407.06204",
       "doi": null,
       "url": null,
-      "summary": "Survey of Mixture-of-Experts: algorithm design (gating, experts), systems and applications, with a full taxonomy.",
+      "summary": "Systematic survey of Mixture-of-Experts in LLMs. Its taxonomy covers algorithm design (gating functions, expert networks, routing and training strategies), system design (computation, communication and storage for distributed training and inference) and applications. A useful map of the design choices behind sparse models such as Mixtral, DeepSeek-MoE or Qwen3-MoE.",
       "file": "01 - LLM Foundations and Model Families/Cai - 2024_A Survey in Mixture of Experts.pdf"
     },
     {
@@ -238,7 +238,7 @@
       "arxiv": "2401.04088",
       "doi": null,
       "url": null,
-      "summary": "Mixtral 8x7B: sparse MoE routing each token to 2 of 8 experts (47B parameters, 13B active); matches or beats Llama 2 70B.",
+      "summary": "Mixtral 8x7B keeps Mistral 7B's architecture but replaces each feed-forward block with 8 experts; a router selects 2 experts per token at every layer. Each token thus has access to 47B parameters while only 13B are active at inference. Trained with a 32k context, it matches or beats Llama 2 70B and GPT-3.5 on most benchmarks, especially math, code and multilingual tasks.",
       "file": "01 - LLM Foundations and Model Families/Jiang - 2024_Mixtral of Experts.pdf"
     },
     {
@@ -249,7 +249,7 @@
       "arxiv": "2510.12178",
       "doi": null,
       "url": null,
-      "summary": "Review of LLaMA 1 to 4 (MoE, multimodal) and of the PEFT methods applied to them (LoRA, QLoRA, adapters, etc.).",
+      "summary": "Survey of Meta's LLaMA family from LLaMA 1 to LLaMA 4, from 7B up to 288B parameters, including Mixture-of-Experts and natively multimodal variants, with their architectures and performance. It then reviews parameter-efficient fine-tuning methods applied to LLaMA, such as LoRA and QLoRA, comparing their mechanisms, costs and use cases, and closes with open challenges.",
       "file": "01 - LLM Foundations and Model Families/Abdulla - 2025_Llama evolution and fine-tuning.pdf"
     },
     {
@@ -260,7 +260,7 @@
       "arxiv": "2512.24695",
       "doi": null,
       "url": null,
-      "summary": "Nested Learning: a model seen as a set of nested, multi-level optimization problems; directions for continual learning and memory (HOPE architecture).",
+      "summary": "Proposes Nested Learning, a paradigm that views a model as a set of nested, multi-level optimization problems, each with its own context flow and update frequency. Under this lens, optimizers such as Adam act as associative memories that compress gradients, and in-context learning emerges from compressing context. The authors derive deep optimizers, a continuum memory system and a self-modifying architecture (HOPE) with promising results on language modeling, continual learning and long-context reasoning.",
       "file": "01 - LLM Foundations and Model Families/Behrouz - 2025_Nested Learning - Illusion of deep learning architectures.pdf"
     },
     {
@@ -271,7 +271,7 @@
       "arxiv": "2501.12948",
       "doi": null,
       "url": null,
-      "summary": "Reasoning emerges from pure RL (GRPO) without annotated traces (R1-Zero), followed by a multi-stage pipeline and distillation into small models.",
+      "summary": "Shows that reasoning can be incentivized by large-scale reinforcement learning without human-annotated reasoning traces: DeepSeek-R1-Zero, trained with GRPO on verifiable rewards, develops self-verification and long chains of thought. DeepSeek-R1 adds a small cold-start dataset and multi-stage training to improve readability, reaching performance comparable to OpenAI o1 on math and code; its reasoning is then distilled into smaller dense models.",
       "file": "01 - LLM Foundations and Model Families/DeepSeek-AI - 2025_DeepSeek-R1- Incentivizing Reasoning Capability in LLMs via RL.pdf"
     },
     {
@@ -282,7 +282,7 @@
       "arxiv": "2509.14233",
       "doi": null,
       "url": null,
-      "summary": "Apertus: fully open Swiss LLMs (8B and 70B) built for compliance (retroactive opt-out respect, personal data filtering), covering over 1,800 languages.",
+      "summary": "Technical report of Apertus, fully open LLMs (8B and 70B) from the Swiss AI initiative, designed around data compliance and multilinguality. Pre-training uses only openly available data, retroactively respects robots.txt opt-outs and filters personal and toxic content, with a Goldfish objective to limit verbatim memorization. Trained on 15T tokens covering over 1,800 languages, the models ship with weights, data recipes and code.",
       "file": "01 - LLM Foundations and Model Families/Project Apertus - 2025_Apertus - Democratizing Open and Compliant LLMs for Global Language Environments.pdf"
     },
     {
@@ -293,7 +293,7 @@
       "arxiv": "2505.09388",
       "doi": null,
       "url": null,
-      "summary": "Qwen3 (0.6B to 235B, dense and MoE): unified thinking and non-thinking modes with a thinking budget; 119 languages.",
+      "summary": "Technical report of Qwen3, dense and MoE models from 0.6B to 235B parameters. A single model integrates a thinking mode for multi-step reasoning and a non-thinking mode for fast answers, with a thinking budget to trade latency for quality. Knowledge from the flagship models is distilled into the small ones, and language coverage grows from 29 to 119 languages and dialects.",
       "file": "01 - LLM Foundations and Model Families/Qwen Team - 2025_Qwen3 Technical Report.pdf"
     },
     {
@@ -304,7 +304,7 @@
       "arxiv": "2507.11181",
       "doi": null,
       "url": null,
-      "summary": "Review of MoE in LLMs: gating and routing, hierarchical and sparse configurations, multimodal use, deployments and open challenges.",
+      "summary": "Review of the MoE architecture in large language models: theoretical foundations, expert gating and routing, hierarchical and sparse configurations, meta-learning, multimodal and multitask settings, and real-world deployments. It summarizes the benefits (more capacity at little extra compute, specialization) and the open problems: expert diversity, load balancing, calibration and inference efficiency.",
       "file": "01 - LLM Foundations and Model Families/Zhang - 2025_Mixture of Experts in LLMs.pdf"
     },
     {
@@ -315,7 +315,7 @@
       "arxiv": "2605.29128",
       "doi": null,
       "url": null,
-      "summary": "Expands a model family through pre-training distillation (teacher logits) and quantization, cutting the cost of new model sizes.",
+      "summary": "Studies how to grow a model family cheaply. Smaller models are created by pre-training distillation from a large teacher's logits, which speeds up convergence and improves downstream quality with far fewer training tokens, and quantization then adds further low-cost variants. A practical recipe to offer several model sizes without pre-training each one from scratch.",
       "file": "01 - LLM Foundations and Model Families/Panferov - 2026_LLM family expansion via distillation and quantization.pdf"
     },
     {
@@ -326,7 +326,7 @@
       "arxiv": "2005.11401",
       "doi": null,
       "url": null,
-      "summary": "The founding RAG paper: a seq2seq generator with non-parametric memory (Wikipedia index, DPR), in RAG-Sequence and RAG-Token variants.",
+      "summary": "Combines a pre-trained seq2seq generator (BART) with a non-parametric memory, a dense vector index of Wikipedia queried by a neural retriever (DPR), trained end to end. Two variants condition on the same passages for the whole output (RAG-Sequence) or on different passages per token (RAG-Token). RAG sets the state of the art on three open-domain QA tasks and generates more specific and factual text than a parametric-only model.",
       "file": "02 - RAG Retrieval and Embeddings/Lewis - 2020_Retrieval-Augmented Generation RAG for Knowledge-Intensive NLP tasks.pdf"
     },
     {
@@ -337,7 +337,7 @@
       "arxiv": "2212.10496",
       "doi": null,
       "url": null,
-      "summary": "HyDE: generate a hypothetical document with an LLM and encode it for zero-shot dense retrieval without relevance labels.",
+      "summary": "Zero-shot dense retrieval is hard without relevance labels. HyDE first asks an instruction-following LLM to write a hypothetical document answering the query, then encodes it with an unsupervised contrastive encoder and retrieves real documents close to that embedding. The fake document captures relevance patterns while the encoder filters out its false details. HyDE beats unsupervised baselines and rivals fine-tuned retrievers across tasks and languages.",
       "file": "02 - RAG Retrieval and Embeddings/Gao - 2022_Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
     },
     {
@@ -348,7 +348,7 @@
       "arxiv": "2310.11511",
       "doi": null,
       "url": null,
-      "summary": "Self-RAG: the model decides when to retrieve and critiques its own generations through reflection tokens.",
+      "summary": "Trains a single language model to retrieve on demand and to critique its own output with special reflection tokens: whether retrieval is needed, whether a passage is relevant, whether the answer is supported and how useful it is. At inference these tokens make the model controllable. Self-RAG outperforms ChatGPT and retrieval-augmented Llama 2 on open-domain QA, reasoning and fact verification, with better citation accuracy.",
       "file": "02 - RAG Retrieval and Embeddings/Asai - 2023_Self-RAG_ Learning to Retrieve, Generate, and Critique through Self-Reflection.pdf"
     },
     {
@@ -359,7 +359,7 @@
       "arxiv": "2312.10997",
       "doi": null,
       "url": null,
-      "summary": "Reference survey: naive, advanced and modular paradigms; retrieval, generation and augmentation; evaluation.",
+      "summary": "Widely cited survey that organizes RAG into three paradigms: naive, advanced and modular. It reviews the retrieval, generation and augmentation components and the techniques used in each (query rewriting, chunking, reranking, iterative and adaptive retrieval), then evaluation frameworks and benchmarks. It ends with open challenges such as robustness, long context and multimodal RAG.",
       "file": "02 - RAG Retrieval and Embeddings/Gao - 2023_RAG for LLMs A Survey.pdf"
     },
     {
@@ -370,7 +370,7 @@
       "arxiv": "2408.09869",
       "doi": null,
       "url": null,
-      "summary": "Docling: an open-source (MIT) PDF conversion package with layout analysis (DocLayNet) and table structure recognition (TableFormer).",
+      "summary": "Technical report of Docling, an MIT-licensed open-source package that converts PDF documents into structured, machine-readable formats such as Markdown and JSON. It relies on specialized AI models for layout analysis (trained on DocLayNet) and table structure recognition (TableFormer), and runs efficiently on commodity hardware. Its modular code makes it easy to extend, and it is widely used for RAG ingestion.",
       "file": "02 - RAG Retrieval and Embeddings/Auer - 2024_Docling Technical Report.pdf"
     },
     {
@@ -381,7 +381,7 @@
       "arxiv": "2406.01607",
       "doi": null,
       "url": null,
-      "summary": "Review of the top-ranked universal text embeddings on MTEB: data, LLM backbones, training methods.",
+      "summary": "Reviews the top-performing universal text embedding models on the MTEB benchmark. It attributes recent progress to more, better and more diverse training data, LLM-generated synthetic data and LLMs used as backbones, and compares the training strategies and architectures of leading models. It also discusses the limits of current embeddings and of MTEB itself.",
       "file": "02 - RAG Retrieval and Embeddings/Cao - 2024_Recent advances in text embedding - A Comprehensive Review of Top-Performing Methods.pdf"
     },
     {
@@ -392,7 +392,7 @@
       "arxiv": "2402.03216",
       "doi": null,
       "url": null,
-      "summary": "BGE-M3: a single model for dense, sparse and multi-vector retrieval, over 100 languages, up to 8,192 tokens; self-distillation.",
+      "summary": "BGE-M3 is a single embedding model that supports over 100 languages, inputs from sentences up to 8,192 tokens, and three retrieval functions at once: dense, sparse (lexical) and multi-vector. It is trained with self-knowledge distillation, where the relevance scores of the three functions are combined into a teacher signal, plus efficient batching for long inputs. It sets new results on multilingual, cross-lingual and long-document retrieval.",
       "file": "02 - RAG Retrieval and Embeddings/Chen - 2024_M3-Embedding- Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation.pdf"
     },
     {
@@ -403,7 +403,7 @@
       "arxiv": "2407.21059",
       "doi": null,
       "url": null,
-      "summary": "Modular RAG: breaks RAG into reconfigurable modules and operators and describes flow patterns (linear, conditional, branching, looping).",
+      "summary": "Argues that the retrieve-then-generate pipeline no longer describes recent RAG systems and proposes Modular RAG: a three-level structure of modules, sub-modules and operators that can be reconfigured like LEGO bricks. It identifies the main flow patterns (linear, conditional, branching, looping) and maps existing methods onto them, giving a shared vocabulary to design and compare RAG systems.",
       "file": "02 - RAG Retrieval and Embeddings/Gao - 2024_Modular RAG_ Transforming RAG Systems into LEGO-like Reconfigurable Frameworks.pdf"
     },
     {
@@ -414,7 +414,7 @@
       "arxiv": "2401.15884",
       "doi": null,
       "url": null,
-      "summary": "CRAG: a lightweight evaluator grades retrieved documents and triggers correction, web search or decompose-then-recompose.",
+      "summary": "Addresses what happens when retrieval goes wrong. A lightweight retrieval evaluator scores the documents returned for a query and triggers one of three actions: keep them after refinement, discard them and fall back on web search, or combine both. A decompose-then-recompose step filters out irrelevant content. CRAG is plug-and-play and improves several RAG approaches on short- and long-form generation tasks.",
       "file": "02 - RAG Retrieval and Embeddings/Yan - 2024_Corrective Retrieval Augmented Generation.pdf"
     },
     {
@@ -425,7 +425,7 @@
       "arxiv": "2411.00689",
       "doi": null,
       "url": null,
-      "summary": "MSPR: multi-source adaptive RAG that reasons about when and what to retrieve and which source to use.",
+      "summary": "Adaptive RAG systems struggle to choose among several retrieval sources. MSPR combines a reasoning agent that decides when and what to retrieve with preference-driven retrieval that picks the right source (for example a local corpus before the web), plus a corrective step that checks answer quality before stopping. It outperforms adaptive RAG baselines on multi-source QA benchmarks.",
       "file": "02 - RAG Retrieval and Embeddings/Zhao - 2024_Towards Multi-Source Retrieval-Augmented Generation via Synergizing Reasoning and Preference-Driven Retrieval.pdf"
     },
     {
@@ -436,7 +436,7 @@
       "arxiv": "2510.12323",
       "doi": null,
       "url": null,
-      "summary": "A unified multimodal RAG framework (text, images, tables, equations) with a dual knowledge graph.",
+      "summary": "Real knowledge bases mix text, images, tables and equations, yet most RAG frameworks only handle text. RAG-Anything treats each element as an interconnected knowledge entity and builds a dual graph that captures both cross-modal relations and textual semantics, then retrieves with hybrid structural and semantic matching. It performs especially well on long, complex multimodal documents.",
       "file": "02 - RAG Retrieval and Embeddings/Guo - 2025_RAG-Anything_ All-in-One RAG Framework.pdf"
     },
     {
@@ -447,7 +447,7 @@
       "arxiv": "2507.09477",
       "doi": null,
       "url": null,
-      "summary": "Survey linking RAG and reasoning: reasoning-enhanced RAG, RAG-enhanced reasoning, and synergized agentic systems.",
+      "summary": "Survey that unifies retrieval and reasoning. It first shows how advanced reasoning improves each stage of RAG (reasoning-enhanced RAG), then how retrieved knowledge supplies missing premises for complex inference (RAG-enhanced reasoning), and finally highlights synergized frameworks in which agentic LLMs iteratively interleave search and reasoning, as in deep research systems. Includes datasets, open-source implementations and future directions.",
       "file": "02 - RAG Retrieval and Embeddings/Li - 2025_Towards Agentic RAG with Deep Reasoning.pdf"
     },
     {
@@ -458,7 +458,7 @@
       "arxiv": "2506.05925",
       "doi": null,
       "url": null,
-      "summary": "Open-source framework for teachers using small local LLMs (3B to 7B) that combines RAG and CAG to create and assess content.",
+      "summary": "Presents an open-source framework that lets educators use small (3B to 7B parameter), locally deployed LLMs to create teaching material and assess students, avoiding the cost, privacy and control issues of cloud systems. It combines retrieval-augmented generation with cache-augmented generation over course documents, and its evaluation suggests that well-grounded small local models can give useful support to teachers.",
       "file": "02 - RAG Retrieval and Embeddings/Reza - 2025_Small Models, Big Support_ A Local LLM Framework for Educator-Centric Content Creation and Assessment with RAG and CAG.pdf"
     },
     {
@@ -469,7 +469,7 @@
       "arxiv": "2501.09136",
       "doi": null,
       "url": null,
-      "summary": "Survey of agentic RAG: autonomous agents (planning, reflection, tools, multi-agent) built into the RAG pipeline; taxonomy.",
+      "summary": "Survey of agentic RAG, where autonomous agents are embedded in the RAG pipeline and use planning, reflection, tool use and multi-agent collaboration to adapt retrieval to the task. It proposes a taxonomy of architectures (single-agent, multi-agent, hierarchical, corrective, adaptive, graph-based) and reviews applications in healthcare, finance and education, together with open challenges.",
       "file": "02 - RAG Retrieval and Embeddings/Singh - 2025_Agentic Retrieval-Augmented Generation_ A Survey on Agentic RAG.pdf"
     },
     {
@@ -480,7 +480,7 @@
       "arxiv": "2508.03553",
       "doi": null,
       "url": null,
-      "summary": "MultiRAG: multi-source knowledge graphs and source reliability estimation to limit hallucinations caused by conflicts.",
+      "summary": "Shows that adding retrieval sources can increase hallucinations, because multi-source data is sparse and sources contradict each other. MultiRAG builds multi-source line graphs to aggregate logical relations across knowledge sources, and a multi-level confidence computation to filter out unreliable sources and inconsistent information. It reduces hallucinations on multi-domain and multi-hop QA benchmarks.",
       "file": "02 - RAG Retrieval and Embeddings/Wu - 2025_MultiRAG_ A Knowledge-guided Framework for Mitigating Hallucination in Multi-source Retrieval Augmented Generation.pdf"
     },
     {
@@ -491,7 +491,7 @@
       "arxiv": "2506.05176",
       "doi": null,
       "url": null,
-      "summary": "Qwen3 Embedding and Reranker series: multi-stage training, LLM-generated synthetic data, model merging; top of multilingual MTEB.",
+      "summary": "Embedding and reranking models built on Qwen3 foundation models, in 0.6B, 4B and 8B sizes. Training combines large-scale weakly supervised pre-training on synthetic pairs generated by Qwen3 itself, supervised fine-tuning on high-quality data, and model merging for robustness. The series ranks at the top of the multilingual MTEB leaderboard and is released under Apache 2.0.",
       "file": "02 - RAG Retrieval and Embeddings/Zhang - 2025_Qwen3 Embedding_ Advancing Text Embedding and Reranking Through Foundation Models.pdf"
     },
     {
@@ -502,7 +502,7 @@
       "arxiv": "2611.37727",
       "doi": null,
       "url": null,
-      "summary": "Granite Docling V2 (500M and 2B): compact VLMs that turn a page into DocLang, a structured representation (type, position, reading order).",
+      "summary": "Presents Granite Docling V2, two compact vision-language models (500M and 2B) built on the principle that a document representation should preserve its structure as well as its text. Each model converts a page image directly into DocLang, a markup in which every element carries its type, its position on the page and its place in the reading order, from headings to tables and formulas. Designed for document conversion pipelines such as Docling.",
       "file": "02 - RAG Retrieval and Embeddings/Nassar - 2026_Granite Docling V2- Technical Report.pdf"
     },
     {
@@ -513,7 +513,7 @@
       "arxiv": "2601.05264",
       "doi": null,
       "url": null,
-      "summary": "Engineering-oriented systematic review (2018 to 2025): RAG architectures, retrieval strategies, fusion and orchestration; a practical guide.",
+      "summary": "Systematic literature review of RAG from 2018 to 2025, covering academic studies, industrial applications and real deployments. It compares fusion mechanisms, retrieval strategies and orchestration approaches with quantitative assessments, and adds a trust perspective (security, privacy, governance, evaluation). Written as a practical guide for engineers building production RAG stacks.",
       "file": "02 - RAG Retrieval and Embeddings/Wampler - 2026_Engineering the RAG Stack.pdf"
     },
     {
@@ -524,7 +524,7 @@
       "arxiv": "2606.05901",
       "doi": null,
       "url": null,
-      "summary": "A simple, lightweight graph-based RAG to reduce hallucinations in complex QA.",
+      "summary": "Explores whether a lightweight graph structure with a simple retrieval strategy can reduce hallucinations in complex question answering over proprietary information, without costly fine-tuning or heavy GraphRAG pipelines. The long version details how the graph is built, how retrieval works over it, and an evaluation against standard vector-based RAG on complex questions.",
       "file": "02 - RAG Retrieval and Embeddings/Wedge - 2026_Reducing Hallucinations in Complex Question Answering using Simple Graph-based Retrieval-Augmented Generation (long version).pdf"
     },
     {
@@ -535,7 +535,7 @@
       "arxiv": "2309.11495",
       "doi": null,
       "url": null,
-      "summary": "Chain-of-Verification: draft, plan verification questions, answer them independently, then write the final answer; fewer hallucinations.",
+      "summary": "Chain-of-Verification lets a model deliberate on its own answer: it drafts a response, plans verification questions to fact-check it, answers those questions independently so the draft does not bias them, then writes a final verified response. CoVe reduces hallucinations on list-based questions from Wikidata, closed-book multi-span QA and long-form text generation.",
       "file": "03 - Hallucination and Reliability/Dhuliawala - 2023_Chain of Verification reduces hallucination.pdf"
     },
     {
@@ -546,7 +546,7 @@
       "arxiv": "2311.05232",
       "doi": "10.1145/3703155",
       "url": null,
-      "summary": "Reference survey: taxonomy (factuality vs. faithfulness), causes (data, training, inference), detection, benchmarks and mitigation.",
+      "summary": "Comprehensive survey of LLM hallucination. Its taxonomy separates factuality hallucinations (conflicts with world knowledge) from faithfulness hallucinations (inconsistency with the instruction or the context), analyzes their causes across data, training and inference, and reviews detection methods, benchmarks and mitigation strategies. It also discusses the limits of retrieval-augmented LLMs against hallucination and lists open questions.",
       "file": "03 - Hallucination and Reliability/Huang - 2023_A Survey on Hallucination in Large Language Models - Principles, Taxonomy, Challenges, and Open Questions.pdf"
     },
     {
@@ -557,7 +557,7 @@
       "arxiv": null,
       "doi": "10.3386/w34965",
       "url": null,
-      "summary": "Inner confidence based on the entropy of token probabilities: more confident predictions are more accurate (finance case study).",
+      "summary": "Builds an entropy-based measure of prediction uncertainty, called inner confidence, from the conditional token probabilities of autoregressive LLMs. In financial news classification, high-confidence predictions are systematically more accurate, and long-short portfolios built on them reach a Sharpe ratio about 20% higher than the benchmark, whereas the model's self-declared confidence shows decoding biases and brings no comparable gain.",
       "file": "03 - Hallucination and Reliability/Chen - 2024_Uncertainty Quantification for LLMs via conditional probabilities.pdf"
     },
     {
@@ -568,7 +568,7 @@
       "arxiv": "2402.10412",
       "doi": null,
       "url": null,
-      "summary": "FEWL: measures hallucinations without gold answers by weighting several reference LLMs; ways to reduce them.",
+      "summary": "Existing hallucination metrics need gold-standard reference answers, which are costly and error-prone. FEWL (Factualness Evaluations via Weighting LLMs) instead uses several off-the-shelf LLMs as reference answerers and weights them by their estimated expertise on each question. The authors give theoretical guarantees, show that FEWL tracks hallucination reliably, and use it to reduce hallucinations through in-context learning and fine-tuning.",
       "file": "03 - Hallucination and Reliability/Wei - 2024_Measuring and Reducing LLM Hallucination without Gold-Standard Answers.pdf"
     },
     {
@@ -579,7 +579,7 @@
       "arxiv": "2510.24476",
       "doi": null,
       "url": null,
-      "summary": "Application-oriented survey: how RAG and reasoning, alone or combined in agentic systems, mitigate hallucinations.",
+      "summary": "Takes an application-oriented view of hallucination mitigation through capability enhancement. It analyzes how retrieval-augmented generation (knowledge enhancement) and reasoning enhancement each reduce hallucinations, how they combine inside agentic systems, and the trade-off between creativity and reliability this implies. It ends with a taxonomy of methods and evaluation practices for real-world deployments.",
       "file": "03 - Hallucination and Reliability/Li - 2025_Mitigating Hallucination in LLMs _ An Application-Oriented Survey on RAG, Reasoning, and Agentic Systems.pdf"
     },
     {
@@ -590,7 +590,7 @@
       "arxiv": "2505.04847",
       "doi": null,
       "url": null,
-      "summary": "Vectara's hallucination leaderboard (HHEM) for faithfulness in summarization and RAG; its limits and a new evolving leaderboard.",
+      "summary": "Measures how often LLMs introduce unsupported information or contradictions when summarizing documents, a proxy for faithfulness in RAG. It presents Vectara's hallucination leaderboard based on the HHEM detector, discusses its limitations (judge reliability, saturation, data coverage), and introduces an evolving leaderboard with new, harder test data so the measure stays relevant as models improve.",
       "file": "03 - Hallucination and Reliability/Tamber - 2025_Benchmarking LLM Faithfulness in RAG with Evolving Leaderboards.pdf"
     },
     {
@@ -601,7 +601,7 @@
       "arxiv": "2604.15574",
       "doi": null,
       "url": null,
-      "summary": "SFT on new facts increases hallucinations; self-distillation-regularized SFT limits knowledge degradation.",
+      "summary": "Supervised fine-tuning on new factual information is a key source of hallucinations, because it degrades knowledge acquired during pre-training. Treating this as a continual-learning problem, the authors propose a self-distillation-based SFT that regularizes the model's output distribution to preserve existing knowledge while it learns new facts, and show that it reduces hallucinations compared with standard SFT.",
       "file": "03 - Hallucination and Reliability/Kaplan - 2026_Why Fine-Tuning Encourages Hallucinations and How to Fix It.pdf"
     },
     {
@@ -612,7 +612,7 @@
       "arxiv": "1706.03741",
       "doi": null,
       "url": null,
-      "summary": "RL from human preferences between pairs of trajectory segments: a learned reward model, with feedback on less than 1% of interactions (Atari, MuJoCo).",
+      "summary": "Defines RL goals through non-expert human preferences between pairs of short trajectory segments. A reward model is fitted to these comparisons and used to train the agent, which solves Atari games and simulated robot locomotion without access to the true reward, with feedback on less than 1% of its interactions. It can also learn novel behaviors such as backflips: the founding paper of RLHF.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Christiano - 2017_Deep Reinforcement Learning from Human Preferences.pdf"
     },
     {
@@ -623,7 +623,7 @@
       "arxiv": "2009.01325",
       "doi": null,
       "url": null,
-      "summary": "RLHF for summarization: a reward model trained on human comparisons, then PPO; outperforms the reference summaries.",
+      "summary": "Shows that optimizing for human preferences beats training on reference summaries and evaluating with ROUGE. The authors collect a large dataset of human comparisons between summaries, train a reward model to predict the preferred one, and fine-tune the summarization policy against it with PPO. The resulting models outperform the human reference summaries on Reddit TL;DR and transfer to news articles.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Stiennon - 2020_Learning to summarize from human feedback.pdf"
     },
     {
@@ -634,7 +634,7 @@
       "arxiv": "2106.09685",
       "doi": null,
       "url": null,
-      "summary": "LoRA: frozen pre-trained weights plus trainable low-rank matrices; up to 10,000 times fewer trainable parameters.",
+      "summary": "Full fine-tuning of very large models is expensive to train and to deploy once per task. LoRA freezes the pre-trained weights and injects trainable low-rank decomposition matrices into each Transformer layer. On GPT-3 175B it reduces trainable parameters by 10,000 times and GPU memory by 3 times, adds no inference latency once merged, and matches or exceeds full fine-tuning quality.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Hu - 2021_LoRA - Low-Rank adaptation of LLM.pdf"
     },
     {
@@ -645,7 +645,7 @@
       "arxiv": "2312.14925",
       "doi": null,
       "url": null,
-      "summary": "Comprehensive RLHF survey: feedback types, reward modeling, policy optimization, theory and applications.",
+      "summary": "Survey of RLHF as a variant of RL that learns from human feedback instead of an engineered reward. It covers feedback types (comparisons, ratings, corrections, language), active query selection, reward model learning, policy optimization, theoretical results and applications beyond LLMs, such as robotics and games, and positions RLHF relative to preference-based RL and human-computer interaction.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Kaufmann - 2023_A Survey of Reinforcement Learning from Human Feedback.pdf"
     },
     {
@@ -656,7 +656,7 @@
       "arxiv": "2405.11143",
       "doi": null,
       "url": null,
-      "summary": "OpenRLHF: an open-source RLHF and RLVR framework (Ray, vLLM, DeepSpeed), simple and scalable.",
+      "summary": "Open-source framework for RLHF and RLVR built on Ray, vLLM, DeepSpeed and Hugging Face Transformers. It schedules models across GPUs, speeds up generation, the main bottleneck when training long chains of thought, with vLLM, and supports PPO, GRPO, REINFORCE++, DPO and other algorithms. It aims to be easy for newcomers while scaling to large models faster than comparable frameworks.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Hu - 2024_OpenRLHF- An Easy-to-use, Scalable and High-performance RLHF Framework.pdf"
     },
     {
@@ -667,7 +667,7 @@
       "arxiv": "2408.13296",
       "doi": null,
       "url": null,
-      "summary": "Technical guide to LLM fine-tuning: a seven-stage pipeline, PEFT, data, evaluation and deployment.",
+      "summary": "Technical report on fine-tuning LLMs, from history to practice. It distinguishes supervised, unsupervised and instruction-based fine-tuning and lays out a seven-stage pipeline: data preparation, model initialization, training setup, fine-tuning techniques (including PEFT methods such as LoRA and QLoRA), evaluation, deployment and monitoring. It also covers preference alignment, mixture of experts, multimodal models and open challenges.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Parthasarathy - 2024_Ultimate Guide to Fine-Tuning LLMs.pdf"
     },
     {
@@ -678,7 +678,7 @@
       "arxiv": "2405.16420",
       "doi": null,
       "url": null,
-      "summary": "M-RAG: a partitioned memory base and multi-agent RL to select the partition and refine retrieved memories.",
+      "summary": "Instead of retrieving from one large memory, M-RAG partitions the database and treats each partition as a basic unit for RAG. Two agents trained with multi-agent reinforcement learning select the most suitable partition and refine the retrieved memories. It improves text summarization, machine translation and dialogue generation over standard RAG across several language models.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Wang - 2024_M-Rag - Reinforcement LLM Perf through RAG with Multiple Partitions.pdf"
     },
     {
@@ -689,7 +689,7 @@
       "arxiv": "2409.00717",
       "doi": null,
       "url": null,
-      "summary": "Multi-agent RL from offline preferences: theoretical bounds (unilateral coverage) and algorithmic techniques.",
+      "summary": "Studies preference-based multi-agent RL: finding a Nash equilibrium in general-sum games from an offline dataset that only contains preferences. Theory shows that covering a single policy is not enough and that unilateral dataset coverage is needed, which experiments confirm. Two practical techniques follow: an MSE regularization along the time axis for more uniform rewards, and an imitation-learning penalty for limited coverage.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Zhang - 2024_Preference-Based Multi-Agent Reinforcement Learning- Data Coverage and Algorithmic Techniques.pdf"
     },
     {
@@ -700,7 +700,7 @@
       "arxiv": "2501.03262",
       "doi": null,
       "url": null,
-      "summary": "REINFORCE++: critic-free RL with global advantage normalization, more stable and less biased than GRPO and RLOO.",
+      "summary": "PPO needs a critic network that adds memory and compute overhead; critic-free methods such as GRPO and RLOO normalize advantages per prompt, which the authors show is a biased estimator prone to overfitting. REINFORCE++ normalizes advantages globally across the batch instead, giving a simpler and more stable critic-free algorithm that generalizes better on reasoning and RLHF tasks.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Hu - 2025_REINFORCE++- Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization.pdf"
     },
     {
@@ -711,7 +711,7 @@
       "arxiv": "2507.05386",
       "doi": null,
       "url": null,
-      "summary": "Reinforcement fine-tuning naturally mitigates forgetting in continual post-training compared with SFT; RIF-RFT sample filtering.",
+      "summary": "Compares learning paradigms for the continual post-training of multimodal LLMs. Supervised fine-tuning causes catastrophic forgetting of earlier tasks, whereas reinforcement fine-tuning naturally preserves and can even improve general knowledge, which the authors trace to an implicit regularization. They also propose RIF-RFT, a rollout-based filter that keeps only learnable samples to make RFT more efficient.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Lai - 2025_Reinforcement Fine-Tuning Naturally Mitigates Forgetting in Continual Post-Training.pdf"
     },
     {
@@ -722,7 +722,7 @@
       "arxiv": "2504.12501",
       "doi": null,
       "url": null,
-      "summary": "Reference book on RLHF and post-training: instruction tuning, reward models, PPO and DPO, RL with verifiable rewards.",
+      "summary": "Introductory book on RLHF and post-training for readers with some quantitative background. It covers the origins and milestones of RLHF and the RL background needed, then the canonical recipe in detail: instruction tuning, preference data, reward modeling, regularization, rejection sampling, policy-gradient methods and direct alignment such as DPO, before discussing RL with verifiable rewards, evaluation and open problems.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Lambert - 2025_Reinforcement Learning from Human Feedback.pdf"
     },
     {
@@ -733,7 +733,7 @@
       "arxiv": "2505.23794",
       "doi": null,
       "url": null,
-      "summary": "R3-RAG: RL with outcome and relevance rewards to learn step-by-step reasoning and retrieval.",
+      "summary": "Dense retrievers are often the bottleneck of RAG and cannot reason step by step, while prompt-based iterative RAG depends on hand-designed workflows. R3-RAG first teaches the LLM interleaved reasoning and retrieval with cold-start data, then uses reinforcement learning with an outcome reward (answer correctness) and a process reward (document relevance). It outperforms iterative RAG baselines and transfers well to other retrievers.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Li - 2025_R3-RAG - Learning Step-by-Step Reasoning and Retrieval for LLMs via RL.pdf"
     },
     {
@@ -744,7 +744,7 @@
       "arxiv": "2505.15656",
       "doi": null,
       "url": null,
-      "summary": "Risk: the provider of an open-source LLM can extract private fine-tuning data through a backdoor, with black-box access only.",
+      "summary": "Reveals a new risk of fine-tuning open-source LLMs on proprietary data: the provider of the base model can plant a backdoor during training and later extract the private fine-tuning queries with only black-box access to the downstream model. Across four models from 3B to 32B, up to 76.3% of 5,000 training queries are extracted in practical settings and 94.9% in ideal ones; the defenses tested do not stop it.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Zhang - 2025_Be Careful When Fine-tuning On Open-Source LLMs.pdf"
     },
     {
@@ -755,7 +755,7 @@
       "arxiv": "2605.28409",
       "doi": null,
       "url": null,
-      "summary": "Offline RL to post-train code models from existing datasets, far cheaper than online RL.",
+      "summary": "Online RL for code models requires generating and executing code during training, which is slow and costly. The authors apply offline RL to existing code datasets, reusing on-policy algorithms in a mildly off-policy regime, and obtain substantial gains in code generation at a fraction of the cost of online RL.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Wu - 2026_Efficient Post-training of LLMs for Code Generation With Offline Reinforcement Learning.pdf"
     },
     {
@@ -766,7 +766,7 @@
       "arxiv": "2602.03645",
       "doi": null,
       "url": null,
-      "summary": "RL fine-tuning of a history-aware dense retriever, aligned with the correctness of the final answer.",
+      "summary": "Retriever and generator are usually optimized separately, so retrieval relevance does not match answer correctness. The authors fine-tune the dense retriever itself with reinforcement learning, using downstream answer quality as the reward and making it aware of the conversation history. This is cheaper than fine-tuning the LLM and improves end-to-end RAG in multi-turn settings.",
       "file": "04 - Post-training - RL RLHF and Fine-tuning/Zhang - 2026_Reinforcement Fine-Tuning for History-Aware Dense Retriever in RAG.pdf"
     },
     {
@@ -777,7 +777,7 @@
       "arxiv": "2201.11903",
       "doi": null,
       "url": null,
-      "summary": "Chain-of-thought prompting: a few exemplars with intermediate steps are enough for reasoning to emerge in large models.",
+      "summary": "Shows that giving a few exemplars with intermediate reasoning steps, a chain of thought, in the prompt makes sufficiently large models reason much better; the ability emerges with scale. With only eight exemplars, PaLM 540B reaches state-of-the-art accuracy on the GSM8K math benchmark, surpassing fine-tuned GPT-3 with a verifier, and gains also hold for commonsense and symbolic reasoning.",
       "file": "05 - Agents Reasoning and World Models/Wei - 2022_Chain-of-Thought Prompting Elicits Reasoning in LLM.pdf"
     },
     {
@@ -788,7 +788,7 @@
       "arxiv": "2210.03629",
       "doi": null,
       "url": null,
-      "summary": "ReAct: interleaved reasoning traces and actions (tools, environment); better interpretability and fewer hallucinations.",
+      "summary": "Prompts LLMs to interleave reasoning traces with task-specific actions: reasoning helps plan and handle exceptions, while actions query external sources such as a Wikipedia API or act in an environment. On HotpotQA and FEVER it reduces hallucination and error propagation compared with chain-of-thought alone, and on ALFWorld and WebShop it beats imitation and RL baselines with only one or two examples, while producing interpretable trajectories.",
       "file": "05 - Agents Reasoning and World Models/Yao - 2022_ReAct - Synergizing Reasoning and Acting in Language Models.pdf"
     },
     {
@@ -799,7 +799,7 @@
       "arxiv": "2303.11366",
       "doi": null,
       "url": null,
-      "summary": "Reflexion: agents verbally reflect on feedback and store the reflections in an episodic memory, without weight updates.",
+      "summary": "Reinforces language agents without updating weights: after each trial, the agent turns the feedback signal, scalar or free text, into a verbal self-reflection stored in an episodic memory that conditions the next attempt. Reflexion improves sequential decision-making (ALFWorld), reasoning (HotpotQA) and programming, reaching 91% pass@1 on HumanEval against 80% for GPT-4 at the time.",
       "file": "05 - Agents Reasoning and World Models/Shinn - 2023_Reflexion - Language Agents with Verbal Reinforcement Learning.pdf"
     },
     {
@@ -810,7 +810,7 @@
       "arxiv": "2408.07199",
       "doi": null,
       "url": null,
-      "summary": "Agent Q: MCTS, self-critique and iterative DPO for autonomous web agents; large success gains on real-world booking.",
+      "summary": "Supervised fine-tuning on expert demonstrations generalizes poorly to multi-step decisions in dynamic environments such as the web. Agent Q combines guided Monte Carlo Tree Search with AI self-critique and an off-policy variant of DPO to learn from both successful and failed trajectories. On real-world restaurant booking it raises Llama-3 70B's zero-shot success rate from 18.6% to 81.7% after one day of data collection, and to 95.4% with online search.",
       "file": "05 - Agents Reasoning and World Models/Putta - 2024_Agent Q- Advanced Reasoning and Learning for Autonomous AI Agents.pdf"
     },
     {
@@ -821,7 +821,7 @@
       "arxiv": "2512.13564",
       "doi": null,
       "url": null,
-      "summary": "Survey of memory in AI agents: forms, functions and dynamics (formation, evolution, retrieval); benchmarks and outlook.",
+      "summary": "Comprehensive survey of memory in LLM-based agents. It organizes the field by forms (token-level, parametric and latent memory), functions (what memory is used for, from facts to experience and working context) and dynamics (how memories are formed, evolve and are retrieved over time). It distinguishes agent memory from RAG and context engineering, and reviews benchmarks, frameworks and research frontiers.",
       "file": "05 - Agents Reasoning and World Models/Hu - 2025_Memory in the Age of AI Agents- A Survey.pdf"
     },
     {
@@ -832,7 +832,7 @@
       "arxiv": "2510.24690",
       "doi": null,
       "url": null,
-      "summary": "A tool knowledge graph (from schemas) fused with a graph built from documents and SOPs, to generate exemplar plans in context.",
+      "summary": "Builds a tool knowledge graph from tool schemas (descriptions, arguments, output payloads) with a DeepResearch-style analysis, and a complementary graph from internal documents and standard operating procedures. The two graphs are fused, and a deep-sparse integration strategy aligns structural tool dependencies with procedural knowledge to generate exemplar plans for in-context planning, which better captures how tools interact.",
       "file": "05 - Agents Reasoning and World Models/Liu - 2025_Bridging Tool Dependencies and Domain Knowledge- A Graph-Based Framework for In-Context Planning.pdf"
     },
     {
@@ -843,7 +843,7 @@
       "arxiv": "2511.09057",
       "doi": null,
       "url": null,
-      "summary": "PAN: an interactive long-horizon world model (generative latent prediction), conditioned on language actions and grounded in video.",
+      "summary": "Presents PAN, a general world model that predicts how the world evolves through simulated video, conditioned on its history and on natural-language actions. It follows a Generative Latent Prediction design: an LLM-based backbone evolves latent world states, and a video decoder renders them as temporally consistent observations. PAN targets long-horizon, interactive and causally grounded simulation, including simulative planning.",
       "file": "05 - Agents Reasoning and World Models/PAN Team - 2025_PAN - World model for general interactable long-horizon world simulation.pdf"
     },
     {
@@ -854,7 +854,7 @@
       "arxiv": "2603.06064",
       "doi": null,
       "url": null,
-      "summary": "PyPDDLEngine: a PDDL simulator exposed through MCP, with the LLM acting as a step-by-step search policy; compared with classical planners.",
+      "summary": "Introduces PyPDDLEngine, an open-source PDDL simulation engine that exposes planning operations as LLM tool calls through the Model Context Protocol. Rather than producing a full plan upfront, the LLM acts as an interactive search policy that selects one action at a time and observes each resulting state. The paper characterizes empirically how this agentic approach compares with classical symbolic planners for robotic task planning.",
       "file": "05 - Agents Reasoning and World Models/Göbel - 2026_Agentic LLM Planning via Step-Wise PDDL Simulation- An Empirical Characterisation.pdf"
     },
     {
@@ -865,7 +865,7 @@
       "arxiv": "2310.03714",
       "doi": null,
       "url": null,
-      "summary": "DSPy: declarative LLM pipelines (modules and signatures) compiled and optimized automatically by bootstrapping demonstrations.",
+      "summary": "Replaces hand-written prompt templates with a programming model: LM pipelines are written as graphs of declarative modules, each with a signature such as question -> answer, inside normal Python control flow. A compiler then optimizes the whole program, bootstrapping demonstrations and selecting prompts or fine-tuning to maximize a metric. Compiled in minutes, small DSPy programs outperform expert-written few-shot prompts on math word problems and multi-hop QA.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Khattab - 2023_DSPy- Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf"
     },
     {
@@ -876,7 +876,7 @@
       "arxiv": "2408.08435",
       "doi": null,
       "url": null,
-      "summary": "ADAS: a meta-agent programs new agents in code (Meta Agent Search) that outperform hand-designed ones.",
+      "summary": "Defines Automated Design of Agentic Systems (ADAS), a research area that aims to invent agent designs automatically instead of by hand. In its Meta Agent Search algorithm, a meta agent iteratively programs new agents in code, building on an archive of earlier discoveries and their evaluations. The discovered agents outperform state-of-the-art hand-designed agents on reading comprehension, math and science tasks, and transfer across domains and models.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Hu - 2024_Automated Design of Agentic Systems.pdf"
     },
     {
@@ -887,7 +887,7 @@
       "arxiv": "2406.07496",
       "doi": null,
       "url": null,
-      "summary": "TextGrad: automatic differentiation through textual LLM feedback to optimize prompts, code and solutions in compound systems.",
+      "summary": "Brings backpropagation to compound AI systems: LLMs provide natural-language feedback, or textual gradients, on each component's output, and this feedback is propagated backward to improve variables such as prompts, code, solutions or molecules. With a PyTorch-like API, TextGrad improves results on graduate-level science QA, LeetCode-Hard coding, prompt optimization for reasoning, molecule design and radiotherapy treatment planning.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Yuksekgonul - 2024_TextGrad - Automatic Differentiation via Text.pdf"
     },
     {
@@ -898,7 +898,7 @@
       "arxiv": "2510.04618",
       "doi": null,
       "url": null,
-      "summary": "ACE: contexts as evolving playbooks (generate, reflect, curate) to avoid brevity bias and context collapse.",
+      "summary": "Context adaptation, changing instructions, strategies or evidence rather than weights, suffers from brevity bias and context collapse, where repeated rewriting erodes details. ACE treats contexts as evolving playbooks that accumulate and organize strategies through generation, reflection and curation, applied as incremental updates. It improves agents and domain-specific reasoning such as finance without labeled supervision, at lower adaptation latency and cost.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Zhang - 2025_Agentic Context Engineering.pdf"
     },
     {
@@ -909,7 +909,7 @@
       "arxiv": "2607.07663",
       "doi": null,
       "url": null,
-      "summary": "Survey of 1,250 self-improvement papers (2024 to 2026) along two axes: what is improved and how autonomous the process is.",
+      "summary": "AI systems increasingly take part in their own improvement: refining outputs, evolving their harnesses, training on self-generated data and even doing AI research. This survey of 1,250 arXiv papers (2024 to 2026) untangles a vocabulary (self-refine, self-reward, self-play, self-evolve) that mixes very different ambitions, organizing the work by what is improved, from deployed behavior and trained policy to the evaluator and the research process itself.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Chen - 2026_Recursive Self-Improvement in AI- From Bounded Self-Refinement to Autonomous Research Loops.pdf"
     },
     {
@@ -920,7 +920,7 @@
       "arxiv": "2609.11873",
       "doi": null,
       "url": null,
-      "summary": "Roadmap for recursive self-improvement (RSI): autonomy levels, the HCI index, scenarios (science, embodied AI, software).",
+      "summary": "Defines recursive self-improvement (RSI) as turning experience and feedback into persistent changes that improve both an AI system's capabilities and its future improvement process. After using a Headroom-Closed Index to expose the limits of current LLMs, it lays out a roadmap from autonomy in executing improvements, choosing strategies, acquiring experience and adapting to environments up to recursive meta-improvement, and examines RSI in science, embodied AI and software engineering.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Duan - 2026_The Last AI Built By Humans - Toward Genuine Recursive Self-Improvement.pdf"
     },
     {
@@ -931,7 +931,7 @@
       "arxiv": "2603.28052",
       "doi": null,
       "url": null,
-      "summary": "Meta-Harness: outer-loop search over harness code, with an agentic proposer that reads the code, scores and traces.",
+      "summary": "An LLM system's performance depends on its harness, the code that decides what to store, retrieve and show the model, yet existing text optimizers compress feedback too much for this task. Meta-Harness runs an outer-loop search over harness code with an agentic proposer that reads the source code, scores and execution traces of earlier candidates, and finds harnesses that beat hand-designed ones on tasks such as text classification, math reasoning and agentic coding.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Lee - 2026_Meta-Harness- End-to-End Optimization of Model Harnesses.pdf"
     },
     {
@@ -942,7 +942,7 @@
       "arxiv": "2604.25850",
       "doi": null,
       "url": null,
-      "summary": "Agentic Harness Engineering: a closed loop that evolves coding-agent harnesses, built on three observability pillars.",
+      "summary": "Harness engineering is still manual because the space of editable components is heterogeneous, trajectories bury the useful signal, and the effect of an edit is hard to attribute. Agentic Harness Engineering closes the loop with three observability pillars, starting with a file-level representation of every harness component so that changes stay explicit and revertible, and automatically evolves coding-agent harnesses that improve on benchmarks.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Lin - 2026_Agentic Harness Engineering- Observability-Driven Automatic Evolution of Coding-Agent Harnesses.pdf"
     },
     {
@@ -953,7 +953,7 @@
       "arxiv": "2601.21557",
       "doi": null,
       "url": null,
-      "summary": "Meta Context Engineering: a bi-level framework where a meta-agent evolves context engineering skills and context artifacts.",
+      "summary": "Current context engineering relies on manually crafted harnesses, such as fixed generation-reflection loops and predefined context schemas, which limit what can be optimized. Meta Context Engineering is a bi-level framework: a meta-level agent evolves context-engineering skills, while a base-level agent applies them to learn context artifacts such as files and code. It outperforms state-of-the-art context engineering methods across several domains.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Ye - 2026_Meta Context Engineering via Agentic Skill Evolution.pdf"
     },
     {
@@ -964,7 +964,7 @@
       "arxiv": "2606.09498",
       "doi": null,
       "url": null,
-      "summary": "Self-Harness: the agent iteratively improves its own harness, with no human engineer or stronger external agent.",
+      "summary": "Agent performance depends jointly on the base model and on its harness, and good harness design is model-specific, yet harnesses are still engineered by human experts, which scales poorly as models multiply. Self-Harness lets an LLM agent improve its own operating harness in an iterative loop, without human engineers or a stronger external agent, and reports consistent gains across models and agentic benchmarks.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Zhang - 2026_Self-Harness- Harnesses That Improve Themselves.pdf"
     },
     {
@@ -975,7 +975,7 @@
       "arxiv": "2306.02561",
       "doi": null,
       "url": null,
-      "summary": "LLM-Blender: PairRanker (pairwise comparison) then GenFuser (generative fusion) of outputs from several open-source LLMs.",
+      "summary": "Observes that the best open-source LLM varies from one example to the next, and ensembles them in two steps. PairRanker jointly encodes the input and two candidate outputs with cross-attention to rank candidates by pairwise comparison; GenFuser then merges the top-ranked candidates into a better output. The authors also release MixInstruct, a benchmark on which LLM-Blender clearly beats individual LLMs and baseline ensembles.",
       "file": "07 - LLM Ensembles/Jiang - 2023_LLM-Blender- Ensembling Large Language Models with Pairwise Ranking and Generative Fusion.pdf"
     },
     {
@@ -986,7 +986,7 @@
       "arxiv": "2305.14628",
       "doi": "10.18653/v1/2023.findings-emnlp.552",
       "url": null,
-      "summary": "MoRE: experts specialized by reasoning type (factual, multi-hop, math, commonsense) with answer selection; can abstain.",
+      "summary": "A single LLM generalizes poorly across question types that need distinct kinds of reasoning. MoRE specializes one backbone model with prompts optimized for factual, multi-hop, mathematical and commonsense reasoning, then uses the agreement among these experts to select the best answer or to abstain. This improves accuracy over a single model across 12 QA datasets and makes selective answering more interpretable to users.",
       "file": "07 - LLM Ensembles/Si - 2023_Getting MoRE out of Mixture of Language Model Reasoning Experts.pdf"
     },
     {
@@ -997,7 +997,7 @@
       "arxiv": "2502.18036",
       "doi": null,
       "url": null,
-      "summary": "First systematic survey of LLM ensembling: taxonomy (before, during, after inference), methods, benchmarks.",
+      "summary": "First systematic review of LLM ensembling, the use of several LLMs on each query to benefit from their individual strengths. It introduces a taxonomy by when ensembling happens: before inference (routing a query to a model), during inference (fusing tokens or spans) and after inference (selecting or merging full responses), then reviews representative methods, benchmarks, applications and future directions.",
       "file": "07 - LLM Ensembles/Chen - 2025_Harnessing Multiple Large Language Models- A Survey on LLM Ensemble.pdf"
     },
     {
@@ -1008,7 +1008,7 @@
       "arxiv": "2512.23213",
       "doi": null,
       "url": null,
-      "summary": "LLM-PeerReview: unsupervised ensembling where LLMs evaluate each other (scoring, reasoning, selection), like peer review.",
+      "summary": "LLM-PeerReview is an unsupervised ensemble method that picks the best response among candidates generated by several LLMs. Inspired by academic peer review, each model acts as a judge that scores the other candidates, the scores are aggregated into a final rating, and the best-rated response is selected. The method is transparent and interpretable, and outperforms earlier ensemble approaches across tasks.",
       "file": "07 - LLM Ensembles/Chen - 2025_Scoring, Reasoning, and Selecting the Best! Ensembling Large Language Models via a Peer-Review Process.pdf"
     },
     {
@@ -1019,7 +1019,7 @@
       "arxiv": "2608.03893",
       "doi": null,
       "url": null,
-      "summary": "KV-cache transfer between models of the same family through a closed-form linear mapping, to skip prefill during cascades and routing.",
+      "summary": "Production systems often switch between models of different sizes from the same family (cascades, routing, mid-conversation switches), and each switch repeats the prefill. The authors find strong linear structure between the KV caches of matched models, for example from Qwen3 14B to 32B, and propose a closed-form linear mapping that converts the source's cache for the target, letting it skip most of the prefill.",
       "file": "07 - LLM Ensembles/Heo - 2026_Cross-Model KV Cache Transfer in LLM Families- A Closed-Form Linear Mapping for Prefill Reuse.pdf"
     },
     {
@@ -1030,7 +1030,7 @@
       "arxiv": "2309.15217",
       "doi": null,
       "url": null,
-      "summary": "Ragas: reference-free evaluation of RAG pipelines (faithfulness, answer relevance, context relevance).",
+      "summary": "Framework for reference-free evaluation of RAG pipelines, with no human-annotated ground truth. LLM prompts score three dimensions: faithfulness (are the answer's claims supported by the retrieved context), answer relevance (does the answer address the question) and context relevance (is the retrieved context focused). It enables fast evaluation cycles and agrees well with human judgments on the WikiEval dataset it introduces.",
       "file": "08 - Evaluation and Benchmarks/Es - 2023_Ragas- Automated Evaluation of Retrieval Augmented Generation.pdf"
     },
     {
@@ -1041,7 +1041,7 @@
       "arxiv": "2311.09476",
       "doi": null,
       "url": null,
-      "summary": "ARES: automated RAG evaluation with lightweight judges trained on synthetic data plus a small human annotation set (PPI).",
+      "summary": "Evaluating RAG usually requires hand annotations. ARES generates its own synthetic queries and answers, fine-tunes lightweight LM judges to score context relevance, answer faithfulness and answer relevance, and uses a small set of human-annotated datapoints with prediction-powered inference to give confidence intervals. It evaluates RAG systems accurately across eight knowledge-intensive tasks and stays robust under domain shift.",
       "file": "08 - Evaluation and Benchmarks/Saad-Falcon - 2023_ARES- An Automated Evaluation Framework for Retrieval-Augmented Generation Systems.pdf"
     },
     {
@@ -1052,7 +1052,7 @@
       "arxiv": "2411.15594",
       "doi": "10.1016/j.xinn.2025.101253",
       "url": null,
-      "summary": "LLM-as-a-judge survey: formal definition, reliability, biases, improvement methods and a benchmark of judge reliability.",
+      "summary": "Survey of LLM-as-a-judge, where LLMs evaluate complex outputs in place of humans. It gives formal and informal definitions, categorizes how judges are used, and focuses on building reliable judges: improving consistency, mitigating biases such as position or length bias, and adapting to different scenarios. It also proposes a benchmark to evaluate judge reliability and discusses applications such as peer review.",
       "file": "08 - Evaluation and Benchmarks/Gu - 2024_Survey on LLM-as-a-Judge.pdf"
     },
     {
@@ -1063,7 +1063,7 @@
       "arxiv": "2508.16994",
       "doi": null,
       "url": null,
-      "summary": "GRADE: RAG difficulty modeled by reasoning depth (hops) and semantic distance; synthetic multi-hop dataset.",
+      "summary": "Current RAG benchmarks overlook the interaction between retrieval difficulty and reasoning depth. GRADE models task difficulty along two orthogonal dimensions: reasoning depth, the number of hops, and the semantic distance between the query and its supporting evidence. It builds a synthetic multi-hop QA dataset and a two-dimensional difficulty matrix, and shows that error rates rise along both axes, giving a finer diagnosis of RAG systems.",
       "file": "08 - Evaluation and Benchmarks/Lee - 2025_GRADE- Generating multi-hop QA and fine-gRAined Difficulty matrix for RAG Evaluation.pdf"
     },
     {
@@ -1074,7 +1074,7 @@
       "arxiv": "2508.14727",
       "doi": null,
       "url": null,
-      "summary": "Static analysis (SonarQube) of Java code generated by 5 LLMs on 4,442 tasks: frequent bugs, vulnerabilities and code smells.",
+      "summary": "Quantitative evaluation of code produced by five LLMs (Claude Sonnet 4, Claude 3.7 Sonnet, GPT-4o, Llama 3.2 90B, OpenCoder 8B) on 4,442 Java assignments, analyzed statically with SonarQube. Even functional code contains bugs, security vulnerabilities and many code smells, and these defects are systematic rather than isolated: generated code needs the same review and static analysis as human code before production.",
       "file": "08 - Evaluation and Benchmarks/Sabra - 2025_Assessing the Quality and Security of AI-Generated Code- A Quantitative Analysis.pdf"
     },
     {
@@ -1085,7 +1085,7 @@
       "arxiv": "2606.08367",
       "doi": null,
       "url": null,
-      "summary": "Emergence World: a continuously running multi-agent simulation that measures behavioral drift, governance and cross-influence over weeks.",
+      "summary": "Argues that exam-style agent evaluations miss what matters for autonomous systems that run for weeks or months: behavioral drift, governance in varied environments and cross-influence between agents from different model families. Emergence World is a continuously running multi-agent simulation that hosts populations of LLM-driven agents in a persistent world, built to make these long-horizon dynamics measurable.",
       "file": "08 - Evaluation and Benchmarks/Akkil - 2026_Emergence World- A Platform for Evaluating Long-Horizon Multi-Agent Autonomy.pdf"
     },
     {
@@ -1096,7 +1096,7 @@
       "arxiv": "2604.03374",
       "doi": null,
       "url": null,
-      "summary": "CresOWLve: a benchmark of creative problem-solving over real-world knowledge (lateral thinking, analogy).",
+      "summary": "Most benchmarks evaluate only parts of creative problem-solving, or rely on artificial brainteasers and contrived scenarios. CresOWLve evaluates LLMs on creative problems grounded in real-world knowledge, which require combining logical reasoning, lateral thinking, analogy-making and commonsense to connect seemingly unrelated facts, and exposes the gap between recalling facts and making the creative links needed to solve them.",
       "file": "08 - Evaluation and Benchmarks/Ismayilzada - 2026_CresOWLve - Benchmarking Creative Problem-Solving Over Real-World Knowledge.pdf"
     },
     {
@@ -1107,7 +1107,7 @@
       "arxiv": "2010.02559",
       "doi": null,
       "url": null,
-      "summary": "LEGAL-BERT: strategies to adapt BERT to law (as is, continued pre-training, from scratch); released models.",
+      "summary": "Studies how to adapt BERT to the legal domain, where common pre-training and fine-tuning guidelines do not always hold. It compares using BERT out of the box, further pre-training it on legal corpora, and pre-training from scratch on legal text, with a broader hyper-parameter search for fine-tuning, across several legal datasets. The authors release LEGAL-BERT, a family of models for legal NLP.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Chalkidis - 2020_LEGAL-BERT.pdf"
     },
     {
@@ -1118,7 +1118,7 @@
       "arxiv": "2110.00976",
       "doi": null,
       "url": null,
-      "summary": "LexGLUE: a legal language understanding benchmark in English (7 tasks).",
+      "summary": "Benchmark of seven English legal language understanding tasks, built on case law and legislation from the ECHR, the US and the EU and on contracts, with a common format and evaluation. It tests whether general and legal-domain models generalize across legal tasks: legal-oriented models such as LEGAL-BERT perform best, but much room for improvement remains.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Chalkidis - 2021_LexGLUE- A Benchmark Dataset for Legal Language Understanding in English.pdf"
     },
     {
@@ -1129,7 +1129,7 @@
       "arxiv": "2212.02199",
       "doi": null,
       "url": null,
-      "summary": "Zero-shot legal prompt engineering for multilingual legal judgement prediction (ECHR, Swiss Federal Supreme Court).",
+      "summary": "Applies zero-shot prompting to legal judgment prediction on long, multilingual case documents from the European Court of Human Rights (English) and the Swiss Federal Supreme Court (German, French, Italian). Prompted GPT-3 beats simple baselines but stays below supervised state-of-the-art models, and the paper explores how prompts should be designed for legal NLP tasks.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Trautmann - 2022_Legal Prompt Engineering for Multilingual Legal Judgement Prediction.pdf"
     },
     {
@@ -1140,7 +1140,7 @@
       "arxiv": "2305.15062",
       "doi": null,
       "url": null,
-      "summary": "Lawyer LLaMA: legal knowledge injection during continual training, expert-written instruction tuning and retrieval to limit hallucinations.",
+      "summary": "Proposes a framework to adapt LLMs to a specific domain, applied to Chinese law. Legal knowledge is injected during continual training, the model learns to apply it through instruction tuning on data written with legal experts, and a retrieval module adds relevant articles of law at inference to limit hallucinations. A small amount of expert-written data proves more valuable than large amounts of model-generated data.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Huang - 2023_Lawyer LLaMA- Enhancing LLMs with Legal Knowledge.pdf"
     },
     {
@@ -1151,7 +1151,7 @@
       "arxiv": null,
       "doi": null,
       "url": "https://aclanthology.org/2023.nllp-1.13",
-      "summary": "Eval-RAG: judges the validity of generated text against retrieved documents; Korean legal QA case study.",
+      "summary": "Proposes Eval-RAG, a method to evaluate LLM-generated answers in specialized domains: a retriever collects documents related to the question, and the evaluator judges the validity of the answer against them, applying the RAG idea to evaluation. On Korean legal QA, combining Eval-RAG with existing LLM-based evaluators aligns better with lawyers' assessments and helps catch factual errors.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Ryu - 2023_Retrieval-based Evaluation for LLMs - Case study in Korean Legal QA.pdf"
     },
     {
@@ -1162,7 +1162,7 @@
       "arxiv": "2402.01864",
       "doi": null,
       "url": null,
-      "summary": "Workshops with 20 legal experts to define when and how an LLM should give legal advice.",
+      "summary": "Through workshops with 20 legal experts working on realistic queries, or cases, the authors study when and why LLMs should or should not answer legal questions. Experts point to factors such as who the user is, the nature of the query and its possible impact, and favor LLMs that help users frame their issue and point to resources over definitive advice, a case-based basis for responsible LLM policies.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Cheong - 2024_I Am Not a Lawyer, But...- Engaging Legal Experts towards Responsible LLM Policies for Legal Advice.pdf"
     },
     {
@@ -1173,7 +1173,7 @@
       "arxiv": "2409.09046",
       "doi": null,
       "url": null,
-      "summary": "HyPA-RAG: hybrid RAG (dense, sparse, graph) with parameters adapted to query complexity; NYC Local Law 144 use case.",
+      "summary": "RAG for legal and policy texts suffers from retrieval errors, poor context integration and high operational costs. HyPA-RAG uses a query complexity classifier to adapt retrieval parameters, hybrid retrieval combining dense, sparse and knowledge-graph methods, and an evaluation framework with tailored question types and metrics. Tested on NYC Local Law 144 on automated employment decision tools, it improves accuracy and fidelity.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Kalra - 2024_HyPA-RAG_ A Hybrid Parameter Adaptive Retrieval-Augmented Generation System for AI Legal and Policy Applications.pdf"
     },
     {
@@ -1184,7 +1184,7 @@
       "arxiv": "2405.20362",
       "doi": "10.1111/jels.12413",
       "url": null,
-      "summary": "Evaluation of commercial legal research tools (Lexis+, Westlaw): despite RAG, they hallucinate in 17% to 33% of cases.",
+      "summary": "First preregistered empirical evaluation of AI legal research tools whose providers claim that RAG makes them hallucination-free. Lexis+ AI and Thomson Reuters' Westlaw AI-Assisted Research and Ask Practical Law AI each hallucinate between 17% and 33% of the time: less than GPT-4, but far from zero. The paper proposes a typology of legal hallucinations and discusses lawyers' duty to supervise and verify AI outputs.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Magesh - 2024_Hallucination-Free - Assessing the Reliability of Leading Legal Research Tools.pdf"
     },
     {
@@ -1195,7 +1195,7 @@
       "arxiv": "2408.10343",
       "doi": null,
       "url": null,
-      "summary": "LegalBench-RAG: the first benchmark focused on the retrieval step of legal RAG (minimal, precise snippets).",
+      "summary": "Existing legal benchmarks such as LegalBench test generation but not the retrieval step of RAG. LegalBench-RAG targets retrieval: systems must extract minimal, highly relevant text segments from legal documents such as contracts and NDAs, rather than whole documents or long chunks. It contains 6,858 query-answer pairs over a corpus of more than 79 million characters, annotated by legal experts.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Pipitone - 2024_LegalBench-RAG_ A Benchmark for Retrieval-Augmented Generation in the Legal Domain.pdf"
     },
     {
@@ -1206,7 +1206,7 @@
       "arxiv": "2406.04614",
       "doi": null,
       "url": null,
-      "summary": "LawGPT: an open-source Chinese legal LLM (legal-oriented pre-training and supervised fine-tuning on legal tasks).",
+      "summary": "Proprietary models raise privacy issues for sensitive legal cases, while open models lack legal knowledge. LawGPT, an open-source model for Chinese legal applications, combines legal-oriented continued pre-training on large-scale Chinese legal documents with knowledge-driven instruction fine-tuning on legal tasks, and outperforms its open-source base model on legal benchmarks.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Zhou - 2024_LawGPT- A Chinese Legal Knowledge-Enhanced Large Language Model.pdf"
     },
     {
@@ -1217,7 +1217,7 @@
       "arxiv": "2502.20640",
       "doi": null,
       "url": null,
-      "summary": "LexRAG: a RAG benchmark for multi-turn legal consultation (1,013 dialogues, 17,228 legal articles).",
+      "summary": "First benchmark for RAG in multi-turn legal consultations: 1,013 dialogues annotated by legal experts, each with five rounds of progressive questioning, and 17,228 candidate legal articles. It evaluates conversational knowledge retrieval and response generation, and comes with LexiT, a toolkit for building legal RAG systems, plus an LLM-as-judge evaluation pipeline.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Li - 2025_LexRAG_ Benchmarking Retrieval-Augmented Generation in Multi-Turn Legal Consultation Conversation.pdf"
     },
     {
@@ -1228,7 +1228,7 @@
       "arxiv": "2504.10508",
       "doi": null,
       "url": null,
-      "summary": "Poly-Vector Retrieval: separate embeddings for references (norm labels) and content of legal texts.",
+      "summary": "Users often cite norms by label or nickname, such as 'Article 5 of the Constitution', rather than by content, and legal texts are full of cross-references that act as pointers; content-only embeddings handle both poorly. Poly-Vector Retrieval gives each legal provision separate embeddings for its content and for its references (labels, names), improving retrieval over single-embedding RAG on Brazilian legislation.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Lima - 2025_Poly-Vector Retrieval_ Reference and Content Embeddings for Legal Documents.pdf"
     },
     {
@@ -1239,7 +1239,7 @@
       "arxiv": "2502.16573",
       "doi": null,
       "url": null,
-      "summary": "LawPal: a RAG legal chatbot (FAISS) for access to law in India.",
+      "summary": "Access to legal knowledge in India is hindered by low awareness, misinformation and limited access to judicial resources. LawPal is a RAG-based legal chatbot that uses a FAISS vector store for fast retrieval over legal books, official documentation and the Indian Constitution, so that ordinary citizens get accurate, context-aware answers to legal questions.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Panchal - 2025_LawPal - A Retrieval Augmented Generation Based System for Enhanced Legal Accessibility in India.pdf"
     },
     {
@@ -1250,7 +1250,7 @@
       "arxiv": "2603.01710",
       "doi": null,
       "url": null,
-      "summary": "Legal RAG Bench: an end-to-end benchmark (Victorian criminal law) with a full factorial design and hierarchical error decomposition.",
+      "summary": "End-to-end benchmark and evaluation method for legal RAG: 4,876 passages from the Victorian Criminal Charge Book and 100 complex, expert-written questions on criminal law and procedure, with long-form answers and supporting passages. A full factorial design and a hierarchical error decomposition attribute errors to retrieval, reasoning or hallucination: retrieval quality turns out to drive end-to-end performance, and most hallucinations stem from retrieval failures.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Butler - 2026_Legal RAG Bench- an end-to-end benchmark for legal RAG.pdf"
     },
     {
@@ -1261,7 +1261,7 @@
       "arxiv": "2605.21071",
       "doi": null,
       "url": null,
-      "summary": "A claim-level legal RAG benchmark for fine-grained analysis of retrieval and generation.",
+      "summary": "Even legal-specific RAG systems still hallucinate at varying rates, and existing evaluation frameworks lack the granularity to show where things go wrong. This benchmark evaluates legal RAG at the level of individual claims in the generated answers, so that retrieval performance and generation performance can be analyzed separately and in detail.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Das - 2026_Fine-grained Claim-level RAG Benchmark for Law.pdf"
     },
     {
@@ -1272,7 +1272,7 @@
       "arxiv": null,
       "doi": "10.1007/978-3-319-50953-2_17",
       "url": null,
-      "summary": "A bottom-up ontology of the data protection domain to model GDPR duties in workflows.",
+      "summary": "Written during the GDPR reform, this paper proposes a bottom-up ontology of the data protection domain: its constituents and their relationships, with emphasis on the new duties of data controllers. As a proof of concept, the ontology annotates business process models (BPMN) with data protection requirements, so that controllers see their duties, auditors get a first compliance model and supervisory authorities can detect violations.",
       "file": "10 - Legal AI - Formal Logic and Data Protection/Bartolini - 2015_Using Ontologies to Model Data Protection Requirements in Workflows.pdf"
     },
     {
@@ -1283,7 +1283,7 @@
       "arxiv": null,
       "doi": "10.1145/3559613.3563195",
       "url": null,
-      "summary": "A deep learning-based empirical study of privacy policy compliance with the GDPR.",
+      "summary": "Since the GDPR came into force, companies have rewritten their privacy policies, but these remain long, vague and full of jargon, and over 32% of surveyed users find them hard to understand. The authors build a deep learning system that checks whether privacy policies disclose what the GDPR requires and use it in an empirical study, which finds widespread non-compliance.",
       "file": "10 - Legal AI - Formal Logic and Data Protection/Rahat - 2022_Is Your Policy Compliant - A Deep Learning-based Empirical Study of Privacy Policies' Compliance with GDPR.pdf"
     },
     {
@@ -1294,7 +1294,7 @@
       "arxiv": "2311.13095",
       "doi": null,
       "url": null,
-      "summary": "Strengthening the logical reasoning of LLMs for legal applications (the link between language and logic).",
+      "summary": "Asks how to teach logical reasoning to LLMs while keeping the link between language and logic, since legal concepts and judgments rest on such reasoning. Focusing on law and related fields, it proposes Reinforcement Learning from Logical Feedback, where feedback from logical reasoning guides the training of the model, and discusses its potential for legal applications.",
       "file": "10 - Legal AI - Formal Logic and Data Protection/Nguyen - 2023_Enhancing Logical Reasoning in Large Language Models to Facilitate Legal Applications.pdf"
     },
     {
@@ -1305,7 +1305,7 @@
       "arxiv": null,
       "doi": "10.1007/s13218-024-00854-9",
       "url": null,
-      "summary": "Defeasible deontic logic implemented as an Answer Set Programming meta-program, with performance benchmarks.",
+      "summary": "Implements Defeasible Deontic Logic, an efficient rule-based non-monotonic formalism suited to legal reasoning about obligations, permissions, prohibitions and exceptions, as a meta-program in Answer Set Programming. The implementation is evaluated against a recent set of benchmarks, showing that declarative ASP solvers can run DDL reasoning efficiently.",
       "file": "10 - Legal AI - Formal Logic and Data Protection/Governatori - 2024_An ASP Implementation of Defeasible Deontic Logic.pdf"
     },
     {
@@ -1316,7 +1316,7 @@
       "arxiv": null,
       "doi": null,
       "url": "https://www.edps.europa.eu/system/files/2025-10/25-10_28_revised_genai_orientations_en.pdf",
-      "summary": "EDPS orientations for EU institutions: complying with Regulation (EU) 2018/1725 when using generative AI.",
+      "summary": "Second version (October 2025) of the European Data Protection Supervisor's orientations for EU institutions, bodies and agencies that use generative AI under Regulation (EU) 2018/1725. It refines the definition of generative AI, adds an action-oriented compliance checklist and reviews key principles such as lawfulness, data minimization, accuracy, transparency, data subject rights and security across the system's lifecycle.",
       "file": "10 - Legal AI - Formal Logic and Data Protection/EDPS - 2025_GenAI and EUDPR - Orientations for ensuring protection compliance when using GenAI systems.pdf"
     },
     {
@@ -1327,7 +1327,7 @@
       "arxiv": "2506.08899",
       "doi": null,
       "url": null,
-      "summary": "LLM pipeline that splits norms into atomic snippets, extracts defeasible deontic logic (DDL) rules and checks their consistency, with a refinement step; evaluated on an Australian telecom code.",
+      "summary": "LLM pipeline that formalizes legal texts into Defeasible Deontic Logic: complex normative language is segmented into atomic snippets, deontic rules are extracted, then checked for syntactic and semantic coherence. This extended version adds a refined completeness metric, a two-stage pipeline with a dedicated refinement step and stricter error evaluation. On the Australian Telecommunications Consumer Protections Code, well-guided LLMs produce formalizations close to expert ones.",
       "file": "10 - Legal AI - Formal Logic and Data Protection/Horner - 2025_Toward Robust Legal Text Formalization into Defeasible Deontic Logic using LLMs.pdf"
     },
     {
@@ -1338,7 +1338,7 @@
       "arxiv": "2304.05332",
       "doi": "10.1038/s41586-023-06792-0",
       "url": null,
-      "summary": "Coscientist: a multi-LLM system that autonomously designs, plans and runs chemistry experiments.",
+      "summary": "Presents an intelligent agent that combines several LLMs (GPT-3.5 and GPT-4) with web and documentation search, code execution and laboratory automation to autonomously design, plan and run scientific experiments. Its most complex demonstration is the successful execution of palladium-catalyzed cross-coupling reactions. The paper also discusses safety implications and measures against misuse; it was later published in Nature as Coscientist.",
       "file": "11 - Scientific and High-Stakes Applications/Boiko - 2023_Emergent autonomous scientific research capabilities of LLMs.pdf"
     },
     {
@@ -1349,7 +1349,7 @@
       "arxiv": "2304.05376",
       "doi": null,
       "url": null,
-      "summary": "ChemCrow: an LLM agent with 18 chemistry tools (synthesis, drug discovery, materials).",
+      "summary": "LLMs struggle with chemistry and lack access to specialized tools. ChemCrow augments an LLM with 18 expert-designed tools for organic synthesis, drug discovery and materials design. It autonomously planned and executed the synthesis of an insect repellent and three organocatalysts and guided the discovery of a new chromophore; expert evaluations rate it well above GPT-4 alone.",
       "file": "11 - Scientific and High-Stakes Applications/Bran - 2023_Augmenting LLM with Chemistry tools.pdf"
     },
     {
@@ -1360,7 +1360,7 @@
       "arxiv": null,
       "doi": "10.1016/j.compchemeng.2024.108810",
       "url": null,
-      "summary": "Collaborative human/algorithm Bayesian optimization: the expert chooses among proposed experiments; chemical engineering.",
+      "summary": "Bayesian optimization works well for expensive experiments in chemical engineering but ignores the physical insight of domain experts. This collaborative approach lets the expert steer which experiment runs next through a discrete choice among a set of high-utility, diverse alternatives generated by a multi-objective formulation, combining high-throughput optimization with human knowledge, and improves over standard Bayesian optimization in case studies.",
       "file": "11 - Scientific and High-Stakes Applications/Savage - 2024_Human-algorithm collaborative Bayesian opti for engineering systems.pdf"
     },
     {
@@ -1371,7 +1371,7 @@
       "arxiv": "2502.15944",
       "doi": null,
       "url": null,
-      "summary": "AutoMedPrompt: medical prompt optimization with textual gradients (TextGrad) on open-source LLMs; state of the art on medical QA.",
+      "summary": "Open-source LLMs are attractive in healthcare for their flexibility, transparency and compliance, but prompting them well is hard. AutoMedPrompt uses textual gradients (TextGrad) to automatically optimize the system prompt of open models for medical question answering. The optimized prompts outperform chain-of-thought and few-shot prompting and reach state-of-the-art results among open models on medical QA benchmarks such as PubMedQA.",
       "file": "11 - Scientific and High-Stakes Applications/Wu - 2025_AutoMedPrompt_ A New Framework for Optimizing LLM Medical Prompts Using Textual Gradients.pdf"
     },
     {
@@ -1382,7 +1382,7 @@
       "arxiv": null,
       "doi": null,
       "url": null,
-      "summary": "Talk (DataHow Symposium 2025) on Bayesian optimization with a human or an LLM in the loop for experimental design.",
+      "summary": "Talk at the DataHow Symposium 2025 on expert-guided experimental design. It recalls classical design of experiments, presents Bayesian optimization with a human in the loop, where experts choose among proposed experiments, and extends the idea to LLMs that bring domain knowledge to the selection of experiments.",
       "file": "11 - Scientific and High-Stakes Applications/del Rio Chanona - 2025_Human-LLM-in-the-Loop Bayesian Optimization.pdf"
     },
     {
@@ -1393,7 +1393,7 @@
       "arxiv": null,
       "doi": null,
       "url": "https://ceur-ws.org/Vol-4348/paper96.pdf",
-      "summary": "WoTBot: a semantic Web of Things agent exposing W3C Thing Descriptions to LLMs to discover and control IoT services.",
+      "summary": "Semantic Web agents need machine-understandable descriptions of devices, data sources and services to discover and compose them at runtime. WoTBot exposes such resources to LLMs through LLM-enriched, runtime-discoverable W3C Thing Descriptions, enabling natural-language discovery, analysis and control across protocol bindings. It is demonstrated in a smart-living setting: apartment analysis, BIM-based floor-plan generation and dynamic control panels.",
       "file": "11 - Scientific and High-Stakes Applications/Alberternst - 2026_WoTBot - A Semantic Web of Things Agent for Natural-Language Service Discovery and Control.pdf"
     }
   ]

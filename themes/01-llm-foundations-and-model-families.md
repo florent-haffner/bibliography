@@ -41,71 +41,71 @@ Foundational papers (word2vec, Transformer, BERT, GPT), scaling laws and technic
 
 ### Mikolov (2013): Efficient Estimation of Word Representations in Vector Space
 
-Word2vec: the CBOW and Skip-gram architectures learn high-quality word vectors at low compute cost.
+Introduces two log-linear architectures, CBOW and Skip-gram, that learn continuous word vectors from very large corpora at a fraction of the cost of earlier neural language models. Vectors trained on 1.6 billion words in under a day capture syntactic and semantic regularities, measured with a new word-analogy test set. The ancestor of the dense embeddings used in retrieval.
 
 ### Vaswani (2017): Attention Is All You Need
 
-Introduces the Transformer, built entirely on attention with no recurrence or convolution; better translation quality and far more parallelizable.
+Proposes the Transformer, a sequence-to-sequence architecture that drops recurrence and convolutions and relies only on multi-head self-attention with positional encodings. On WMT 2014 English-German and English-French translation it sets new BLEU records while training much faster, because attention is fully parallelizable. This architecture underlies virtually every modern LLM.
 
 ### Devlin (2018): BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
 
-BERT: deep bidirectional pre-training (masked LM and next-sentence prediction), then fine-tuning with a single output layer; state of the art on GLUE and SQuAD.
+Pre-trains a deep bidirectional Transformer encoder on unlabeled text with two objectives: masked language modeling and next-sentence prediction. The pre-trained model is then fine-tuned with a single extra output layer for each downstream task. BERT set new state-of-the-art results on eleven NLP benchmarks, including GLUE and SQuAD, and made pre-train-then-fine-tune the default recipe.
 
 ### Radford (2018): Improving Language Understanding by Generative Pre-Training
 
-GPT-1: unsupervised generative pre-training of a Transformer decoder, followed by task-specific discriminative fine-tuning.
+Shows that generative pre-training of a Transformer decoder on a large unlabeled corpus, followed by discriminative fine-tuning with task-aware input transformations, transfers well to language understanding. With minimal architecture changes it improves the state of the art on 9 of 12 tasks (entailment, QA, semantic similarity, classification). The first model of the GPT line.
 
 ### Kaplan (2020): Scaling Laws for Neural Language Models
 
-Loss follows a power law in model size, data and compute; larger models are more sample-efficient.
+Measures how the cross-entropy loss of Transformer language models depends on parameters, dataset size and training compute: each follows a power law over more than seven orders of magnitude, while width or depth matter little. Simple equations predict overfitting and training speed and give the compute-optimal allocation, which favors very large models trained on comparatively modest data and stopped before convergence.
 
 ### Patterson (2021): Carbon Emissions and Large Neural Network Training
 
-Energy and carbon footprint of T5, Meena, GShard, Switch and GPT-3; sparse models, datacenter and hardware choices cut CO2e by 100 to 1,000 times.
+Estimates the energy use and carbon footprint of training T5, Meena, GShard, Switch Transformer and GPT-3, and corrects earlier estimates for neural architecture search. Large but sparsely activated models, efficient datacenters, ML accelerators and low-carbon grid locations can together cut emissions by roughly 100 to 1,000 times. The authors call for reporting energy and CO2e as a standard metric.
 
 ### Rae (2021): Scaling Language Models: Methods, Analysis & Insights from Training Gopher
 
-Gopher (280B, DeepMind): effect of scale across 152 tasks, large gains in knowledge and smaller ones in reasoning; analysis of toxicity and bias.
+DeepMind trains a family of Transformer models up to 280B parameters (Gopher) and evaluates them on 152 tasks. Scale brings large gains in reading comprehension, fact-checking and toxic-language identification, but much smaller ones in logical and mathematical reasoning. The report also analyzes the training data, toxicity and bias, and discusses the safety of language models.
 
 ### Touvron (2023): Llama 2: Open Foundation and Fine-Tuned Chat Models
 
-Llama 2 (7B to 70B) and Llama 2-Chat: pre-training, SFT and RLHF with a focus on safety; competitive open models.
+Meta releases pre-trained and chat-tuned models from 7B to 70B parameters. Llama 2-Chat is aligned through supervised fine-tuning and RLHF with separate helpfulness and safety reward models. It outperforms open chat models on most benchmarks and, in human evaluations of helpfulness and safety, comes close to closed models; the paper documents its safety work in detail.
 
 ### Cai (2024): A Survey on Mixture of Experts in Large Language Models
 
-Survey of Mixture-of-Experts: algorithm design (gating, experts), systems and applications, with a full taxonomy.
+Systematic survey of Mixture-of-Experts in LLMs. Its taxonomy covers algorithm design (gating functions, expert networks, routing and training strategies), system design (computation, communication and storage for distributed training and inference) and applications. A useful map of the design choices behind sparse models such as Mixtral, DeepSeek-MoE or Qwen3-MoE.
 
 ### Jiang (2024): Mixtral of Experts
 
-Mixtral 8x7B: sparse MoE routing each token to 2 of 8 experts (47B parameters, 13B active); matches or beats Llama 2 70B.
+Mixtral 8x7B keeps Mistral 7B's architecture but replaces each feed-forward block with 8 experts; a router selects 2 experts per token at every layer. Each token thus has access to 47B parameters while only 13B are active at inference. Trained with a 32k context, it matches or beats Llama 2 70B and GPT-3.5 on most benchmarks, especially math, code and multilingual tasks.
 
 ### Abdulla (2025): Evolution of Meta's LLaMA Models and Parameter-Efficient Fine-Tuning of Large Language Models: A Survey
 
-Review of LLaMA 1 to 4 (MoE, multimodal) and of the PEFT methods applied to them (LoRA, QLoRA, adapters, etc.).
+Survey of Meta's LLaMA family from LLaMA 1 to LLaMA 4, from 7B up to 288B parameters, including Mixture-of-Experts and natively multimodal variants, with their architectures and performance. It then reviews parameter-efficient fine-tuning methods applied to LLaMA, such as LoRA and QLoRA, comparing their mechanisms, costs and use cases, and closes with open challenges.
 
 ### Behrouz (2025): Nested Learning: The Illusion of Deep Learning Architectures
 
-Nested Learning: a model seen as a set of nested, multi-level optimization problems; directions for continual learning and memory (HOPE architecture).
+Proposes Nested Learning, a paradigm that views a model as a set of nested, multi-level optimization problems, each with its own context flow and update frequency. Under this lens, optimizers such as Adam act as associative memories that compress gradients, and in-context learning emerges from compressing context. The authors derive deep optimizers, a continuum memory system and a self-modifying architecture (HOPE) with promising results on language modeling, continual learning and long-context reasoning.
 
 ### DeepSeek-AI (2025): DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning
 
-Reasoning emerges from pure RL (GRPO) without annotated traces (R1-Zero), followed by a multi-stage pipeline and distillation into small models.
+Shows that reasoning can be incentivized by large-scale reinforcement learning without human-annotated reasoning traces: DeepSeek-R1-Zero, trained with GRPO on verifiable rewards, develops self-verification and long chains of thought. DeepSeek-R1 adds a small cold-start dataset and multi-stage training to improve readability, reaching performance comparable to OpenAI o1 on math and code; its reasoning is then distilled into smaller dense models.
 
 ### Project Apertus (2025): Apertus: Democratizing Open and Compliant LLMs for Global Language Environments
 
-Apertus: fully open Swiss LLMs (8B and 70B) built for compliance (retroactive opt-out respect, personal data filtering), covering over 1,800 languages.
+Technical report of Apertus, fully open LLMs (8B and 70B) from the Swiss AI initiative, designed around data compliance and multilinguality. Pre-training uses only openly available data, retroactively respects robots.txt opt-outs and filters personal and toxic content, with a Goldfish objective to limit verbatim memorization. Trained on 15T tokens covering over 1,800 languages, the models ship with weights, data recipes and code.
 
 ### Qwen Team (2025): Qwen3 Technical Report
 
-Qwen3 (0.6B to 235B, dense and MoE): unified thinking and non-thinking modes with a thinking budget; 119 languages.
+Technical report of Qwen3, dense and MoE models from 0.6B to 235B parameters. A single model integrates a thinking mode for multi-step reasoning and a non-thinking mode for fast answers, with a thinking budget to trade latency for quality. Knowledge from the flagship models is distilled into the small ones, and language coverage grows from 29 to 119 languages and dialects.
 
 ### Zhang (2025): Mixture of Experts in Large Language Models
 
-Review of MoE in LLMs: gating and routing, hierarchical and sparse configurations, multimodal use, deployments and open challenges.
+Review of the MoE architecture in large language models: theoretical foundations, expert gating and routing, hierarchical and sparse configurations, meta-learning, multimodal and multitask settings, and real-world deployments. It summarizes the benefits (more capacity at little extra compute, specialization) and the open problems: expert diversity, load balancing, calibration and inference efficiency.
 
 ### Panferov (2026): LLM Family Expansion via Distillation and Quantization
 
-Expands a model family through pre-training distillation (teacher logits) and quantization, cutting the cost of new model sizes.
+Studies how to grow a model family cheaply. Smaller models are created by pre-training distillation from a large teacher's logits, which speeds up convergence and improves downstream quality with far fewer training tokens, and quantization then adds further low-cost variants. A practical recipe to offer several model sizes without pre-training each one from scratch.
 
 ## See also
 

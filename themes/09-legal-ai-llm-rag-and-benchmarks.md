@@ -38,63 +38,63 @@ Language models specialized in law, legal RAG systems, legal benchmarks and the 
 
 ### Chalkidis (2020): LEGAL-BERT: The Muppets straight out of Law School
 
-LEGAL-BERT: strategies to adapt BERT to law (as is, continued pre-training, from scratch); released models.
+Studies how to adapt BERT to the legal domain, where common pre-training and fine-tuning guidelines do not always hold. It compares using BERT out of the box, further pre-training it on legal corpora, and pre-training from scratch on legal text, with a broader hyper-parameter search for fine-tuning, across several legal datasets. The authors release LEGAL-BERT, a family of models for legal NLP.
 
 ### Chalkidis (2021): LexGLUE: A Benchmark Dataset for Legal Language Understanding in English
 
-LexGLUE: a legal language understanding benchmark in English (7 tasks).
+Benchmark of seven English legal language understanding tasks, built on case law and legislation from the ECHR, the US and the EU and on contracts, with a common format and evaluation. It tests whether general and legal-domain models generalize across legal tasks: legal-oriented models such as LEGAL-BERT perform best, but much room for improvement remains.
 
 ### Trautmann (2022): Legal Prompt Engineering for Multilingual Legal Judgement Prediction
 
-Zero-shot legal prompt engineering for multilingual legal judgement prediction (ECHR, Swiss Federal Supreme Court).
+Applies zero-shot prompting to legal judgment prediction on long, multilingual case documents from the European Court of Human Rights (English) and the Swiss Federal Supreme Court (German, French, Italian). Prompted GPT-3 beats simple baselines but stays below supervised state-of-the-art models, and the paper explores how prompts should be designed for legal NLP tasks.
 
 ### Huang (2023): Lawyer LLaMA: Enhancing LLMs with Legal Knowledge
 
-Lawyer LLaMA: legal knowledge injection during continual training, expert-written instruction tuning and retrieval to limit hallucinations.
+Proposes a framework to adapt LLMs to a specific domain, applied to Chinese law. Legal knowledge is injected during continual training, the model learns to apply it through instruction tuning on data written with legal experts, and a retrieval module adds relevant articles of law at inference to limit hallucinations. A small amount of expert-written data proves more valuable than large amounts of model-generated data.
 
 ### Ryu (2023): Retrieval-based Evaluation for LLMs: A Case Study in Korean Legal QA
 
-Eval-RAG: judges the validity of generated text against retrieved documents; Korean legal QA case study.
+Proposes Eval-RAG, a method to evaluate LLM-generated answers in specialized domains: a retriever collects documents related to the question, and the evaluator judges the validity of the answer against them, applying the RAG idea to evaluation. On Korean legal QA, combining Eval-RAG with existing LLM-based evaluators aligns better with lawyers' assessments and helps catch factual errors.
 
 ### Cheong (2024): (A)I Am Not a Lawyer, But...: Engaging Legal Experts towards Responsible LLM Policies for Legal Advice
 
-Workshops with 20 legal experts to define when and how an LLM should give legal advice.
+Through workshops with 20 legal experts working on realistic queries, or cases, the authors study when and why LLMs should or should not answer legal questions. Experts point to factors such as who the user is, the nature of the query and its possible impact, and favor LLMs that help users frame their issue and point to resources over definitive advice, a case-based basis for responsible LLM policies.
 
 ### Kalra (2024): HyPA-RAG: A Hybrid Parameter Adaptive Retrieval-Augmented Generation System for AI Legal and Policy Applications
 
-HyPA-RAG: hybrid RAG (dense, sparse, graph) with parameters adapted to query complexity; NYC Local Law 144 use case.
+RAG for legal and policy texts suffers from retrieval errors, poor context integration and high operational costs. HyPA-RAG uses a query complexity classifier to adapt retrieval parameters, hybrid retrieval combining dense, sparse and knowledge-graph methods, and an evaluation framework with tailored question types and metrics. Tested on NYC Local Law 144 on automated employment decision tools, it improves accuracy and fidelity.
 
 ### Magesh (2024): Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools
 
-Evaluation of commercial legal research tools (Lexis+, Westlaw): despite RAG, they hallucinate in 17% to 33% of cases.
+First preregistered empirical evaluation of AI legal research tools whose providers claim that RAG makes them hallucination-free. Lexis+ AI and Thomson Reuters' Westlaw AI-Assisted Research and Ask Practical Law AI each hallucinate between 17% and 33% of the time: less than GPT-4, but far from zero. The paper proposes a typology of legal hallucinations and discusses lawyers' duty to supervise and verify AI outputs.
 
 ### Pipitone (2024): LegalBench-RAG: A Benchmark for Retrieval-Augmented Generation in the Legal Domain
 
-LegalBench-RAG: the first benchmark focused on the retrieval step of legal RAG (minimal, precise snippets).
+Existing legal benchmarks such as LegalBench test generation but not the retrieval step of RAG. LegalBench-RAG targets retrieval: systems must extract minimal, highly relevant text segments from legal documents such as contracts and NDAs, rather than whole documents or long chunks. It contains 6,858 query-answer pairs over a corpus of more than 79 million characters, annotated by legal experts.
 
 ### Zhou (2024): LawGPT: A Chinese Legal Knowledge-Enhanced Large Language Model
 
-LawGPT: an open-source Chinese legal LLM (legal-oriented pre-training and supervised fine-tuning on legal tasks).
+Proprietary models raise privacy issues for sensitive legal cases, while open models lack legal knowledge. LawGPT, an open-source model for Chinese legal applications, combines legal-oriented continued pre-training on large-scale Chinese legal documents with knowledge-driven instruction fine-tuning on legal tasks, and outperforms its open-source base model on legal benchmarks.
 
 ### Li (2025): LexRAG: Benchmarking Retrieval-Augmented Generation in Multi-Turn Legal Consultation Conversation
 
-LexRAG: a RAG benchmark for multi-turn legal consultation (1,013 dialogues, 17,228 legal articles).
+First benchmark for RAG in multi-turn legal consultations: 1,013 dialogues annotated by legal experts, each with five rounds of progressive questioning, and 17,228 candidate legal articles. It evaluates conversational knowledge retrieval and response generation, and comes with LexiT, a toolkit for building legal RAG systems, plus an LLM-as-judge evaluation pipeline.
 
 ### Lima (2025): Poly-Vector Retrieval: Reference and Content Embeddings for Legal Documents
 
-Poly-Vector Retrieval: separate embeddings for references (norm labels) and content of legal texts.
+Users often cite norms by label or nickname, such as 'Article 5 of the Constitution', rather than by content, and legal texts are full of cross-references that act as pointers; content-only embeddings handle both poorly. Poly-Vector Retrieval gives each legal provision separate embeddings for its content and for its references (labels, names), improving retrieval over single-embedding RAG on Brazilian legislation.
 
 ### Panchal (2025): LawPal: A Retrieval Augmented Generation Based System for Enhanced Legal Accessibility in India
 
-LawPal: a RAG legal chatbot (FAISS) for access to law in India.
+Access to legal knowledge in India is hindered by low awareness, misinformation and limited access to judicial resources. LawPal is a RAG-based legal chatbot that uses a FAISS vector store for fast retrieval over legal books, official documentation and the Indian Constitution, so that ordinary citizens get accurate, context-aware answers to legal questions.
 
 ### Butler (2026): Legal RAG Bench: an end-to-end benchmark for legal RAG
 
-Legal RAG Bench: an end-to-end benchmark (Victorian criminal law) with a full factorial design and hierarchical error decomposition.
+End-to-end benchmark and evaluation method for legal RAG: 4,876 passages from the Victorian Criminal Charge Book and 100 complex, expert-written questions on criminal law and procedure, with long-form answers and supporting passages. A full factorial design and a hierarchical error decomposition attribute errors to retrieval, reasoning or hallucination: retrieval quality turns out to drive end-to-end performance, and most hallucinations stem from retrieval failures.
 
 ### Das (2026): Fine-grained Claim-level RAG Benchmark for Law
 
-A claim-level legal RAG benchmark for fine-grained analysis of retrieval and generation.
+Even legal-specific RAG systems still hallucinate at varying rates, and existing evaluation frameworks lack the granularity to show where things go wrong. This benchmark evaluates legal RAG at the level of individual claims in the generated answers, so that retrieval performance and generation performance can be analyzed separately and in detail.
 
 ## See also
 

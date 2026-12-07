@@ -33,43 +33,43 @@ Automatic optimization of prompts, context and agent harnesses, up to recursive 
 
 ### Khattab (2023): DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines
 
-DSPy: declarative LLM pipelines (modules and signatures) compiled and optimized automatically by bootstrapping demonstrations.
+Replaces hand-written prompt templates with a programming model: LM pipelines are written as graphs of declarative modules, each with a signature such as question -> answer, inside normal Python control flow. A compiler then optimizes the whole program, bootstrapping demonstrations and selecting prompts or fine-tuning to maximize a metric. Compiled in minutes, small DSPy programs outperform expert-written few-shot prompts on math word problems and multi-hop QA.
 
 ### Hu (2024): Automated Design of Agentic Systems
 
-ADAS: a meta-agent programs new agents in code (Meta Agent Search) that outperform hand-designed ones.
+Defines Automated Design of Agentic Systems (ADAS), a research area that aims to invent agent designs automatically instead of by hand. In its Meta Agent Search algorithm, a meta agent iteratively programs new agents in code, building on an archive of earlier discoveries and their evaluations. The discovered agents outperform state-of-the-art hand-designed agents on reading comprehension, math and science tasks, and transfer across domains and models.
 
 ### Yuksekgonul (2024): TextGrad: Automatic Differentiation via Text
 
-TextGrad: automatic differentiation through textual LLM feedback to optimize prompts, code and solutions in compound systems.
+Brings backpropagation to compound AI systems: LLMs provide natural-language feedback, or textual gradients, on each component's output, and this feedback is propagated backward to improve variables such as prompts, code, solutions or molecules. With a PyTorch-like API, TextGrad improves results on graduate-level science QA, LeetCode-Hard coding, prompt optimization for reasoning, molecule design and radiotherapy treatment planning.
 
 ### Zhang (2025): Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models
 
-ACE: contexts as evolving playbooks (generate, reflect, curate) to avoid brevity bias and context collapse.
+Context adaptation, changing instructions, strategies or evidence rather than weights, suffers from brevity bias and context collapse, where repeated rewriting erodes details. ACE treats contexts as evolving playbooks that accumulate and organize strategies through generation, reflection and curation, applied as incremental updates. It improves agents and domain-specific reasoning such as finance without labeled supervision, at lower adaptation latency and cost.
 
 ### Chen (2026): Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops
 
-Survey of 1,250 self-improvement papers (2024 to 2026) along two axes: what is improved and how autonomous the process is.
+AI systems increasingly take part in their own improvement: refining outputs, evolving their harnesses, training on self-generated data and even doing AI research. This survey of 1,250 arXiv papers (2024 to 2026) untangles a vocabulary (self-refine, self-reward, self-play, self-evolve) that mixes very different ambitions, organizing the work by what is improved, from deployed behavior and trained policy to the evaluator and the research process itself.
 
 ### Duan (2026): The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement
 
-Roadmap for recursive self-improvement (RSI): autonomy levels, the HCI index, scenarios (science, embodied AI, software).
+Defines recursive self-improvement (RSI) as turning experience and feedback into persistent changes that improve both an AI system's capabilities and its future improvement process. After using a Headroom-Closed Index to expose the limits of current LLMs, it lays out a roadmap from autonomy in executing improvements, choosing strategies, acquiring experience and adapting to environments up to recursive meta-improvement, and examines RSI in science, embodied AI and software engineering.
 
 ### Lee (2026): Meta-Harness: End-to-End Optimization of Model Harnesses
 
-Meta-Harness: outer-loop search over harness code, with an agentic proposer that reads the code, scores and traces.
+An LLM system's performance depends on its harness, the code that decides what to store, retrieve and show the model, yet existing text optimizers compress feedback too much for this task. Meta-Harness runs an outer-loop search over harness code with an agentic proposer that reads the source code, scores and execution traces of earlier candidates, and finds harnesses that beat hand-designed ones on tasks such as text classification, math reasoning and agentic coding.
 
 ### Lin (2026): Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses
 
-Agentic Harness Engineering: a closed loop that evolves coding-agent harnesses, built on three observability pillars.
+Harness engineering is still manual because the space of editable components is heterogeneous, trajectories bury the useful signal, and the effect of an edit is hard to attribute. Agentic Harness Engineering closes the loop with three observability pillars, starting with a file-level representation of every harness component so that changes stay explicit and revertible, and automatically evolves coding-agent harnesses that improve on benchmarks.
 
 ### Ye (2026): Meta Context Engineering via Agentic Skill Evolution
 
-Meta Context Engineering: a bi-level framework where a meta-agent evolves context engineering skills and context artifacts.
+Current context engineering relies on manually crafted harnesses, such as fixed generation-reflection loops and predefined context schemas, which limit what can be optimized. Meta Context Engineering is a bi-level framework: a meta-level agent evolves context-engineering skills, while a base-level agent applies them to learn context artifacts such as files and code. It outperforms state-of-the-art context engineering methods across several domains.
 
 ### Zhang (2026): Self-Harness: Harnesses That Improve Themselves
 
-Self-Harness: the agent iteratively improves its own harness, with no human engineer or stronger external agent.
+Agent performance depends jointly on the base model and on its harness, and good harness design is model-specific, yet harnesses are still engineered by human experts, which scales poorly as models multiply. Self-Harness lets an LLM agent improve its own operating harness in an iterative loop, without human engineers or a stronger external agent, and reports consistent gains across models and agentic benchmarks.
 
 ## See also
 

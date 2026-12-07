@@ -43,79 +43,79 @@ Retrieval-augmented generation: the founding paper, surveys, advanced variants (
 
 ### Lewis (2020): Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
 
-The founding RAG paper: a seq2seq generator with non-parametric memory (Wikipedia index, DPR), in RAG-Sequence and RAG-Token variants.
+Combines a pre-trained seq2seq generator (BART) with a non-parametric memory, a dense vector index of Wikipedia queried by a neural retriever (DPR), trained end to end. Two variants condition on the same passages for the whole output (RAG-Sequence) or on different passages per token (RAG-Token). RAG sets the state of the art on three open-domain QA tasks and generates more specific and factual text than a parametric-only model.
 
 ### Gao (2022): Precise Zero-Shot Dense Retrieval without Relevance Labels
 
-HyDE: generate a hypothetical document with an LLM and encode it for zero-shot dense retrieval without relevance labels.
+Zero-shot dense retrieval is hard without relevance labels. HyDE first asks an instruction-following LLM to write a hypothetical document answering the query, then encodes it with an unsupervised contrastive encoder and retrieves real documents close to that embedding. The fake document captures relevance patterns while the encoder filters out its false details. HyDE beats unsupervised baselines and rivals fine-tuned retrievers across tasks and languages.
 
 ### Asai (2023): Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection
 
-Self-RAG: the model decides when to retrieve and critiques its own generations through reflection tokens.
+Trains a single language model to retrieve on demand and to critique its own output with special reflection tokens: whether retrieval is needed, whether a passage is relevant, whether the answer is supported and how useful it is. At inference these tokens make the model controllable. Self-RAG outperforms ChatGPT and retrieval-augmented Llama 2 on open-domain QA, reasoning and fact verification, with better citation accuracy.
 
 ### Gao (2023): Retrieval-Augmented Generation for Large Language Models: A Survey
 
-Reference survey: naive, advanced and modular paradigms; retrieval, generation and augmentation; evaluation.
+Widely cited survey that organizes RAG into three paradigms: naive, advanced and modular. It reviews the retrieval, generation and augmentation components and the techniques used in each (query rewriting, chunking, reranking, iterative and adaptive retrieval), then evaluation frameworks and benchmarks. It ends with open challenges such as robustness, long context and multimodal RAG.
 
 ### Auer (2024): Docling Technical Report
 
-Docling: an open-source (MIT) PDF conversion package with layout analysis (DocLayNet) and table structure recognition (TableFormer).
+Technical report of Docling, an MIT-licensed open-source package that converts PDF documents into structured, machine-readable formats such as Markdown and JSON. It relies on specialized AI models for layout analysis (trained on DocLayNet) and table structure recognition (TableFormer), and runs efficiently on commodity hardware. Its modular code makes it easy to extend, and it is widely used for RAG ingestion.
 
 ### Cao (2024): Recent Advances in Text Embedding: A Comprehensive Review of Top-Performing Methods on the MTEB Benchmark
 
-Review of the top-ranked universal text embeddings on MTEB: data, LLM backbones, training methods.
+Reviews the top-performing universal text embedding models on the MTEB benchmark. It attributes recent progress to more, better and more diverse training data, LLM-generated synthetic data and LLMs used as backbones, and compares the training strategies and architectures of leading models. It also discusses the limits of current embeddings and of MTEB itself.
 
 ### Chen (2024): M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation
 
-BGE-M3: a single model for dense, sparse and multi-vector retrieval, over 100 languages, up to 8,192 tokens; self-distillation.
+BGE-M3 is a single embedding model that supports over 100 languages, inputs from sentences up to 8,192 tokens, and three retrieval functions at once: dense, sparse (lexical) and multi-vector. It is trained with self-knowledge distillation, where the relevance scores of the three functions are combined into a teacher signal, plus efficient batching for long inputs. It sets new results on multilingual, cross-lingual and long-document retrieval.
 
 ### Gao (2024): Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable Frameworks
 
-Modular RAG: breaks RAG into reconfigurable modules and operators and describes flow patterns (linear, conditional, branching, looping).
+Argues that the retrieve-then-generate pipeline no longer describes recent RAG systems and proposes Modular RAG: a three-level structure of modules, sub-modules and operators that can be reconfigured like LEGO bricks. It identifies the main flow patterns (linear, conditional, branching, looping) and maps existing methods onto them, giving a shared vocabulary to design and compare RAG systems.
 
 ### Yan (2024): Corrective Retrieval Augmented Generation
 
-CRAG: a lightweight evaluator grades retrieved documents and triggers correction, web search or decompose-then-recompose.
+Addresses what happens when retrieval goes wrong. A lightweight retrieval evaluator scores the documents returned for a query and triggers one of three actions: keep them after refinement, discard them and fall back on web search, or combine both. A decompose-then-recompose step filters out irrelevant content. CRAG is plug-and-play and improves several RAG approaches on short- and long-form generation tasks.
 
 ### Zhao (2024): Towards Multi-Source Retrieval-Augmented Generation via Synergizing Reasoning and Preference-Driven Retrieval
 
-MSPR: multi-source adaptive RAG that reasons about when and what to retrieve and which source to use.
+Adaptive RAG systems struggle to choose among several retrieval sources. MSPR combines a reasoning agent that decides when and what to retrieve with preference-driven retrieval that picks the right source (for example a local corpus before the web), plus a corrective step that checks answer quality before stopping. It outperforms adaptive RAG baselines on multi-source QA benchmarks.
 
 ### Guo (2025): RAG-Anything: All-in-One RAG Framework
 
-A unified multimodal RAG framework (text, images, tables, equations) with a dual knowledge graph.
+Real knowledge bases mix text, images, tables and equations, yet most RAG frameworks only handle text. RAG-Anything treats each element as an interconnected knowledge entity and builds a dual graph that captures both cross-modal relations and textual semantics, then retrieves with hybrid structural and semantic matching. It performs especially well on long, complex multimodal documents.
 
 ### Li (2025): Towards Agentic RAG with Deep Reasoning: A Survey of RAG-Reasoning Systems in LLMs
 
-Survey linking RAG and reasoning: reasoning-enhanced RAG, RAG-enhanced reasoning, and synergized agentic systems.
+Survey that unifies retrieval and reasoning. It first shows how advanced reasoning improves each stage of RAG (reasoning-enhanced RAG), then how retrieved knowledge supplies missing premises for complex inference (RAG-enhanced reasoning), and finally highlights synergized frameworks in which agentic LLMs iteratively interleave search and reasoning, as in deep research systems. Includes datasets, open-source implementations and future directions.
 
 ### Reza (2025): Small Models, Big Support: A Local LLM Framework for Educator-Centric Content Creation and Assessment with RAG and CAG
 
-Open-source framework for teachers using small local LLMs (3B to 7B) that combines RAG and CAG to create and assess content.
+Presents an open-source framework that lets educators use small (3B to 7B parameter), locally deployed LLMs to create teaching material and assess students, avoiding the cost, privacy and control issues of cloud systems. It combines retrieval-augmented generation with cache-augmented generation over course documents, and its evaluation suggests that well-grounded small local models can give useful support to teachers.
 
 ### Singh (2025): Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG
 
-Survey of agentic RAG: autonomous agents (planning, reflection, tools, multi-agent) built into the RAG pipeline; taxonomy.
+Survey of agentic RAG, where autonomous agents are embedded in the RAG pipeline and use planning, reflection, tool use and multi-agent collaboration to adapt retrieval to the task. It proposes a taxonomy of architectures (single-agent, multi-agent, hierarchical, corrective, adaptive, graph-based) and reviews applications in healthcare, finance and education, together with open challenges.
 
 ### Wu (2025): MultiRAG: A Knowledge-guided Framework for Mitigating Hallucination in Multi-source Retrieval Augmented Generation
 
-MultiRAG: multi-source knowledge graphs and source reliability estimation to limit hallucinations caused by conflicts.
+Shows that adding retrieval sources can increase hallucinations, because multi-source data is sparse and sources contradict each other. MultiRAG builds multi-source line graphs to aggregate logical relations across knowledge sources, and a multi-level confidence computation to filter out unreliable sources and inconsistent information. It reduces hallucinations on multi-domain and multi-hop QA benchmarks.
 
 ### Zhang (2025): Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models
 
-Qwen3 Embedding and Reranker series: multi-stage training, LLM-generated synthetic data, model merging; top of multilingual MTEB.
+Embedding and reranking models built on Qwen3 foundation models, in 0.6B, 4B and 8B sizes. Training combines large-scale weakly supervised pre-training on synthetic pairs generated by Qwen3 itself, supervised fine-tuning on high-quality data, and model merging for robustness. The series ranks at the top of the multilingual MTEB leaderboard and is released under Apache 2.0.
 
 ### Nassar (2026): Granite Docling V2: Technical Report
 
-Granite Docling V2 (500M and 2B): compact VLMs that turn a page into DocLang, a structured representation (type, position, reading order).
+Presents Granite Docling V2, two compact vision-language models (500M and 2B) built on the principle that a document representation should preserve its structure as well as its text. Each model converts a page image directly into DocLang, a markup in which every element carries its type, its position on the page and its place in the reading order, from headings to tables and formulas. Designed for document conversion pipelines such as Docling.
 
 ### Wampler (2026): Engineering the RAG Stack: A Comprehensive Review of the Architecture and Trust Frameworks for RAG Systems
 
-Engineering-oriented systematic review (2018 to 2025): RAG architectures, retrieval strategies, fusion and orchestration; a practical guide.
+Systematic literature review of RAG from 2018 to 2025, covering academic studies, industrial applications and real deployments. It compares fusion mechanisms, retrieval strategies and orchestration approaches with quantitative assessments, and adds a trust perspective (security, privacy, governance, evaluation). Written as a practical guide for engineers building production RAG stacks.
 
 ### Wedge (2026): Reducing Hallucinations in Complex Question Answering using Simple Graph-based Retrieval-Augmented Generation
 
-A simple, lightweight graph-based RAG to reduce hallucinations in complex QA.
+Explores whether a lightweight graph structure with a simple retrieval strategy can reduce hallucinations in complex question answering over proprietary information, without costly fine-tuning or heavy GraphRAG pipelines. The long version details how the graph is built, how retrieval works over it, and an evaluation against standard vector-based RAG on complex questions.
 
 ## See also
 

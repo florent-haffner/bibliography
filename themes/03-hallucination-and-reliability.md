@@ -29,31 +29,31 @@ Taxonomies, measurement and mitigation of LLM hallucinations, plus uncertainty q
 
 ### Dhuliawala (2023): Chain-of-Verification Reduces Hallucination in Large Language Models
 
-Chain-of-Verification: draft, plan verification questions, answer them independently, then write the final answer; fewer hallucinations.
+Chain-of-Verification lets a model deliberate on its own answer: it drafts a response, plans verification questions to fact-check it, answers those questions independently so the draft does not bias them, then writes a final verified response. CoVe reduces hallucinations on list-based questions from Wikidata, closed-book multi-span QA and long-form text generation.
 
 ### Huang (2023): A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions
 
-Reference survey: taxonomy (factuality vs. faithfulness), causes (data, training, inference), detection, benchmarks and mitigation.
+Comprehensive survey of LLM hallucination. Its taxonomy separates factuality hallucinations (conflicts with world knowledge) from faithfulness hallucinations (inconsistency with the instruction or the context), analyzes their causes across data, training and inference, and reviews detection methods, benchmarks and mitigation strategies. It also discusses the limits of retrieval-augmented LLMs against hallucination and lists open questions.
 
 ### Chen (2024): Out of the Black Box: Uncertainty Quantification for LLMs via Conditional Probabilities
 
-Inner confidence based on the entropy of token probabilities: more confident predictions are more accurate (finance case study).
+Builds an entropy-based measure of prediction uncertainty, called inner confidence, from the conditional token probabilities of autoregressive LLMs. In financial news classification, high-confidence predictions are systematically more accurate, and long-short portfolios built on them reach a Sharpe ratio about 20% higher than the benchmark, whereas the model's self-declared confidence shows decoding biases and brings no comparable gain.
 
 ### Wei (2024): Measuring and Reducing LLM Hallucination without Gold-Standard Answers
 
-FEWL: measures hallucinations without gold answers by weighting several reference LLMs; ways to reduce them.
+Existing hallucination metrics need gold-standard reference answers, which are costly and error-prone. FEWL (Factualness Evaluations via Weighting LLMs) instead uses several off-the-shelf LLMs as reference answerers and weights them by their estimated expertise on each question. The authors give theoretical guarantees, show that FEWL tracks hallucination reliably, and use it to reduce hallucinations through in-context learning and fine-tuning.
 
 ### Li (2025): Mitigating Hallucination in Large Language Models: An Application-Oriented Survey on RAG, Reasoning, and Agentic Systems
 
-Application-oriented survey: how RAG and reasoning, alone or combined in agentic systems, mitigate hallucinations.
+Takes an application-oriented view of hallucination mitigation through capability enhancement. It analyzes how retrieval-augmented generation (knowledge enhancement) and reasoning enhancement each reduce hallucinations, how they combine inside agentic systems, and the trade-off between creativity and reliability this implies. It ends with a taxonomy of methods and evaluation practices for real-world deployments.
 
 ### Tamber (2025): Benchmarking LLM Faithfulness in RAG with Evolving Leaderboards
 
-Vectara's hallucination leaderboard (HHEM) for faithfulness in summarization and RAG; its limits and a new evolving leaderboard.
+Measures how often LLMs introduce unsupported information or contradictions when summarizing documents, a proxy for faithfulness in RAG. It presents Vectara's hallucination leaderboard based on the HHEM detector, discusses its limitations (judge reliability, saturation, data coverage), and introduces an evolving leaderboard with new, harder test data so the measure stays relevant as models improve.
 
 ### Kaplan (2026): Why Fine-Tuning Encourages Hallucinations and How to Fix It
 
-SFT on new facts increases hallucinations; self-distillation-regularized SFT limits knowledge degradation.
+Supervised fine-tuning on new factual information is a key source of hallucinations, because it degrades knowledge acquired during pre-training. Treating this as a continual-learning problem, the authors propose a self-distillation-based SFT that regularizes the model's output distribution to preserve existing knowledge while it learns new facts, and show that it reduces hallucinations compared with standard SFT.
 
 ## See also
 

@@ -28,27 +28,27 @@ Formalization of norms (defeasible deontic logic), logical reasoning of LLMs, an
 
 ### Bartolini (2015): Using Ontologies to Model Data Protection Requirements in Workflows
 
-A bottom-up ontology of the data protection domain to model GDPR duties in workflows.
+Written during the GDPR reform, this paper proposes a bottom-up ontology of the data protection domain: its constituents and their relationships, with emphasis on the new duties of data controllers. As a proof of concept, the ontology annotates business process models (BPMN) with data protection requirements, so that controllers see their duties, auditors get a first compliance model and supervisory authorities can detect violations.
 
 ### Rahat (2022): Is Your Policy Compliant? A Deep Learning-based Empirical Study of Privacy Policies' Compliance with GDPR
 
-A deep learning-based empirical study of privacy policy compliance with the GDPR.
+Since the GDPR came into force, companies have rewritten their privacy policies, but these remain long, vague and full of jargon, and over 32% of surveyed users find them hard to understand. The authors build a deep learning system that checks whether privacy policies disclose what the GDPR requires and use it in an empirical study, which finds widespread non-compliance.
 
 ### Nguyen (2023): Enhancing Logical Reasoning in Large Language Models to Facilitate Legal Applications
 
-Strengthening the logical reasoning of LLMs for legal applications (the link between language and logic).
+Asks how to teach logical reasoning to LLMs while keeping the link between language and logic, since legal concepts and judgments rest on such reasoning. Focusing on law and related fields, it proposes Reinforcement Learning from Logical Feedback, where feedback from logical reasoning guides the training of the model, and discusses its potential for legal applications.
 
 ### Governatori (2024): An ASP Implementation of Defeasible Deontic Logic
 
-Defeasible deontic logic implemented as an Answer Set Programming meta-program, with performance benchmarks.
+Implements Defeasible Deontic Logic, an efficient rule-based non-monotonic formalism suited to legal reasoning about obligations, permissions, prohibitions and exceptions, as a meta-program in Answer Set Programming. The implementation is evaluated against a recent set of benchmarks, showing that declarative ASP solvers can run DDL reasoning efficiently.
 
 ### EDPS (2025): Generative AI and the EUDPR: Orientations for Ensuring Data Protection Compliance when Using Generative AI Systems (Version 2)
 
-EDPS orientations for EU institutions: complying with Regulation (EU) 2018/1725 when using generative AI.
+Second version (October 2025) of the European Data Protection Supervisor's orientations for EU institutions, bodies and agencies that use generative AI under Regulation (EU) 2018/1725. It refines the definition of generative AI, adds an action-oriented compliance checklist and reviews key principles such as lawfulness, data minimization, accuracy, transparency, data subject rights and security across the system's lifecycle.
 
 ### Horner (2025): Toward Robust Legal Text Formalization into Defeasible Deontic Logic using LLMs
 
-LLM pipeline that splits norms into atomic snippets, extracts defeasible deontic logic (DDL) rules and checks their consistency, with a refinement step; evaluated on an Australian telecom code.
+LLM pipeline that formalizes legal texts into Defeasible Deontic Logic: complex normative language is segmented into atomic snippets, deontic rules are extracted, then checked for syntactic and semantic coherence. This extended version adds a refined completeness metric, a two-stage pipeline with a dedicated refinement step and stricter error evaluation. On the Australian Telecommunications Consumer Protections Code, well-guided LLMs produce formalizations close to expert ones.
 
 ## See also
 

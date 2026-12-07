@@ -31,35 +31,35 @@ The building blocks of LLM agents (chain-of-thought, ReAct, Reflexion), planning
 
 ### Wei (2022): Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
 
-Chain-of-thought prompting: a few exemplars with intermediate steps are enough for reasoning to emerge in large models.
+Shows that giving a few exemplars with intermediate reasoning steps, a chain of thought, in the prompt makes sufficiently large models reason much better; the ability emerges with scale. With only eight exemplars, PaLM 540B reaches state-of-the-art accuracy on the GSM8K math benchmark, surpassing fine-tuned GPT-3 with a verifier, and gains also hold for commonsense and symbolic reasoning.
 
 ### Yao (2022): ReAct: Synergizing Reasoning and Acting in Language Models
 
-ReAct: interleaved reasoning traces and actions (tools, environment); better interpretability and fewer hallucinations.
+Prompts LLMs to interleave reasoning traces with task-specific actions: reasoning helps plan and handle exceptions, while actions query external sources such as a Wikipedia API or act in an environment. On HotpotQA and FEVER it reduces hallucination and error propagation compared with chain-of-thought alone, and on ALFWorld and WebShop it beats imitation and RL baselines with only one or two examples, while producing interpretable trajectories.
 
 ### Shinn (2023): Reflexion: Language Agents with Verbal Reinforcement Learning
 
-Reflexion: agents verbally reflect on feedback and store the reflections in an episodic memory, without weight updates.
+Reinforces language agents without updating weights: after each trial, the agent turns the feedback signal, scalar or free text, into a verbal self-reflection stored in an episodic memory that conditions the next attempt. Reflexion improves sequential decision-making (ALFWorld), reasoning (HotpotQA) and programming, reaching 91% pass@1 on HumanEval against 80% for GPT-4 at the time.
 
 ### Putta (2024): Agent Q: Advanced Reasoning and Learning for Autonomous AI Agents
 
-Agent Q: MCTS, self-critique and iterative DPO for autonomous web agents; large success gains on real-world booking.
+Supervised fine-tuning on expert demonstrations generalizes poorly to multi-step decisions in dynamic environments such as the web. Agent Q combines guided Monte Carlo Tree Search with AI self-critique and an off-policy variant of DPO to learn from both successful and failed trajectories. On real-world restaurant booking it raises Llama-3 70B's zero-shot success rate from 18.6% to 81.7% after one day of data collection, and to 95.4% with online search.
 
 ### Hu (2025): Memory in the Age of AI Agents: A Survey
 
-Survey of memory in AI agents: forms, functions and dynamics (formation, evolution, retrieval); benchmarks and outlook.
+Comprehensive survey of memory in LLM-based agents. It organizes the field by forms (token-level, parametric and latent memory), functions (what memory is used for, from facts to experience and working context) and dynamics (how memories are formed, evolve and are retrieved over time). It distinguishes agent memory from RAG and context engineering, and reviews benchmarks, frameworks and research frontiers.
 
 ### Liu (2025): Bridging Tool Dependencies and Domain Knowledge: A Graph-Based Framework for In-Context Planning
 
-A tool knowledge graph (from schemas) fused with a graph built from documents and SOPs, to generate exemplar plans in context.
+Builds a tool knowledge graph from tool schemas (descriptions, arguments, output payloads) with a DeepResearch-style analysis, and a complementary graph from internal documents and standard operating procedures. The two graphs are fused, and a deep-sparse integration strategy aligns structural tool dependencies with procedural knowledge to generate exemplar plans for in-context planning, which better captures how tools interact.
 
 ### PAN Team (2025): PAN: A World Model for General, Interactable, and Long-Horizon World Simulation
 
-PAN: an interactive long-horizon world model (generative latent prediction), conditioned on language actions and grounded in video.
+Presents PAN, a general world model that predicts how the world evolves through simulated video, conditioned on its history and on natural-language actions. It follows a Generative Latent Prediction design: an LLM-based backbone evolves latent world states, and a video decoder renders them as temporally consistent observations. PAN targets long-horizon, interactive and causally grounded simulation, including simulative planning.
 
 ### Göbel (2026): Agentic LLM Planning via Step-Wise PDDL Simulation: An Empirical Characterisation
 
-PyPDDLEngine: a PDDL simulator exposed through MCP, with the LLM acting as a step-by-step search policy; compared with classical planners.
+Introduces PyPDDLEngine, an open-source PDDL simulation engine that exposes planning operations as LLM tool calls through the Model Context Protocol. Rather than producing a full plan upfront, the LLM acts as an interactive search policy that selects one action at a time and observes each resulting state. The paper characterizes empirically how this agentic approach compares with classical symbolic planners for robotic task planning.
 
 ## See also
 
