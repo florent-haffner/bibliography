@@ -65,9 +65,9 @@
       "name": "Self-Improving Systems and Prompt Optimization",
       "overview": "Automatic optimization of prompts, context and agent harnesses, up to recursive self-improvement.",
       "takeaways": [
-        "Optimizable LLM programs: DSPy (pipeline compilation) and TextGrad (textual gradients).",
+        "Optimizable LLM programs: DSPy (pipeline compilation), TextGrad (textual gradients) and GEPA (reflective prompt evolution on a Pareto front, more sample-efficient than GRPO).",
         "Context engineering: contexts as evolving playbooks (ACE), co-evolution of skills and context (MCE).",
-        "Automated harness engineering: Meta-Harness (search over harness code), Self-Harness, AHE (observability).",
+        "Automated harness engineering: Meta-Harness (search over harness code), Self-Harness, AHE (observability), HarnessFix (trace-grounded diagnosis and scoped repair), RHO (no labels: past trajectories and self-preference).",
         "Automated agent design (ADAS) through a meta-agent.",
         "Conceptual frameworks for recursive self-improvement (Chen, Duan): what is improved, and with how much autonomy."
       ],
@@ -966,6 +966,39 @@
       "url": null,
       "summary": "Lets an LLM agent improve its own harness, without human engineers or a stronger external agent. The loop has three stages: weakness mining finds model-specific failure patterns in execution traces, harness proposal suggests small targeted edits, and proposal validation keeps an edit only after regression tests. Starting from a minimal harness, on Terminal-Bench 2.0, SWE-bench Verified and AppWorld with MiniMax M2.5, Qwen3.5-35B-A3B and GLM-5, all nine combinations improve on held-in and held-out tasks, by up to 132% relative.",
       "file": "06 - Self-Improving Systems and Prompt Optimization/Zhang - 2026_Self-Harness- Harnesses That Improve Themselves.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Agrawal",
+      "year": 2025,
+      "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+      "arxiv": "2507.19457",
+      "doi": null,
+      "url": null,
+      "summary": "RL methods such as GRPO learn from sparse scalar rewards and need thousands of rollouts, whereas an LLM system's traces (reasoning, tool calls, evaluator messages) can be read in natural language. GEPA (Genetic-Pareto) optimizes the prompts of a compound AI system by reflecting on sampled trajectories to diagnose failures and propose prompt updates, and keeps a Pareto front of candidates that are best on at least one instance instead of a single global best. Across six tasks (HotpotQA, IFBench, HoVer, PUPA, AIME, LiveBench-Math) with Qwen3 8B and GPT-4.1 Mini, it beats GRPO by 6% on average and up to 20% with up to 35x fewer rollouts, and beats MIPROv2 by over 10%; it also works as an inference-time search for code optimization. ICLR 2026 oral.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Agrawal - 2025_GEPA- Reflective Prompt Evolution Can Outperform Reinforcement Learning.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Pan",
+      "year": 2026,
+      "title": "Evolving Agents in the Dark: Retrospective Harness Optimization via Self-Preference",
+      "arxiv": "2606.05922",
+      "doi": null,
+      "url": null,
+      "summary": "Harness optimizers usually score candidates on a labeled validation set, which is rarely available once an agent is deployed. Retrospective Harness Optimization (RHO) improves the harness (skills, tools, memory, workflows) from past trajectories alone: it selects a diverse coreset of hard past tasks, re-solves each several times in parallel, diagnoses failures through self-validation within a trajectory and self-consistency across trajectories, then picks among proposed harness updates by the agent's own pairwise preference. One round lifts a Codex-style CLI agent on SWE-Bench Pro from 59% to 78% with no external grading, gains hold in technical and knowledge work, and quality matches validation-driven evolution at about a third of its compute.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Pan - 2026_Evolving Agents in the Dark- Retrospective Harness Optimization via Self-Preference.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Chen",
+      "year": 2026,
+      "title": "From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws",
+      "arxiv": "2606.06324",
+      "doi": null,
+      "url": null,
+      "summary": "Automatic harness evolution usually edits prompts, workflows or code from final scores, without locating which step and which harness mechanism caused a failure, so changes end up broad or poorly scoped. HarnessFix compiles execution traces and harness artifacts into a Harness-aware Trace Intermediate Representation that links runtime steps to the artifacts shaping them, attributes failures to responsible steps and harness layers, merges recurring diagnoses into flaw records, and repairs them with scoped operators accepted only after regression-aware validation. On GAIA, SWE-Bench Verified, AppWorld and Terminal-Bench 2.0 Verified with five LLMs, it improves the initial harness by 6.3% to 18.4% (11.1% on average) and beats human-designed harnesses and self-evolution baselines such as GEPA.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Chen - 2026_From Failed Trajectories to Reliable LLM Agents- Diagnosing and Repairing Harness Flaws.pdf"
     },
     {
       "theme": "07",

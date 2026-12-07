@@ -1,6 +1,6 @@
 # 06. Self-Improving Systems and Prompt Optimization
 
-> 10 papers · 2023 to 2026
+> 13 papers · 2023 to 2026
 
 ## Overview
 
@@ -8,9 +8,9 @@ Automatic optimization of prompts, context and agent harnesses, up to recursive 
 
 ## Key takeaways
 
-- Optimizable LLM programs: DSPy (pipeline compilation) and TextGrad (textual gradients).
+- Optimizable LLM programs: DSPy (pipeline compilation), TextGrad (textual gradients) and GEPA (reflective prompt evolution on a Pareto front, more sample-efficient than GRPO).
 - Context engineering: contexts as evolving playbooks (ACE), co-evolution of skills and context (MCE).
-- Automated harness engineering: Meta-Harness (search over harness code), Self-Harness, AHE (observability).
+- Automated harness engineering: Meta-Harness (search over harness code), Self-Harness, AHE (observability), HarnessFix (trace-grounded diagnosis and scoped repair), RHO (no labels: past trajectories and self-preference).
 - Automated agent design (ADAS) through a meta-agent.
 - Conceptual frameworks for recursive self-improvement (Chen, Duan): what is improved, and with how much autonomy.
 
@@ -21,11 +21,14 @@ Automatic optimization of prompts, context and agent harnesses, up to recursive 
 | 2023 | Khattab | DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines | [arXiv](https://arxiv.org/abs/2310.03714) |
 | 2024 | Hu | Automated Design of Agentic Systems | [arXiv](https://arxiv.org/abs/2408.08435) |
 | 2024 | Yuksekgonul | TextGrad: Automatic Differentiation via Text | [arXiv](https://arxiv.org/abs/2406.07496) |
+| 2025 | Agrawal | GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning | [arXiv](https://arxiv.org/abs/2507.19457) |
 | 2025 | Zhang | Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models | [arXiv](https://arxiv.org/abs/2510.04618) |
 | 2026 | Chen | Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops | [arXiv](https://arxiv.org/abs/2607.07663) |
+| 2026 | Chen | From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws | [arXiv](https://arxiv.org/abs/2606.06324) |
 | 2026 | Duan | The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement | [arXiv](https://arxiv.org/abs/2609.11873) |
 | 2026 | Lee | Meta-Harness: End-to-End Optimization of Model Harnesses | [arXiv](https://arxiv.org/abs/2603.28052) |
 | 2026 | Lin | Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses | [arXiv](https://arxiv.org/abs/2604.25850) |
+| 2026 | Pan | Evolving Agents in the Dark: Retrospective Harness Optimization via Self-Preference | [arXiv](https://arxiv.org/abs/2606.05922) |
 | 2026 | Ye | Meta Context Engineering via Agentic Skill Evolution | [arXiv](https://arxiv.org/abs/2601.21557) |
 | 2026 | Zhang | Self-Harness: Harnesses That Improve Themselves | [arXiv](https://arxiv.org/abs/2606.09498) |
 
@@ -43,6 +46,10 @@ Defines Automated Design of Agentic Systems (ADAS), a research area that aims to
 
 Brings backpropagation to compound AI systems: LLMs provide natural-language feedback, or textual gradients, on each component's output, and this feedback is propagated backward to improve variables such as prompts, code, solutions or molecules. With a PyTorch-like API, TextGrad improves results on graduate-level science QA, LeetCode-Hard coding, prompt optimization for reasoning, molecule design and radiotherapy treatment planning.
 
+### Agrawal (2025): GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning
+
+RL methods such as GRPO learn from sparse scalar rewards and need thousands of rollouts, whereas an LLM system's traces (reasoning, tool calls, evaluator messages) can be read in natural language. GEPA (Genetic-Pareto) optimizes the prompts of a compound AI system by reflecting on sampled trajectories to diagnose failures and propose prompt updates, and keeps a Pareto front of candidates that are best on at least one instance instead of a single global best. Across six tasks (HotpotQA, IFBench, HoVer, PUPA, AIME, LiveBench-Math) with Qwen3 8B and GPT-4.1 Mini, it beats GRPO by 6% on average and up to 20% with up to 35x fewer rollouts, and beats MIPROv2 by over 10%; it also works as an inference-time search for code optimization. ICLR 2026 oral.
+
 ### Zhang (2025): Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models
 
 Context adaptation, changing instructions, strategies or evidence rather than weights, suffers from brevity bias and context collapse, where repeated rewriting erodes details. ACE treats contexts as evolving playbooks that accumulate and organize strategies through generation, reflection and curation, applied as incremental updates. It improves agents and domain-specific reasoning such as finance without labeled supervision, at lower adaptation latency and cost.
@@ -50,6 +57,10 @@ Context adaptation, changing instructions, strategies or evidence rather than we
 ### Chen (2026): Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops
 
 AI systems increasingly take part in their own improvement: refining outputs, evolving their harnesses, training on self-generated data and even doing AI research. This survey of 1,250 arXiv papers (2024 to 2026) untangles a vocabulary (self-refine, self-reward, self-play, self-evolve) that mixes very different ambitions, organizing the work by what is improved, from deployed behavior and trained policy to the evaluator and the research process itself.
+
+### Chen (2026): From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws
+
+Automatic harness evolution usually edits prompts, workflows or code from final scores, without locating which step and which harness mechanism caused a failure, so changes end up broad or poorly scoped. HarnessFix compiles execution traces and harness artifacts into a Harness-aware Trace Intermediate Representation that links runtime steps to the artifacts shaping them, attributes failures to responsible steps and harness layers, merges recurring diagnoses into flaw records, and repairs them with scoped operators accepted only after regression-aware validation. On GAIA, SWE-Bench Verified, AppWorld and Terminal-Bench 2.0 Verified with five LLMs, it improves the initial harness by 6.3% to 18.4% (11.1% on average) and beats human-designed harnesses and self-evolution baselines such as GEPA.
 
 ### Duan (2026): The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement
 
@@ -62,6 +73,10 @@ An LLM system's performance depends on its harness, the code that decides what t
 ### Lin (2026): Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses
 
 Automates coding-agent harness engineering with a closed loop built on three observability pillars: each editable component is a file, so edits are explicit and revertible; millions of trajectory tokens are distilled into a layered evidence corpus; and each edit comes with a prediction checked in the next round. Ten iterations lift Terminal-Bench 2 pass@1 from 69.7% to 77.0%, above Codex's human-designed harness (71.9%), and the evolved harness transfers to SWE-bench Verified and other model families; gains come from tools, middleware and memory rather than the prompt.
+
+### Pan (2026): Evolving Agents in the Dark: Retrospective Harness Optimization via Self-Preference
+
+Harness optimizers usually score candidates on a labeled validation set, which is rarely available once an agent is deployed. Retrospective Harness Optimization (RHO) improves the harness (skills, tools, memory, workflows) from past trajectories alone: it selects a diverse coreset of hard past tasks, re-solves each several times in parallel, diagnoses failures through self-validation within a trajectory and self-consistency across trajectories, then picks among proposed harness updates by the agent's own pairwise preference. One round lifts a Codex-style CLI agent on SWE-Bench Pro from 59% to 78% with no external grading, gains hold in technical and knowledge work, and quality matches validation-driven evolution at about a third of its compute.
 
 ### Ye (2026): Meta Context Engineering via Agentic Skill Evolution
 
