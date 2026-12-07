@@ -1,0 +1,1400 @@
+{
+  "themes": {
+    "01": {
+      "name": "LLM Foundations and Model Families",
+      "overview": "Foundational papers (word2vec, Transformer, BERT, GPT), scaling laws and technical reports of the major model families (Llama, Qwen, Mixtral, DeepSeek, Apertus), plus Mixture-of-Experts architectures, the Nested Learning paradigm and the energy cost of training.",
+      "takeaways": [
+        "From word embeddings (2013) to the Transformer (2017), then large-scale pre-training: encoder (BERT) vs. decoder (GPT).",
+        "Scaling laws (Kaplan, Gopher): loss follows a power law in model size, data and compute, which guides budget allocation.",
+        "Mixture-of-Experts (Mixtral, surveys) increases capacity at near-constant inference cost; Qwen3 and Llama 4 adopt it.",
+        "Reasoning can emerge from pure RL (DeepSeek-R1); Qwen3 unifies thinking and non-thinking modes in one model.",
+        "Apertus: an open and compliant Swiss LLM (opt-out respect, massive multilinguality), relevant for European projects.",
+        "Sparse models and datacenter choice sharply reduce the carbon footprint of training (Patterson)."
+      ],
+      "see_also": "02, 04"
+    },
+    "02": {
+      "name": "RAG Retrieval and Embeddings",
+      "overview": "Retrieval-augmented generation: the founding paper, surveys, advanced variants (corrective, self-reflective, multi-source, graph-based, multimodal, agentic), embedding and reranking models, and document ingestion (Docling).",
+      "takeaways": [
+        "Evolution: naive RAG, then advanced, then modular (Gao 2024), then agentic (Singh, Li 2025).",
+        "Robustness: grade retrieved passages before generating (CRAG), or decide when to retrieve and critique outputs (Self-RAG).",
+        "Multi-source: pick the right source at the right time (MSPR) and resolve conflicts between sources (MultiRAG).",
+        "Embeddings: HyDE for zero-shot retrieval; BGE-M3 (dense, sparse, multi-vector) and Qwen3 Embedding for multilingual use.",
+        "Ingestion: PDF parsing quality (Docling, Granite Docling V2) conditions the whole pipeline.",
+        "Small local models (3B to 7B) with RAG/CAG are viable when privacy matters (Reza)."
+      ],
+      "see_also": "03, 04 (RL applied to RAG), 08, 09"
+    },
+    "03": {
+      "name": "Hallucination and Reliability",
+      "overview": "Taxonomies, measurement and mitigation of LLM hallucinations, plus uncertainty quantification.",
+      "takeaways": [
+        "Distinguish factuality hallucinations from faithfulness to the context (Huang).",
+        "Measure without gold answers (FEWL) or with a detector model (HHEM, Tamber).",
+        "Mitigate at inference (Chain-of-Verification), through RAG and reasoning (Li 2025), or during training (self-distillation, Kaplan 2026).",
+        "Token entropy provides a usable confidence signal (Chen 2024)."
+      ],
+      "see_also": "02, 08, 09 (Magesh: hallucinations of legal tools)"
+    },
+    "04": {
+      "name": "Post-training - RL RLHF and Fine-tuning",
+      "overview": "Reinforcement learning from human preferences, RLHF algorithms and frameworks, supervised and parameter-efficient fine-tuning (LoRA), and RL applied to optimizing RAG.",
+      "takeaways": [
+        "RLHF lineage: Christiano (2017), Stiennon (summarization), then the Kaufmann survey and Lambert's book as references.",
+        "Critic-free algorithms (GRPO, RLOO, REINFORCE++); OpenRLHF as a practical framework.",
+        "Reinforcement fine-tuning forgets less than SFT in continual post-training (Lai); offline RL cuts costs for code models (Wu).",
+        "LoRA remains the baseline PEFT method; beware of fine-tuning data extraction through backdoors (Zhang 2025).",
+        "RL for RAG: step-by-step reasoning and retrieval (R3-RAG), aligning the retriever with the final answer, multi-agent partitions (M-RAG)."
+      ],
+      "see_also": "01 (DeepSeek-R1), 02, 03 (Kaplan 2026)"
+    },
+    "05": {
+      "name": "Agents Reasoning and World Models",
+      "overview": "The building blocks of LLM agents (chain-of-thought, ReAct, Reflexion), planning, agent memory and world models.",
+      "takeaways": [
+        "CoT, then ReAct (reason and act), then Reflexion (learn from verbal feedback without updating weights).",
+        "Agent Q combines MCTS, self-critique and DPO for web agents.",
+        "Planning: the LLM as a step-wise search policy over PDDL through MCP (Göbel); dependency graphs between tools and procedures (Liu).",
+        "Memory is becoming a core component of agents (Hu survey).",
+        "World models: PAN simulates an interactive long-horizon world through generative latent prediction."
+      ],
+      "see_also": "06, 07, 11"
+    },
+    "06": {
+      "name": "Self-Improving Systems and Prompt Optimization",
+      "overview": "Automatic optimization of prompts, context and agent harnesses, up to recursive self-improvement.",
+      "takeaways": [
+        "Optimizable LLM programs: DSPy (pipeline compilation) and TextGrad (textual gradients).",
+        "Context engineering: contexts as evolving playbooks (ACE), co-evolution of skills and context (MCE).",
+        "Automated harness engineering: Meta-Harness (search over harness code), Self-Harness, AHE (observability).",
+        "Automated agent design (ADAS) through a meta-agent.",
+        "Conceptual frameworks for recursive self-improvement (Chen, Duan): what is improved, and with how much autonomy."
+      ],
+      "see_also": "05, 11 (AutoMedPrompt)"
+    },
+    "07": {
+      "name": "LLM Ensembles",
+      "overview": "Combining several LLMs: selection, fusion, mixtures of reasoning experts, and cache reuse between models of the same family.",
+      "takeaways": [
+        "Taxonomy: ensembling before, during or after inference (Chen survey).",
+        "Response selection or fusion: LLM-Blender (pairwise ranking then fusion), LLM-PeerReview (unsupervised cross-evaluation).",
+        "MoRE: prompt-specialized reasoning experts with selection by question type.",
+        "Deployment side: cascades and routing, made cheaper by KV-cache transfer (Heo)."
+      ],
+      "see_also": "01 (MoE), 05, 08"
+    },
+    "08": {
+      "name": "Evaluation and Benchmarks",
+      "overview": "Evaluation methods and frameworks: LLM-as-a-judge, automated RAG evaluation, benchmarks for creativity and multi-agent autonomy, quality of generated code.",
+      "takeaways": [
+        "LLM-as-a-judge: reliability and biases (Gu survey).",
+        "RAG: Ragas (reference-free), ARES (lightweight judges and PPI), GRADE (difficulty by hops and semantic distance).",
+        "Beyond exams: multi-agent autonomy over weeks (Emergence World), creativity over real-world knowledge (CresOWLve).",
+        "Generated code works but contains bugs, vulnerabilities and code smells (Sabra)."
+      ],
+      "see_also": "02, 03, 09 (legal benchmarks)"
+    },
+    "09": {
+      "name": "Legal AI - LLM RAG and Benchmarks",
+      "overview": "Language models specialized in law, legal RAG systems, legal benchmarks and the responsibility of LLM legal advice.",
+      "takeaways": [
+        "Domain adaptation: LEGAL-BERT, LexGLUE, then legal LLMs (LawGPT, Lawyer LLaMA) and legal prompt engineering.",
+        "Legal RAG: complexity-adaptive parameters (HyPA-RAG), reference and content embeddings (Poly-Vector), access-to-justice chatbots (LawPal).",
+        "Benchmarks: LegalBench-RAG (retrieval), LexRAG (multi-turn), Legal RAG Bench (end-to-end), claim-level (Das), Eval-RAG.",
+        "Even commercial hallucination-free tools hallucinate (Magesh): fine-grained evaluation remains necessary.",
+        "Legal experts call for responsible answering policies (Cheong)."
+      ],
+      "see_also": "02, 08, 10"
+    },
+    "10": {
+      "name": "Legal AI - Formal Logic and Data Protection",
+      "overview": "Formalization of norms (defeasible deontic logic), logical reasoning of LLMs, and data protection compliance (GDPR, EUDPR).",
+      "takeaways": [
+        "LLM pipeline: legal text, then atomic snippets, then DDL rules, then consistency checks (Horner).",
+        "Executing DDL rules with Answer Set Programming (Governatori).",
+        "Strengthening the logical reasoning of LLMs for legal applications (Nguyen).",
+        "Data protection: a GDPR ontology (Bartolini), compliance of privacy policies (Rahat), EDPS orientations on generative AI."
+      ],
+      "see_also": "09"
+    },
+    "11": {
+      "name": "Scientific and High-Stakes Applications",
+      "overview": "LLMs and agents applied to chemistry, autonomous scientific research, medicine, IoT and human-in-the-loop engineering optimization.",
+      "takeaways": [
+        "Tool-augmented agents for science: ChemCrow (chemistry tools), Coscientist (planning and running experiments).",
+        "Collaborative human/algorithm Bayesian optimization, then human/LLM in the loop (Savage, del Rio Chanona).",
+        "Medical prompt optimization with textual gradients (AutoMedPrompt).",
+        "Semantic Web of Things controlled in natural language (WoTBot)."
+      ],
+      "see_also": "05, 06"
+    }
+  },
+  "papers": [
+    {
+      "theme": "01",
+      "first_author": "Mikolov",
+      "year": 2013,
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "arxiv": "1301.3781",
+      "doi": null,
+      "url": null,
+      "summary": "Word2vec: the CBOW and Skip-gram architectures learn high-quality word vectors at low compute cost.",
+      "file": "01 - LLM Foundations and Model Families/Mikolov - 2013_Efficient Estimation Word Representation in Vector Space.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Vaswani",
+      "year": 2017,
+      "title": "Attention Is All You Need",
+      "arxiv": "1706.03762",
+      "doi": null,
+      "url": null,
+      "summary": "Introduces the Transformer, built entirely on attention with no recurrence or convolution; better translation quality and far more parallelizable.",
+      "file": "01 - LLM Foundations and Model Families/Vaswani - 2017_Attention is all you need.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Devlin",
+      "year": 2018,
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "arxiv": "1810.04805",
+      "doi": null,
+      "url": null,
+      "summary": "BERT: deep bidirectional pre-training (masked LM and next-sentence prediction), then fine-tuning with a single output layer; state of the art on GLUE and SQuAD.",
+      "file": "01 - LLM Foundations and Model Families/Devlin - 2018_BERT - Pre-training Deep Bidirectional Transformers for Language Understanding.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Radford",
+      "year": 2018,
+      "title": "Improving Language Understanding by Generative Pre-Training",
+      "arxiv": null,
+      "doi": null,
+      "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "summary": "GPT-1: unsupervised generative pre-training of a Transformer decoder, followed by task-specific discriminative fine-tuning.",
+      "file": "01 - LLM Foundations and Model Families/Radford - 2018_GPT - Improving Language Understanding by Generative Pre-training.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Kaplan",
+      "year": 2020,
+      "title": "Scaling Laws for Neural Language Models",
+      "arxiv": "2001.08361",
+      "doi": null,
+      "url": null,
+      "summary": "Loss follows a power law in model size, data and compute; larger models are more sample-efficient.",
+      "file": "01 - LLM Foundations and Model Families/Kaplan - 2020_Scaling Laws for Neural Language Models.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Patterson",
+      "year": 2021,
+      "title": "Carbon Emissions and Large Neural Network Training",
+      "arxiv": "2104.10350",
+      "doi": null,
+      "url": null,
+      "summary": "Energy and carbon footprint of T5, Meena, GShard, Switch and GPT-3; sparse models, datacenter and hardware choices cut CO2e by 100 to 1,000 times.",
+      "file": "01 - LLM Foundations and Model Families/Patterson - 2021_Carbon Emissions and Large Neural Network Training.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Rae",
+      "year": 2021,
+      "title": "Scaling Language Models: Methods, Analysis & Insights from Training Gopher",
+      "arxiv": "2112.11446",
+      "doi": null,
+      "url": null,
+      "summary": "Gopher (280B, DeepMind): effect of scale across 152 tasks, large gains in knowledge and smaller ones in reasoning; analysis of toxicity and bias.",
+      "file": "01 - LLM Foundations and Model Families/Rae - 2021_Scaling Language Models- Methods, Analysis & Insights from Training Gopher.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Touvron",
+      "year": 2023,
+      "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+      "arxiv": "2307.09288",
+      "doi": null,
+      "url": null,
+      "summary": "Llama 2 (7B to 70B) and Llama 2-Chat: pre-training, SFT and RLHF with a focus on safety; competitive open models.",
+      "file": "01 - LLM Foundations and Model Families/Touvron - 2023_Llama 2- Open Foundation and Fine-Tuned Chat Models.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Cai",
+      "year": 2024,
+      "title": "A Survey on Mixture of Experts in Large Language Models",
+      "arxiv": "2407.06204",
+      "doi": null,
+      "url": null,
+      "summary": "Survey of Mixture-of-Experts: algorithm design (gating, experts), systems and applications, with a full taxonomy.",
+      "file": "01 - LLM Foundations and Model Families/Cai - 2024_A Survey in Mixture of Experts.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Jiang",
+      "year": 2024,
+      "title": "Mixtral of Experts",
+      "arxiv": "2401.04088",
+      "doi": null,
+      "url": null,
+      "summary": "Mixtral 8x7B: sparse MoE routing each token to 2 of 8 experts (47B parameters, 13B active); matches or beats Llama 2 70B.",
+      "file": "01 - LLM Foundations and Model Families/Jiang - 2024_Mixtral of Experts.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Abdulla",
+      "year": 2025,
+      "title": "Evolution of Meta's LLaMA Models and Parameter-Efficient Fine-Tuning of Large Language Models: A Survey",
+      "arxiv": "2510.12178",
+      "doi": null,
+      "url": null,
+      "summary": "Review of LLaMA 1 to 4 (MoE, multimodal) and of the PEFT methods applied to them (LoRA, QLoRA, adapters, etc.).",
+      "file": "01 - LLM Foundations and Model Families/Abdulla - 2025_Llama evolution and fine-tuning.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Behrouz",
+      "year": 2025,
+      "title": "Nested Learning: The Illusion of Deep Learning Architectures",
+      "arxiv": "2512.24695",
+      "doi": null,
+      "url": null,
+      "summary": "Nested Learning: a model seen as a set of nested, multi-level optimization problems; directions for continual learning and memory (HOPE architecture).",
+      "file": "01 - LLM Foundations and Model Families/Behrouz - 2025_Nested Learning - Illusion of deep learning architectures.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "DeepSeek-AI",
+      "year": 2025,
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "arxiv": "2501.12948",
+      "doi": null,
+      "url": null,
+      "summary": "Reasoning emerges from pure RL (GRPO) without annotated traces (R1-Zero), followed by a multi-stage pipeline and distillation into small models.",
+      "file": "01 - LLM Foundations and Model Families/DeepSeek-AI - 2025_DeepSeek-R1- Incentivizing Reasoning Capability in LLMs via RL.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Project Apertus",
+      "year": 2025,
+      "title": "Apertus: Democratizing Open and Compliant LLMs for Global Language Environments",
+      "arxiv": "2509.14233",
+      "doi": null,
+      "url": null,
+      "summary": "Apertus: fully open Swiss LLMs (8B and 70B) built for compliance (retroactive opt-out respect, personal data filtering), covering over 1,800 languages.",
+      "file": "01 - LLM Foundations and Model Families/Project Apertus - 2025_Apertus - Democratizing Open and Compliant LLMs for Global Language Environments.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Qwen Team",
+      "year": 2025,
+      "title": "Qwen3 Technical Report",
+      "arxiv": "2505.09388",
+      "doi": null,
+      "url": null,
+      "summary": "Qwen3 (0.6B to 235B, dense and MoE): unified thinking and non-thinking modes with a thinking budget; 119 languages.",
+      "file": "01 - LLM Foundations and Model Families/Qwen Team - 2025_Qwen3 Technical Report.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Zhang",
+      "year": 2025,
+      "title": "Mixture of Experts in Large Language Models",
+      "arxiv": "2507.11181",
+      "doi": null,
+      "url": null,
+      "summary": "Review of MoE in LLMs: gating and routing, hierarchical and sparse configurations, multimodal use, deployments and open challenges.",
+      "file": "01 - LLM Foundations and Model Families/Zhang - 2025_Mixture of Experts in LLMs.pdf"
+    },
+    {
+      "theme": "01",
+      "first_author": "Panferov",
+      "year": 2026,
+      "title": "LLM Family Expansion via Distillation and Quantization",
+      "arxiv": "2605.29128",
+      "doi": null,
+      "url": null,
+      "summary": "Expands a model family through pre-training distillation (teacher logits) and quantization, cutting the cost of new model sizes.",
+      "file": "01 - LLM Foundations and Model Families/Panferov - 2026_LLM family expansion via distillation and quantization.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Lewis",
+      "year": 2020,
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "arxiv": "2005.11401",
+      "doi": null,
+      "url": null,
+      "summary": "The founding RAG paper: a seq2seq generator with non-parametric memory (Wikipedia index, DPR), in RAG-Sequence and RAG-Token variants.",
+      "file": "02 - RAG Retrieval and Embeddings/Lewis - 2020_Retrieval-Augmented Generation RAG for Knowledge-Intensive NLP tasks.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Gao",
+      "year": 2022,
+      "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+      "arxiv": "2212.10496",
+      "doi": null,
+      "url": null,
+      "summary": "HyDE: generate a hypothetical document with an LLM and encode it for zero-shot dense retrieval without relevance labels.",
+      "file": "02 - RAG Retrieval and Embeddings/Gao - 2022_Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Asai",
+      "year": 2023,
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "arxiv": "2310.11511",
+      "doi": null,
+      "url": null,
+      "summary": "Self-RAG: the model decides when to retrieve and critiques its own generations through reflection tokens.",
+      "file": "02 - RAG Retrieval and Embeddings/Asai - 2023_Self-RAG_ Learning to Retrieve, Generate, and Critique through Self-Reflection.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Gao",
+      "year": 2023,
+      "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+      "arxiv": "2312.10997",
+      "doi": null,
+      "url": null,
+      "summary": "Reference survey: naive, advanced and modular paradigms; retrieval, generation and augmentation; evaluation.",
+      "file": "02 - RAG Retrieval and Embeddings/Gao - 2023_RAG for LLMs A Survey.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Auer",
+      "year": 2024,
+      "title": "Docling Technical Report",
+      "arxiv": "2408.09869",
+      "doi": null,
+      "url": null,
+      "summary": "Docling: an open-source (MIT) PDF conversion package with layout analysis (DocLayNet) and table structure recognition (TableFormer).",
+      "file": "02 - RAG Retrieval and Embeddings/Auer - 2024_Docling Technical Report.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Cao",
+      "year": 2024,
+      "title": "Recent Advances in Text Embedding: A Comprehensive Review of Top-Performing Methods on the MTEB Benchmark",
+      "arxiv": "2406.01607",
+      "doi": null,
+      "url": null,
+      "summary": "Review of the top-ranked universal text embeddings on MTEB: data, LLM backbones, training methods.",
+      "file": "02 - RAG Retrieval and Embeddings/Cao - 2024_Recent advances in text embedding - A Comprehensive Review of Top-Performing Methods.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Chen",
+      "year": 2024,
+      "title": "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+      "arxiv": "2402.03216",
+      "doi": null,
+      "url": null,
+      "summary": "BGE-M3: a single model for dense, sparse and multi-vector retrieval, over 100 languages, up to 8,192 tokens; self-distillation.",
+      "file": "02 - RAG Retrieval and Embeddings/Chen - 2024_M3-Embedding- Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Gao",
+      "year": 2024,
+      "title": "Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable Frameworks",
+      "arxiv": "2407.21059",
+      "doi": null,
+      "url": null,
+      "summary": "Modular RAG: breaks RAG into reconfigurable modules and operators and describes flow patterns (linear, conditional, branching, looping).",
+      "file": "02 - RAG Retrieval and Embeddings/Gao - 2024_Modular RAG_ Transforming RAG Systems into LEGO-like Reconfigurable Frameworks.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Yan",
+      "year": 2024,
+      "title": "Corrective Retrieval Augmented Generation",
+      "arxiv": "2401.15884",
+      "doi": null,
+      "url": null,
+      "summary": "CRAG: a lightweight evaluator grades retrieved documents and triggers correction, web search or decompose-then-recompose.",
+      "file": "02 - RAG Retrieval and Embeddings/Yan - 2024_Corrective Retrieval Augmented Generation.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Zhao",
+      "year": 2024,
+      "title": "Towards Multi-Source Retrieval-Augmented Generation via Synergizing Reasoning and Preference-Driven Retrieval",
+      "arxiv": "2411.00689",
+      "doi": null,
+      "url": null,
+      "summary": "MSPR: multi-source adaptive RAG that reasons about when and what to retrieve and which source to use.",
+      "file": "02 - RAG Retrieval and Embeddings/Zhao - 2024_Towards Multi-Source Retrieval-Augmented Generation via Synergizing Reasoning and Preference-Driven Retrieval.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Guo",
+      "year": 2025,
+      "title": "RAG-Anything: All-in-One RAG Framework",
+      "arxiv": "2510.12323",
+      "doi": null,
+      "url": null,
+      "summary": "A unified multimodal RAG framework (text, images, tables, equations) with a dual knowledge graph.",
+      "file": "02 - RAG Retrieval and Embeddings/Guo - 2025_RAG-Anything_ All-in-One RAG Framework.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Li",
+      "year": 2025,
+      "title": "Towards Agentic RAG with Deep Reasoning: A Survey of RAG-Reasoning Systems in LLMs",
+      "arxiv": "2507.09477",
+      "doi": null,
+      "url": null,
+      "summary": "Survey linking RAG and reasoning: reasoning-enhanced RAG, RAG-enhanced reasoning, and synergized agentic systems.",
+      "file": "02 - RAG Retrieval and Embeddings/Li - 2025_Towards Agentic RAG with Deep Reasoning.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Reza",
+      "year": 2025,
+      "title": "Small Models, Big Support: A Local LLM Framework for Educator-Centric Content Creation and Assessment with RAG and CAG",
+      "arxiv": "2506.05925",
+      "doi": null,
+      "url": null,
+      "summary": "Open-source framework for teachers using small local LLMs (3B to 7B) that combines RAG and CAG to create and assess content.",
+      "file": "02 - RAG Retrieval and Embeddings/Reza - 2025_Small Models, Big Support_ A Local LLM Framework for Educator-Centric Content Creation and Assessment with RAG and CAG.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Singh",
+      "year": 2025,
+      "title": "Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG",
+      "arxiv": "2501.09136",
+      "doi": null,
+      "url": null,
+      "summary": "Survey of agentic RAG: autonomous agents (planning, reflection, tools, multi-agent) built into the RAG pipeline; taxonomy.",
+      "file": "02 - RAG Retrieval and Embeddings/Singh - 2025_Agentic Retrieval-Augmented Generation_ A Survey on Agentic RAG.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Wu",
+      "year": 2025,
+      "title": "MultiRAG: A Knowledge-guided Framework for Mitigating Hallucination in Multi-source Retrieval Augmented Generation",
+      "arxiv": "2508.03553",
+      "doi": null,
+      "url": null,
+      "summary": "MultiRAG: multi-source knowledge graphs and source reliability estimation to limit hallucinations caused by conflicts.",
+      "file": "02 - RAG Retrieval and Embeddings/Wu - 2025_MultiRAG_ A Knowledge-guided Framework for Mitigating Hallucination in Multi-source Retrieval Augmented Generation.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Zhang",
+      "year": 2025,
+      "title": "Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models",
+      "arxiv": "2506.05176",
+      "doi": null,
+      "url": null,
+      "summary": "Qwen3 Embedding and Reranker series: multi-stage training, LLM-generated synthetic data, model merging; top of multilingual MTEB.",
+      "file": "02 - RAG Retrieval and Embeddings/Zhang - 2025_Qwen3 Embedding_ Advancing Text Embedding and Reranking Through Foundation Models.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Nassar",
+      "year": 2026,
+      "title": "Granite Docling V2: Technical Report",
+      "arxiv": "2611.37727",
+      "doi": null,
+      "url": null,
+      "summary": "Granite Docling V2 (500M and 2B): compact VLMs that turn a page into DocLang, a structured representation (type, position, reading order).",
+      "file": "02 - RAG Retrieval and Embeddings/Nassar - 2026_Granite Docling V2- Technical Report.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Wampler",
+      "year": 2026,
+      "title": "Engineering the RAG Stack: A Comprehensive Review of the Architecture and Trust Frameworks for RAG Systems",
+      "arxiv": "2601.05264",
+      "doi": null,
+      "url": null,
+      "summary": "Engineering-oriented systematic review (2018 to 2025): RAG architectures, retrieval strategies, fusion and orchestration; a practical guide.",
+      "file": "02 - RAG Retrieval and Embeddings/Wampler - 2026_Engineering the RAG Stack.pdf"
+    },
+    {
+      "theme": "02",
+      "first_author": "Wedge",
+      "year": 2026,
+      "title": "Reducing Hallucinations in Complex Question Answering using Simple Graph-based Retrieval-Augmented Generation",
+      "arxiv": "2606.05901",
+      "doi": null,
+      "url": null,
+      "summary": "A simple, lightweight graph-based RAG to reduce hallucinations in complex QA.",
+      "file": "02 - RAG Retrieval and Embeddings/Wedge - 2026_Reducing Hallucinations in Complex Question Answering using Simple Graph-based Retrieval-Augmented Generation (long version).pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Dhuliawala",
+      "year": 2023,
+      "title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+      "arxiv": "2309.11495",
+      "doi": null,
+      "url": null,
+      "summary": "Chain-of-Verification: draft, plan verification questions, answer them independently, then write the final answer; fewer hallucinations.",
+      "file": "03 - Hallucination and Reliability/Dhuliawala - 2023_Chain of Verification reduces hallucination.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Huang",
+      "year": 2023,
+      "title": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+      "arxiv": "2311.05232",
+      "doi": "10.1145/3703155",
+      "url": null,
+      "summary": "Reference survey: taxonomy (factuality vs. faithfulness), causes (data, training, inference), detection, benchmarks and mitigation.",
+      "file": "03 - Hallucination and Reliability/Huang - 2023_A Survey on Hallucination in Large Language Models - Principles, Taxonomy, Challenges, and Open Questions.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Chen",
+      "year": 2024,
+      "title": "Out of the Black Box: Uncertainty Quantification for LLMs via Conditional Probabilities",
+      "arxiv": null,
+      "doi": "10.3386/w34965",
+      "url": null,
+      "summary": "Inner confidence based on the entropy of token probabilities: more confident predictions are more accurate (finance case study).",
+      "file": "03 - Hallucination and Reliability/Chen - 2024_Uncertainty Quantification for LLMs via conditional probabilities.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Wei",
+      "year": 2024,
+      "title": "Measuring and Reducing LLM Hallucination without Gold-Standard Answers",
+      "arxiv": "2402.10412",
+      "doi": null,
+      "url": null,
+      "summary": "FEWL: measures hallucinations without gold answers by weighting several reference LLMs; ways to reduce them.",
+      "file": "03 - Hallucination and Reliability/Wei - 2024_Measuring and Reducing LLM Hallucination without Gold-Standard Answers.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Li",
+      "year": 2025,
+      "title": "Mitigating Hallucination in Large Language Models: An Application-Oriented Survey on RAG, Reasoning, and Agentic Systems",
+      "arxiv": "2510.24476",
+      "doi": null,
+      "url": null,
+      "summary": "Application-oriented survey: how RAG and reasoning, alone or combined in agentic systems, mitigate hallucinations.",
+      "file": "03 - Hallucination and Reliability/Li - 2025_Mitigating Hallucination in LLMs _ An Application-Oriented Survey on RAG, Reasoning, and Agentic Systems.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Tamber",
+      "year": 2025,
+      "title": "Benchmarking LLM Faithfulness in RAG with Evolving Leaderboards",
+      "arxiv": "2505.04847",
+      "doi": null,
+      "url": null,
+      "summary": "Vectara's hallucination leaderboard (HHEM) for faithfulness in summarization and RAG; its limits and a new evolving leaderboard.",
+      "file": "03 - Hallucination and Reliability/Tamber - 2025_Benchmarking LLM Faithfulness in RAG with Evolving Leaderboards.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Kaplan",
+      "year": 2026,
+      "title": "Why Fine-Tuning Encourages Hallucinations and How to Fix It",
+      "arxiv": "2604.15574",
+      "doi": null,
+      "url": null,
+      "summary": "SFT on new facts increases hallucinations; self-distillation-regularized SFT limits knowledge degradation.",
+      "file": "03 - Hallucination and Reliability/Kaplan - 2026_Why Fine-Tuning Encourages Hallucinations and How to Fix It.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Christiano",
+      "year": 2017,
+      "title": "Deep Reinforcement Learning from Human Preferences",
+      "arxiv": "1706.03741",
+      "doi": null,
+      "url": null,
+      "summary": "RL from human preferences between pairs of trajectory segments: a learned reward model, with feedback on less than 1% of interactions (Atari, MuJoCo).",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Christiano - 2017_Deep Reinforcement Learning from Human Preferences.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Stiennon",
+      "year": 2020,
+      "title": "Learning to Summarize from Human Feedback",
+      "arxiv": "2009.01325",
+      "doi": null,
+      "url": null,
+      "summary": "RLHF for summarization: a reward model trained on human comparisons, then PPO; outperforms the reference summaries.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Stiennon - 2020_Learning to summarize from human feedback.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Hu",
+      "year": 2021,
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "arxiv": "2106.09685",
+      "doi": null,
+      "url": null,
+      "summary": "LoRA: frozen pre-trained weights plus trainable low-rank matrices; up to 10,000 times fewer trainable parameters.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Hu - 2021_LoRA - Low-Rank adaptation of LLM.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Kaufmann",
+      "year": 2023,
+      "title": "A Survey of Reinforcement Learning from Human Feedback",
+      "arxiv": "2312.14925",
+      "doi": null,
+      "url": null,
+      "summary": "Comprehensive RLHF survey: feedback types, reward modeling, policy optimization, theory and applications.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Kaufmann - 2023_A Survey of Reinforcement Learning from Human Feedback.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Hu",
+      "year": 2024,
+      "title": "OpenRLHF: An Easy-to-use, Scalable and High-performance RLHF Framework",
+      "arxiv": "2405.11143",
+      "doi": null,
+      "url": null,
+      "summary": "OpenRLHF: an open-source RLHF and RLVR framework (Ray, vLLM, DeepSpeed), simple and scalable.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Hu - 2024_OpenRLHF- An Easy-to-use, Scalable and High-performance RLHF Framework.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Parthasarathy",
+      "year": 2024,
+      "title": "The Ultimate Guide to Fine-Tuning LLMs from Basics to Breakthroughs",
+      "arxiv": "2408.13296",
+      "doi": null,
+      "url": null,
+      "summary": "Technical guide to LLM fine-tuning: a seven-stage pipeline, PEFT, data, evaluation and deployment.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Parthasarathy - 2024_Ultimate Guide to Fine-Tuning LLMs.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Wang",
+      "year": 2024,
+      "title": "M-RAG: Reinforcing Large Language Model Performance through Retrieval-Augmented Generation with Multiple Partitions",
+      "arxiv": "2405.16420",
+      "doi": null,
+      "url": null,
+      "summary": "M-RAG: a partitioned memory base and multi-agent RL to select the partition and refine retrieved memories.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Wang - 2024_M-Rag - Reinforcement LLM Perf through RAG with Multiple Partitions.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Zhang",
+      "year": 2024,
+      "title": "Preference-Based Multi-Agent Reinforcement Learning: Data Coverage and Algorithmic Techniques",
+      "arxiv": "2409.00717",
+      "doi": null,
+      "url": null,
+      "summary": "Multi-agent RL from offline preferences: theoretical bounds (unilateral coverage) and algorithmic techniques.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Zhang - 2024_Preference-Based Multi-Agent Reinforcement Learning- Data Coverage and Algorithmic Techniques.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Hu",
+      "year": 2025,
+      "title": "REINFORCE++: Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization",
+      "arxiv": "2501.03262",
+      "doi": null,
+      "url": null,
+      "summary": "REINFORCE++: critic-free RL with global advantage normalization, more stable and less biased than GRPO and RLOO.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Hu - 2025_REINFORCE++- Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Lai",
+      "year": 2025,
+      "title": "Reinforcement Fine-Tuning Naturally Mitigates Forgetting in Continual Post-Training",
+      "arxiv": "2507.05386",
+      "doi": null,
+      "url": null,
+      "summary": "Reinforcement fine-tuning naturally mitigates forgetting in continual post-training compared with SFT; RIF-RFT sample filtering.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Lai - 2025_Reinforcement Fine-Tuning Naturally Mitigates Forgetting in Continual Post-Training.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Lambert",
+      "year": 2025,
+      "title": "Reinforcement Learning from Human Feedback",
+      "arxiv": "2504.12501",
+      "doi": null,
+      "url": null,
+      "summary": "Reference book on RLHF and post-training: instruction tuning, reward models, PPO and DPO, RL with verifiable rewards.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Lambert - 2025_Reinforcement Learning from Human Feedback.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Li",
+      "year": 2025,
+      "title": "R3-RAG: Learning Step-by-Step Reasoning and Retrieval for LLMs via Reinforcement Learning",
+      "arxiv": "2505.23794",
+      "doi": null,
+      "url": null,
+      "summary": "R3-RAG: RL with outcome and relevance rewards to learn step-by-step reasoning and retrieval.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Li - 2025_R3-RAG - Learning Step-by-Step Reasoning and Retrieval for LLMs via RL.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Zhang",
+      "year": 2025,
+      "title": "Be Careful When Fine-tuning On Open-Source LLMs: Your Fine-tuning Data Could Be Secretly Stolen!",
+      "arxiv": "2505.15656",
+      "doi": null,
+      "url": null,
+      "summary": "Risk: the provider of an open-source LLM can extract private fine-tuning data through a backdoor, with black-box access only.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Zhang - 2025_Be Careful When Fine-tuning On Open-Source LLMs.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Wu",
+      "year": 2026,
+      "title": "Efficient Post-training of LLMs for Code Generation With Offline Reinforcement Learning",
+      "arxiv": "2605.28409",
+      "doi": null,
+      "url": null,
+      "summary": "Offline RL to post-train code models from existing datasets, far cheaper than online RL.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Wu - 2026_Efficient Post-training of LLMs for Code Generation With Offline Reinforcement Learning.pdf"
+    },
+    {
+      "theme": "04",
+      "first_author": "Zhang",
+      "year": 2026,
+      "title": "Reinforcement Fine-Tuning for History-Aware Dense Retriever in RAG",
+      "arxiv": "2602.03645",
+      "doi": null,
+      "url": null,
+      "summary": "RL fine-tuning of a history-aware dense retriever, aligned with the correctness of the final answer.",
+      "file": "04 - Post-training - RL RLHF and Fine-tuning/Zhang - 2026_Reinforcement Fine-Tuning for History-Aware Dense Retriever in RAG.pdf"
+    },
+    {
+      "theme": "05",
+      "first_author": "Wei",
+      "year": 2022,
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "arxiv": "2201.11903",
+      "doi": null,
+      "url": null,
+      "summary": "Chain-of-thought prompting: a few exemplars with intermediate steps are enough for reasoning to emerge in large models.",
+      "file": "05 - Agents Reasoning and World Models/Wei - 2022_Chain-of-Thought Prompting Elicits Reasoning in LLM.pdf"
+    },
+    {
+      "theme": "05",
+      "first_author": "Yao",
+      "year": 2022,
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "arxiv": "2210.03629",
+      "doi": null,
+      "url": null,
+      "summary": "ReAct: interleaved reasoning traces and actions (tools, environment); better interpretability and fewer hallucinations.",
+      "file": "05 - Agents Reasoning and World Models/Yao - 2022_ReAct - Synergizing Reasoning and Acting in Language Models.pdf"
+    },
+    {
+      "theme": "05",
+      "first_author": "Shinn",
+      "year": 2023,
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "arxiv": "2303.11366",
+      "doi": null,
+      "url": null,
+      "summary": "Reflexion: agents verbally reflect on feedback and store the reflections in an episodic memory, without weight updates.",
+      "file": "05 - Agents Reasoning and World Models/Shinn - 2023_Reflexion - Language Agents with Verbal Reinforcement Learning.pdf"
+    },
+    {
+      "theme": "05",
+      "first_author": "Putta",
+      "year": 2024,
+      "title": "Agent Q: Advanced Reasoning and Learning for Autonomous AI Agents",
+      "arxiv": "2408.07199",
+      "doi": null,
+      "url": null,
+      "summary": "Agent Q: MCTS, self-critique and iterative DPO for autonomous web agents; large success gains on real-world booking.",
+      "file": "05 - Agents Reasoning and World Models/Putta - 2024_Agent Q- Advanced Reasoning and Learning for Autonomous AI Agents.pdf"
+    },
+    {
+      "theme": "05",
+      "first_author": "Hu",
+      "year": 2025,
+      "title": "Memory in the Age of AI Agents: A Survey",
+      "arxiv": "2512.13564",
+      "doi": null,
+      "url": null,
+      "summary": "Survey of memory in AI agents: forms, functions and dynamics (formation, evolution, retrieval); benchmarks and outlook.",
+      "file": "05 - Agents Reasoning and World Models/Hu - 2025_Memory in the Age of AI Agents- A Survey.pdf"
+    },
+    {
+      "theme": "05",
+      "first_author": "Liu",
+      "year": 2025,
+      "title": "Bridging Tool Dependencies and Domain Knowledge: A Graph-Based Framework for In-Context Planning",
+      "arxiv": "2510.24690",
+      "doi": null,
+      "url": null,
+      "summary": "A tool knowledge graph (from schemas) fused with a graph built from documents and SOPs, to generate exemplar plans in context.",
+      "file": "05 - Agents Reasoning and World Models/Liu - 2025_Bridging Tool Dependencies and Domain Knowledge- A Graph-Based Framework for In-Context Planning.pdf"
+    },
+    {
+      "theme": "05",
+      "first_author": "PAN Team",
+      "year": 2025,
+      "title": "PAN: A World Model for General, Interactable, and Long-Horizon World Simulation",
+      "arxiv": "2511.09057",
+      "doi": null,
+      "url": null,
+      "summary": "PAN: an interactive long-horizon world model (generative latent prediction), conditioned on language actions and grounded in video.",
+      "file": "05 - Agents Reasoning and World Models/PAN Team - 2025_PAN - World model for general interactable long-horizon world simulation.pdf"
+    },
+    {
+      "theme": "05",
+      "first_author": "Göbel",
+      "year": 2026,
+      "title": "Agentic LLM Planning via Step-Wise PDDL Simulation: An Empirical Characterisation",
+      "arxiv": "2603.06064",
+      "doi": null,
+      "url": null,
+      "summary": "PyPDDLEngine: a PDDL simulator exposed through MCP, with the LLM acting as a step-by-step search policy; compared with classical planners.",
+      "file": "05 - Agents Reasoning and World Models/Göbel - 2026_Agentic LLM Planning via Step-Wise PDDL Simulation- An Empirical Characterisation.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Khattab",
+      "year": 2023,
+      "title": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+      "arxiv": "2310.03714",
+      "doi": null,
+      "url": null,
+      "summary": "DSPy: declarative LLM pipelines (modules and signatures) compiled and optimized automatically by bootstrapping demonstrations.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Khattab - 2023_DSPy- Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Hu",
+      "year": 2024,
+      "title": "Automated Design of Agentic Systems",
+      "arxiv": "2408.08435",
+      "doi": null,
+      "url": null,
+      "summary": "ADAS: a meta-agent programs new agents in code (Meta Agent Search) that outperform hand-designed ones.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Hu - 2024_Automated Design of Agentic Systems.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Yuksekgonul",
+      "year": 2024,
+      "title": "TextGrad: Automatic Differentiation via Text",
+      "arxiv": "2406.07496",
+      "doi": null,
+      "url": null,
+      "summary": "TextGrad: automatic differentiation through textual LLM feedback to optimize prompts, code and solutions in compound systems.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Yuksekgonul - 2024_TextGrad - Automatic Differentiation via Text.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Zhang",
+      "year": 2025,
+      "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+      "arxiv": "2510.04618",
+      "doi": null,
+      "url": null,
+      "summary": "ACE: contexts as evolving playbooks (generate, reflect, curate) to avoid brevity bias and context collapse.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Zhang - 2025_Agentic Context Engineering.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Chen",
+      "year": 2026,
+      "title": "Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops",
+      "arxiv": "2607.07663",
+      "doi": null,
+      "url": null,
+      "summary": "Survey of 1,250 self-improvement papers (2024 to 2026) along two axes: what is improved and how autonomous the process is.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Chen - 2026_Recursive Self-Improvement in AI- From Bounded Self-Refinement to Autonomous Research Loops.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Duan",
+      "year": 2026,
+      "title": "The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement",
+      "arxiv": "2609.11873",
+      "doi": null,
+      "url": null,
+      "summary": "Roadmap for recursive self-improvement (RSI): autonomy levels, the HCI index, scenarios (science, embodied AI, software).",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Duan - 2026_The Last AI Built By Humans - Toward Genuine Recursive Self-Improvement.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Lee",
+      "year": 2026,
+      "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+      "arxiv": "2603.28052",
+      "doi": null,
+      "url": null,
+      "summary": "Meta-Harness: outer-loop search over harness code, with an agentic proposer that reads the code, scores and traces.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Lee - 2026_Meta-Harness- End-to-End Optimization of Model Harnesses.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Lin",
+      "year": 2026,
+      "title": "Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses",
+      "arxiv": "2604.25850",
+      "doi": null,
+      "url": null,
+      "summary": "Agentic Harness Engineering: a closed loop that evolves coding-agent harnesses, built on three observability pillars.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Lin - 2026_Agentic Harness Engineering- Observability-Driven Automatic Evolution of Coding-Agent Harnesses.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Ye",
+      "year": 2026,
+      "title": "Meta Context Engineering via Agentic Skill Evolution",
+      "arxiv": "2601.21557",
+      "doi": null,
+      "url": null,
+      "summary": "Meta Context Engineering: a bi-level framework where a meta-agent evolves context engineering skills and context artifacts.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Ye - 2026_Meta Context Engineering via Agentic Skill Evolution.pdf"
+    },
+    {
+      "theme": "06",
+      "first_author": "Zhang",
+      "year": 2026,
+      "title": "Self-Harness: Harnesses That Improve Themselves",
+      "arxiv": "2606.09498",
+      "doi": null,
+      "url": null,
+      "summary": "Self-Harness: the agent iteratively improves its own harness, with no human engineer or stronger external agent.",
+      "file": "06 - Self-Improving Systems and Prompt Optimization/Zhang - 2026_Self-Harness- Harnesses That Improve Themselves.pdf"
+    },
+    {
+      "theme": "07",
+      "first_author": "Jiang",
+      "year": 2023,
+      "title": "LLM-Blender: Ensembling Large Language Models with Pairwise Ranking and Generative Fusion",
+      "arxiv": "2306.02561",
+      "doi": null,
+      "url": null,
+      "summary": "LLM-Blender: PairRanker (pairwise comparison) then GenFuser (generative fusion) of outputs from several open-source LLMs.",
+      "file": "07 - LLM Ensembles/Jiang - 2023_LLM-Blender- Ensembling Large Language Models with Pairwise Ranking and Generative Fusion.pdf"
+    },
+    {
+      "theme": "07",
+      "first_author": "Si",
+      "year": 2023,
+      "title": "Getting MoRE out of Mixture of Language Model Reasoning Experts",
+      "arxiv": "2305.14628",
+      "doi": "10.18653/v1/2023.findings-emnlp.552",
+      "url": null,
+      "summary": "MoRE: experts specialized by reasoning type (factual, multi-hop, math, commonsense) with answer selection; can abstain.",
+      "file": "07 - LLM Ensembles/Si - 2023_Getting MoRE out of Mixture of Language Model Reasoning Experts.pdf"
+    },
+    {
+      "theme": "07",
+      "first_author": "Chen",
+      "year": 2025,
+      "title": "Harnessing Multiple Large Language Models: A Survey on LLM Ensemble",
+      "arxiv": "2502.18036",
+      "doi": null,
+      "url": null,
+      "summary": "First systematic survey of LLM ensembling: taxonomy (before, during, after inference), methods, benchmarks.",
+      "file": "07 - LLM Ensembles/Chen - 2025_Harnessing Multiple Large Language Models- A Survey on LLM Ensemble.pdf"
+    },
+    {
+      "theme": "07",
+      "first_author": "Chen",
+      "year": 2025,
+      "title": "Scoring, Reasoning, and Selecting the Best! Ensembling Large Language Models via a Peer-Review Process",
+      "arxiv": "2512.23213",
+      "doi": null,
+      "url": null,
+      "summary": "LLM-PeerReview: unsupervised ensembling where LLMs evaluate each other (scoring, reasoning, selection), like peer review.",
+      "file": "07 - LLM Ensembles/Chen - 2025_Scoring, Reasoning, and Selecting the Best! Ensembling Large Language Models via a Peer-Review Process.pdf"
+    },
+    {
+      "theme": "07",
+      "first_author": "Heo",
+      "year": 2026,
+      "title": "Cross-Model KV Cache Transfer in LLM Families: A Closed-Form Linear Mapping for Prefill Reuse",
+      "arxiv": "2608.03893",
+      "doi": null,
+      "url": null,
+      "summary": "KV-cache transfer between models of the same family through a closed-form linear mapping, to skip prefill during cascades and routing.",
+      "file": "07 - LLM Ensembles/Heo - 2026_Cross-Model KV Cache Transfer in LLM Families- A Closed-Form Linear Mapping for Prefill Reuse.pdf"
+    },
+    {
+      "theme": "08",
+      "first_author": "Es",
+      "year": 2023,
+      "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+      "arxiv": "2309.15217",
+      "doi": null,
+      "url": null,
+      "summary": "Ragas: reference-free evaluation of RAG pipelines (faithfulness, answer relevance, context relevance).",
+      "file": "08 - Evaluation and Benchmarks/Es - 2023_Ragas- Automated Evaluation of Retrieval Augmented Generation.pdf"
+    },
+    {
+      "theme": "08",
+      "first_author": "Saad-Falcon",
+      "year": 2023,
+      "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+      "arxiv": "2311.09476",
+      "doi": null,
+      "url": null,
+      "summary": "ARES: automated RAG evaluation with lightweight judges trained on synthetic data plus a small human annotation set (PPI).",
+      "file": "08 - Evaluation and Benchmarks/Saad-Falcon - 2023_ARES- An Automated Evaluation Framework for Retrieval-Augmented Generation Systems.pdf"
+    },
+    {
+      "theme": "08",
+      "first_author": "Gu",
+      "year": 2024,
+      "title": "A Survey on LLM-as-a-Judge",
+      "arxiv": "2411.15594",
+      "doi": "10.1016/j.xinn.2025.101253",
+      "url": null,
+      "summary": "LLM-as-a-judge survey: formal definition, reliability, biases, improvement methods and a benchmark of judge reliability.",
+      "file": "08 - Evaluation and Benchmarks/Gu - 2024_Survey on LLM-as-a-Judge.pdf"
+    },
+    {
+      "theme": "08",
+      "first_author": "Lee",
+      "year": 2025,
+      "title": "GRADE: Generating Multi-hop QA and Fine-grained Difficulty Matrix for RAG Evaluation",
+      "arxiv": "2508.16994",
+      "doi": null,
+      "url": null,
+      "summary": "GRADE: RAG difficulty modeled by reasoning depth (hops) and semantic distance; synthetic multi-hop dataset.",
+      "file": "08 - Evaluation and Benchmarks/Lee - 2025_GRADE- Generating multi-hop QA and fine-gRAined Difficulty matrix for RAG Evaluation.pdf"
+    },
+    {
+      "theme": "08",
+      "first_author": "Sabra",
+      "year": 2025,
+      "title": "Assessing the Quality and Security of AI-Generated Code: A Quantitative Analysis",
+      "arxiv": "2508.14727",
+      "doi": null,
+      "url": null,
+      "summary": "Static analysis (SonarQube) of Java code generated by 5 LLMs on 4,442 tasks: frequent bugs, vulnerabilities and code smells.",
+      "file": "08 - Evaluation and Benchmarks/Sabra - 2025_Assessing the Quality and Security of AI-Generated Code- A Quantitative Analysis.pdf"
+    },
+    {
+      "theme": "08",
+      "first_author": "Akkil",
+      "year": 2026,
+      "title": "Emergence World: A Platform for Evaluating Long-Horizon Multi-Agent Autonomy",
+      "arxiv": "2606.08367",
+      "doi": null,
+      "url": null,
+      "summary": "Emergence World: a continuously running multi-agent simulation that measures behavioral drift, governance and cross-influence over weeks.",
+      "file": "08 - Evaluation and Benchmarks/Akkil - 2026_Emergence World- A Platform for Evaluating Long-Horizon Multi-Agent Autonomy.pdf"
+    },
+    {
+      "theme": "08",
+      "first_author": "Ismayilzada",
+      "year": 2026,
+      "title": "CresOWLve: Benchmarking Creative Problem-Solving Over Real-World Knowledge",
+      "arxiv": "2604.03374",
+      "doi": null,
+      "url": null,
+      "summary": "CresOWLve: a benchmark of creative problem-solving over real-world knowledge (lateral thinking, analogy).",
+      "file": "08 - Evaluation and Benchmarks/Ismayilzada - 2026_CresOWLve - Benchmarking Creative Problem-Solving Over Real-World Knowledge.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Chalkidis",
+      "year": 2020,
+      "title": "LEGAL-BERT: The Muppets straight out of Law School",
+      "arxiv": "2010.02559",
+      "doi": null,
+      "url": null,
+      "summary": "LEGAL-BERT: strategies to adapt BERT to law (as is, continued pre-training, from scratch); released models.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Chalkidis - 2020_LEGAL-BERT.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Chalkidis",
+      "year": 2021,
+      "title": "LexGLUE: A Benchmark Dataset for Legal Language Understanding in English",
+      "arxiv": "2110.00976",
+      "doi": null,
+      "url": null,
+      "summary": "LexGLUE: a legal language understanding benchmark in English (7 tasks).",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Chalkidis - 2021_LexGLUE- A Benchmark Dataset for Legal Language Understanding in English.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Trautmann",
+      "year": 2022,
+      "title": "Legal Prompt Engineering for Multilingual Legal Judgement Prediction",
+      "arxiv": "2212.02199",
+      "doi": null,
+      "url": null,
+      "summary": "Zero-shot legal prompt engineering for multilingual legal judgement prediction (ECHR, Swiss Federal Supreme Court).",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Trautmann - 2022_Legal Prompt Engineering for Multilingual Legal Judgement Prediction.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Huang",
+      "year": 2023,
+      "title": "Lawyer LLaMA: Enhancing LLMs with Legal Knowledge",
+      "arxiv": "2305.15062",
+      "doi": null,
+      "url": null,
+      "summary": "Lawyer LLaMA: legal knowledge injection during continual training, expert-written instruction tuning and retrieval to limit hallucinations.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Huang - 2023_Lawyer LLaMA- Enhancing LLMs with Legal Knowledge.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Ryu",
+      "year": 2023,
+      "title": "Retrieval-based Evaluation for LLMs: A Case Study in Korean Legal QA",
+      "arxiv": null,
+      "doi": null,
+      "url": "https://aclanthology.org/2023.nllp-1.13",
+      "summary": "Eval-RAG: judges the validity of generated text against retrieved documents; Korean legal QA case study.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Ryu - 2023_Retrieval-based Evaluation for LLMs - Case study in Korean Legal QA.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Cheong",
+      "year": 2024,
+      "title": "(A)I Am Not a Lawyer, But...: Engaging Legal Experts towards Responsible LLM Policies for Legal Advice",
+      "arxiv": "2402.01864",
+      "doi": null,
+      "url": null,
+      "summary": "Workshops with 20 legal experts to define when and how an LLM should give legal advice.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Cheong - 2024_I Am Not a Lawyer, But...- Engaging Legal Experts towards Responsible LLM Policies for Legal Advice.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Kalra",
+      "year": 2024,
+      "title": "HyPA-RAG: A Hybrid Parameter Adaptive Retrieval-Augmented Generation System for AI Legal and Policy Applications",
+      "arxiv": "2409.09046",
+      "doi": null,
+      "url": null,
+      "summary": "HyPA-RAG: hybrid RAG (dense, sparse, graph) with parameters adapted to query complexity; NYC Local Law 144 use case.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Kalra - 2024_HyPA-RAG_ A Hybrid Parameter Adaptive Retrieval-Augmented Generation System for AI Legal and Policy Applications.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Magesh",
+      "year": 2024,
+      "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+      "arxiv": "2405.20362",
+      "doi": "10.1111/jels.12413",
+      "url": null,
+      "summary": "Evaluation of commercial legal research tools (Lexis+, Westlaw): despite RAG, they hallucinate in 17% to 33% of cases.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Magesh - 2024_Hallucination-Free - Assessing the Reliability of Leading Legal Research Tools.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Pipitone",
+      "year": 2024,
+      "title": "LegalBench-RAG: A Benchmark for Retrieval-Augmented Generation in the Legal Domain",
+      "arxiv": "2408.10343",
+      "doi": null,
+      "url": null,
+      "summary": "LegalBench-RAG: the first benchmark focused on the retrieval step of legal RAG (minimal, precise snippets).",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Pipitone - 2024_LegalBench-RAG_ A Benchmark for Retrieval-Augmented Generation in the Legal Domain.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Zhou",
+      "year": 2024,
+      "title": "LawGPT: A Chinese Legal Knowledge-Enhanced Large Language Model",
+      "arxiv": "2406.04614",
+      "doi": null,
+      "url": null,
+      "summary": "LawGPT: an open-source Chinese legal LLM (legal-oriented pre-training and supervised fine-tuning on legal tasks).",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Zhou - 2024_LawGPT- A Chinese Legal Knowledge-Enhanced Large Language Model.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Li",
+      "year": 2025,
+      "title": "LexRAG: Benchmarking Retrieval-Augmented Generation in Multi-Turn Legal Consultation Conversation",
+      "arxiv": "2502.20640",
+      "doi": null,
+      "url": null,
+      "summary": "LexRAG: a RAG benchmark for multi-turn legal consultation (1,013 dialogues, 17,228 legal articles).",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Li - 2025_LexRAG_ Benchmarking Retrieval-Augmented Generation in Multi-Turn Legal Consultation Conversation.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Lima",
+      "year": 2025,
+      "title": "Poly-Vector Retrieval: Reference and Content Embeddings for Legal Documents",
+      "arxiv": "2504.10508",
+      "doi": null,
+      "url": null,
+      "summary": "Poly-Vector Retrieval: separate embeddings for references (norm labels) and content of legal texts.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Lima - 2025_Poly-Vector Retrieval_ Reference and Content Embeddings for Legal Documents.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Panchal",
+      "year": 2025,
+      "title": "LawPal: A Retrieval Augmented Generation Based System for Enhanced Legal Accessibility in India",
+      "arxiv": "2502.16573",
+      "doi": null,
+      "url": null,
+      "summary": "LawPal: a RAG legal chatbot (FAISS) for access to law in India.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Panchal - 2025_LawPal - A Retrieval Augmented Generation Based System for Enhanced Legal Accessibility in India.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Butler",
+      "year": 2026,
+      "title": "Legal RAG Bench: an end-to-end benchmark for legal RAG",
+      "arxiv": "2603.01710",
+      "doi": null,
+      "url": null,
+      "summary": "Legal RAG Bench: an end-to-end benchmark (Victorian criminal law) with a full factorial design and hierarchical error decomposition.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Butler - 2026_Legal RAG Bench- an end-to-end benchmark for legal RAG.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Das",
+      "year": 2026,
+      "title": "Fine-grained Claim-level RAG Benchmark for Law",
+      "arxiv": "2605.21071",
+      "doi": null,
+      "url": null,
+      "summary": "A claim-level legal RAG benchmark for fine-grained analysis of retrieval and generation.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Das - 2026_Fine-grained Claim-level RAG Benchmark for Law.pdf"
+    },
+    {
+      "theme": "10",
+      "first_author": "Bartolini",
+      "year": 2015,
+      "title": "Using Ontologies to Model Data Protection Requirements in Workflows",
+      "arxiv": null,
+      "doi": "10.1007/978-3-319-50953-2_17",
+      "url": null,
+      "summary": "A bottom-up ontology of the data protection domain to model GDPR duties in workflows.",
+      "file": "10 - Legal AI - Formal Logic and Data Protection/Bartolini - 2015_Using Ontologies to Model Data Protection Requirements in Workflows.pdf"
+    },
+    {
+      "theme": "10",
+      "first_author": "Rahat",
+      "year": 2022,
+      "title": "Is Your Policy Compliant? A Deep Learning-based Empirical Study of Privacy Policies' Compliance with GDPR",
+      "arxiv": null,
+      "doi": "10.1145/3559613.3563195",
+      "url": null,
+      "summary": "A deep learning-based empirical study of privacy policy compliance with the GDPR.",
+      "file": "10 - Legal AI - Formal Logic and Data Protection/Rahat - 2022_Is Your Policy Compliant - A Deep Learning-based Empirical Study of Privacy Policies' Compliance with GDPR.pdf"
+    },
+    {
+      "theme": "10",
+      "first_author": "Nguyen",
+      "year": 2023,
+      "title": "Enhancing Logical Reasoning in Large Language Models to Facilitate Legal Applications",
+      "arxiv": "2311.13095",
+      "doi": null,
+      "url": null,
+      "summary": "Strengthening the logical reasoning of LLMs for legal applications (the link between language and logic).",
+      "file": "10 - Legal AI - Formal Logic and Data Protection/Nguyen - 2023_Enhancing Logical Reasoning in Large Language Models to Facilitate Legal Applications.pdf"
+    },
+    {
+      "theme": "10",
+      "first_author": "Governatori",
+      "year": 2024,
+      "title": "An ASP Implementation of Defeasible Deontic Logic",
+      "arxiv": null,
+      "doi": "10.1007/s13218-024-00854-9",
+      "url": null,
+      "summary": "Defeasible deontic logic implemented as an Answer Set Programming meta-program, with performance benchmarks.",
+      "file": "10 - Legal AI - Formal Logic and Data Protection/Governatori - 2024_An ASP Implementation of Defeasible Deontic Logic.pdf"
+    },
+    {
+      "theme": "10",
+      "first_author": "EDPS",
+      "year": 2025,
+      "title": "Generative AI and the EUDPR: Orientations for Ensuring Data Protection Compliance when Using Generative AI Systems (Version 2)",
+      "arxiv": null,
+      "doi": null,
+      "url": "https://www.edps.europa.eu/system/files/2025-10/25-10_28_revised_genai_orientations_en.pdf",
+      "summary": "EDPS orientations for EU institutions: complying with Regulation (EU) 2018/1725 when using generative AI.",
+      "file": "10 - Legal AI - Formal Logic and Data Protection/EDPS - 2025_GenAI and EUDPR - Orientations for ensuring protection compliance when using GenAI systems.pdf"
+    },
+    {
+      "theme": "10",
+      "first_author": "Horner",
+      "year": 2025,
+      "title": "Toward Robust Legal Text Formalization into Defeasible Deontic Logic using LLMs",
+      "arxiv": "2506.08899",
+      "doi": null,
+      "url": null,
+      "summary": "LLM pipeline that splits norms into atomic snippets, extracts defeasible deontic logic (DDL) rules and checks their consistency, with a refinement step; evaluated on an Australian telecom code.",
+      "file": "10 - Legal AI - Formal Logic and Data Protection/Horner - 2025_Toward Robust Legal Text Formalization into Defeasible Deontic Logic using LLMs.pdf"
+    },
+    {
+      "theme": "11",
+      "first_author": "Boiko",
+      "year": 2023,
+      "title": "Emergent autonomous scientific research capabilities of large language models",
+      "arxiv": "2304.05332",
+      "doi": "10.1038/s41586-023-06792-0",
+      "url": null,
+      "summary": "Coscientist: a multi-LLM system that autonomously designs, plans and runs chemistry experiments.",
+      "file": "11 - Scientific and High-Stakes Applications/Boiko - 2023_Emergent autonomous scientific research capabilities of LLMs.pdf"
+    },
+    {
+      "theme": "11",
+      "first_author": "Bran",
+      "year": 2023,
+      "title": "Augmenting large language models with chemistry tools",
+      "arxiv": "2304.05376",
+      "doi": null,
+      "url": null,
+      "summary": "ChemCrow: an LLM agent with 18 chemistry tools (synthesis, drug discovery, materials).",
+      "file": "11 - Scientific and High-Stakes Applications/Bran - 2023_Augmenting LLM with Chemistry tools.pdf"
+    },
+    {
+      "theme": "11",
+      "first_author": "Savage",
+      "year": 2024,
+      "title": "Human-Algorithm Collaborative Bayesian Optimization for Engineering Systems",
+      "arxiv": null,
+      "doi": "10.1016/j.compchemeng.2024.108810",
+      "url": null,
+      "summary": "Collaborative human/algorithm Bayesian optimization: the expert chooses among proposed experiments; chemical engineering.",
+      "file": "11 - Scientific and High-Stakes Applications/Savage - 2024_Human-algorithm collaborative Bayesian opti for engineering systems.pdf"
+    },
+    {
+      "theme": "11",
+      "first_author": "Wu",
+      "year": 2025,
+      "title": "AutoMedPrompt: A New Framework for Optimizing LLM Medical Prompts Using Textual Gradients",
+      "arxiv": "2502.15944",
+      "doi": null,
+      "url": null,
+      "summary": "AutoMedPrompt: medical prompt optimization with textual gradients (TextGrad) on open-source LLMs; state of the art on medical QA.",
+      "file": "11 - Scientific and High-Stakes Applications/Wu - 2025_AutoMedPrompt_ A New Framework for Optimizing LLM Medical Prompts Using Textual Gradients.pdf"
+    },
+    {
+      "theme": "11",
+      "first_author": "del Rio Chanona",
+      "year": 2025,
+      "title": "Human/LLM-in-the-Loop Bayesian Optimization for Expert-Guided Experimental Design",
+      "arxiv": null,
+      "doi": null,
+      "url": null,
+      "summary": "Talk (DataHow Symposium 2025) on Bayesian optimization with a human or an LLM in the loop for experimental design.",
+      "file": "11 - Scientific and High-Stakes Applications/del Rio Chanona - 2025_Human-LLM-in-the-Loop Bayesian Optimization.pdf"
+    },
+    {
+      "theme": "11",
+      "first_author": "Alberternst",
+      "year": 2026,
+      "title": "WoTBot: A Semantic Web of Things Agent for Natural-Language Service Discovery and Control",
+      "arxiv": null,
+      "doi": null,
+      "url": "https://ceur-ws.org/Vol-4348/paper96.pdf",
+      "summary": "WoTBot: a semantic Web of Things agent exposing W3C Thing Descriptions to LLMs to discover and control IoT services.",
+      "file": "11 - Scientific and High-Stakes Applications/Alberternst - 2026_WoTBot - A Semantic Web of Things Agent for Natural-Language Service Discovery and Control.pdf"
+    }
+  ]
+}
