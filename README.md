@@ -24,3 +24,7 @@ All metadata (authors, years, links, summaries) lives in `data/bibliography.json
 
 Years are the year of first publication (first arXiv submission when there is one).
 
+## License
+
+The notes, summaries, metadata and scripts in this repository are dedicated to the public domain under [CC0 1.0](LICENSE). The papers themselves belong to their authors and publishers: this repository contains no PDF, only links to the original sources (arXiv, DOI or official page).
+

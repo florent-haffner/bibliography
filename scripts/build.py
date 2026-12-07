@@ -82,6 +82,10 @@ def index_page(rows, local):
             "with no online link, a year that differs from the first arXiv submission, or a first author that does "
             "not appear on page 1.", "",
             "Years are the year of first publication (first arXiv submission when there is one).", "",
+            "## License", "",
+            "The notes, summaries, metadata and scripts in this repository are dedicated to the public domain "
+            "under [CC0 1.0](LICENSE). The papers themselves belong to their authors and publishers: this "
+            "repository contains no PDF, only links to the original sources (arXiv, DOI or official page).", "",
         ]
     return "\n".join(lines) + "\n"
 
