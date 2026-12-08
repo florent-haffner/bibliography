@@ -1795,7 +1795,8 @@
       "arxiv": null,
       "doi": "10.1038/s41586-024-07421-0",
       "url": null,
-      "summary": "Targets confabulations, a subset of hallucinations where the model gives arbitrary and wrong answers. Several answers are sampled, clustered by meaning through bidirectional entailment, and the entropy is computed over meanings rather than word sequences, so paraphrases of one answer do not count as uncertainty. The method needs no task-specific data, generalizes to unseen tasks and outperforms naive entropy and supervised baselines; it extends to paragraphs by checking each claim (published in Nature, building on Kuhn et al. 2023)."
+      "summary": "Targets confabulations, a subset of hallucinations where the model gives arbitrary and wrong answers. Several answers are sampled, clustered by meaning through bidirectional entailment, and the entropy is computed over meanings rather than word sequences, so paraphrases of one answer do not count as uncertainty. The method needs no task-specific data, generalizes to unseen tasks and outperforms naive entropy and supervised baselines; it extends to paragraphs by checking each claim (published in Nature, building on Kuhn et al. 2023).",
+      "file": "03 - Hallucination and Reliability/Farquhar - 2024_Detecting hallucinations in large language models using semantic entropy.pdf"
     },
     {
       "theme": "03",
@@ -1825,7 +1826,8 @@
       "arxiv": "2509.04664",
       "doi": null,
       "url": null,
-      "summary": "Argues that hallucinations are not mysterious. In pre-training they arise as ordinary errors of a binary classification problem (is this output valid?): if false statements cannot be told apart from facts, statistical pressure produces them. They survive post-training because most benchmarks grade answers as right or wrong, so guessing scores better than saying \"I don't know\", like a student on an exam. The proposed fix is socio-technical: change the scoring of the dominant benchmarks to stop penalizing abstention, for instance with explicit confidence thresholds, rather than add new hallucination evals."
+      "summary": "Argues that hallucinations are not mysterious. In pre-training they arise as ordinary errors of a binary classification problem (is this output valid?): if false statements cannot be told apart from facts, statistical pressure produces them. They survive post-training because most benchmarks grade answers as right or wrong, so guessing scores better than saying \"I don't know\", like a student on an exam. The proposed fix is socio-technical: change the scoring of the dominant benchmarks to stop penalizing abstention, for instance with explicit confidence thresholds, rather than add new hallucination evals.",
+      "file": "03 - Hallucination and Reliability/Kalai - 2025_Why Language Models Hallucinate.pdf"
     },
     {
       "theme": "03",
