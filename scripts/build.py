@@ -42,6 +42,16 @@ def links(p, local):
     return " · ".join(out) or "n/a"
 
 
+def anchors(papers):
+    """Stable in-page ids such as "shinn-2023", with a suffix when two papers share one."""
+    seen, out = {}, []
+    for p in papers:
+        base = re.sub(r"[^a-z0-9]+", "-", f"{p['first_author']} {p['year']}".lower()).strip("-")
+        seen[base] = seen.get(base, 0) + 1
+        out.append(base if seen[base] == 1 else f"{base}-{seen[base]}")
+    return out
+
+
 def theme_page(num, theme, papers, local):
     years = [p["year"] for p in papers]
     lines = [
@@ -51,14 +61,38 @@ def theme_page(num, theme, papers, local):
         "## Key takeaways", "",
     ]
     lines += [f"- {t}" for t in theme["takeaways"]]
-    lines += ["", "## Papers", "", "| Year | First author | Title | Links |", "|---|---|---|---|"]
-    for p in papers:
-        lines.append(f"| {p['year']} | {p['first_author']} | {p['title']} | {links(p, local)} |")
+    ids = anchors(papers)
+    lines += ["", "## Papers", "", "Click a title to read its summary.", "",
+              "| Year | First author | Title | Links |", "|---|---|---|---|"]
+    for p, a in zip(papers, ids):
+        lines.append(f"| {p['year']} | {p['first_author']} | [{p['title']}](#{a}) | {links(p, local)} |")
     lines += ["", "## Summaries", ""]
-    for p in papers:
-        lines += [f"### {p['first_author']} ({p['year']}): {p['title']}", "", p["summary"], ""]
-    lines += ["## See also", "", f"Related themes: {theme['see_also']}.", ""]
+    for p, a in zip(papers, ids):
+        lines += [
+            f'<a id="{a}"></a>', "",
+            f"### {p['first_author']} ({p['year']}): {p['title']}", "",
+            f"**Links:** {links(p, local)}", "",
+            p["summary"], "",
+            "[↑ Back to the list](#papers)", "",
+            "---", "",
+        ]
+    lines += ["## See also", ""] + see_also(theme["see_also"], local) + [""]
     return "\n".join(lines)
+
+
+def theme_path(num, local):
+    """Path of a theme page, relative to the other pages of the same view."""
+    name = THEMES[num]["name"]
+    return quote(f"Summary - {num} - {name}.md") if local else f"{slug(num, name)}.md"
+
+
+def see_also(text, local):
+    """Turn "05, 11 (AutoMedPrompt)" into one linked line per related theme."""
+    out = []
+    for num, note in re.findall(r"(\d{2})(?: \(([^)]*)\))?", text):
+        line = f"- [{num}. {THEMES[num]['name']}]({theme_path(num, local)})"
+        out.append(f"{line}: {note}" if note else line)
+    return out
 
 
 def index_page(rows, local):
