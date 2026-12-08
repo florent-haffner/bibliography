@@ -1,6 +1,6 @@
 # 09. Legal AI - LLM RAG and Benchmarks
 
-> 15 papers · 2020 to 2026
+> 17 papers · 2020 to 2026
 
 ## Overview
 
@@ -12,6 +12,7 @@ Language models specialized in law, legal RAG systems, legal benchmarks and the 
 - Legal RAG: complexity-adaptive parameters (HyPA-RAG), reference and content embeddings (Poly-Vector), access-to-justice chatbots (LawPal).
 - Benchmarks: LegalBench-RAG (retrieval), LexRAG (multi-turn), Legal RAG Bench (end-to-end), claim-level (Das), Eval-RAG.
 - Even commercial hallucination-free tools hallucinate (Magesh): fine-grained evaluation remains necessary.
+- Legal reasoning frameworks: an IRAC prompt alone is unstable (Yu); IRAC analyses reach plausible conclusions by wrong paths, and hand decomposition helps (Kang).
 - Legal experts call for responsible answering policies (Cheong).
 
 ## Papers
@@ -23,7 +24,9 @@ Click a title to read its summary.
 | 2020 | Chalkidis | [LEGAL-BERT: The Muppets straight out of Law School](#chalkidis-2020) | [arXiv](https://arxiv.org/abs/2010.02559) |
 | 2021 | Chalkidis | [LexGLUE: A Benchmark Dataset for Legal Language Understanding in English](#chalkidis-2021) | [arXiv](https://arxiv.org/abs/2110.00976) |
 | 2022 | Trautmann | [Legal Prompt Engineering for Multilingual Legal Judgement Prediction](#trautmann-2022) | [arXiv](https://arxiv.org/abs/2212.02199) |
+| 2022 | Yu | [Legal Prompting: Teaching a Language Model to Think Like a Lawyer](#yu-2022) | [arXiv](https://arxiv.org/abs/2212.01326) |
 | 2023 | Huang | [Lawyer LLaMA: Enhancing LLMs with Legal Knowledge](#huang-2023) | [arXiv](https://arxiv.org/abs/2305.15062) |
+| 2023 | Kang | [Can ChatGPT Perform Reasoning Using the IRAC Method in Analyzing Legal Scenarios Like a Lawyer?](#kang-2023) | [arXiv](https://arxiv.org/abs/2310.14880) · [DOI](https://doi.org/10.18653/v1/2023.findings-emnlp.929) |
 | 2023 | Ryu | [Retrieval-based Evaluation for LLMs: A Case Study in Korean Legal QA](#ryu-2023) | [Link](https://aclanthology.org/2023.nllp-1.13) |
 | 2024 | Cheong | [(A)I Am Not a Lawyer, But...: Engaging Legal Experts towards Responsible LLM Policies for Legal Advice](#cheong-2024) | [arXiv](https://arxiv.org/abs/2402.01864) |
 | 2024 | Kalra | [HyPA-RAG: A Hybrid Parameter Adaptive Retrieval-Augmented Generation System for AI Legal and Policy Applications](#kalra-2024) | [arXiv](https://arxiv.org/abs/2409.09046) |
@@ -74,6 +77,18 @@ Applies zero-shot prompting to legal judgment prediction on long, multilingual c
 
 ---
 
+<a id="yu-2022"></a>
+
+### Yu (2022): Legal Prompting: Teaching a Language Model to Think Like a Lawyer
+
+**Links:** [arXiv](https://arxiv.org/abs/2212.01326)
+
+Compares zero-shot, few-shot, chain-of-thought and fine-tuning on the COLIEE entailment task built from the Japanese bar exam (GPT-3), and adds prompts modeled on legal reasoning frameworks such as IRAC (Issue, Rule, Application, Conclusion). The best 2021 score, 0.8148 against a previous best of 0.7037, comes from one such framework (TRRAC), while the plain IRAC prompt (0.728) stays below plain zero-shot, and the best framework changes from one test year to the next. Few-shot is the most consistent; a legal-method prompt alone is weak evidence for structured legal reasoning (NLLP 2022).
+
+[↑ Back to the list](#papers)
+
+---
+
 <a id="huang-2023"></a>
 
 ### Huang (2023): Lawyer LLaMA: Enhancing LLMs with Legal Knowledge
@@ -81,6 +96,18 @@ Applies zero-shot prompting to legal judgment prediction on long, multilingual c
 **Links:** [arXiv](https://arxiv.org/abs/2305.15062)
 
 Proposes a framework to adapt LLMs to a specific domain, applied to Chinese law. Legal knowledge is injected during continual training, the model learns to apply it through instruction tuning on data written with legal experts, and a retrieval module adds relevant articles of law at inference to limit hallucinations. A small amount of expert-written data proves more valuable than large amounts of model-generated data.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="kang-2023"></a>
+
+### Kang (2023): Can ChatGPT Perform Reasoning Using the IRAC Method in Analyzing Legal Scenarios Like a Lawyer?
+
+**Links:** [arXiv](https://arxiv.org/abs/2310.14880) · [DOI](https://doi.org/10.18653/v1/2023.findings-emnlp.929)
+
+Builds SIRAC, a corpus of 50 legal scenarios on Malaysian contract law and Australian social security law, each annotated with a full IRAC analysis, and asks ChatGPT to analyze them step by step, the issues being given. ChatGPT often reaches a plausible conclusion by a wrong path: of 40 reasoning paths, one had correct references; the analysis scores an F1 of 0.34, 0.52 with questions decomposed by hand and 0.66 with a similar worked example. Decomposition helps, but it was written by people, an upper bound for an automatic one (EMNLP 2023 Findings).
 
 [↑ Back to the list](#papers)
 

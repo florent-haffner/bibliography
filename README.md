@@ -1,6 +1,6 @@
 # Bibliography
 
-An annotated reading list on large language models, retrieval-augmented generation, agents, evaluation and legal AI: 156 papers in 12 themes. Each theme has an overview, key takeaways, a table of papers and a short summary of each paper.
+An annotated reading list on large language models, retrieval-augmented generation, agents, evaluation and legal AI: 158 papers in 12 themes. Each theme has an overview, key takeaways, a table of papers and a short summary of each paper.
 
 | # | Theme | Papers |
 |---|---|---|
@@ -12,7 +12,7 @@ An annotated reading list on large language models, retrieval-augmented generati
 | 06 | [Self-Improving Systems and Prompt Optimization](themes/06-self-improving-systems-and-prompt-optimization.md) | 13 |
 | 07 | [LLM Ensembles](themes/07-llm-ensembles.md) | 5 |
 | 08 | [Evaluation and Benchmarks](themes/08-evaluation-and-benchmarks.md) | 7 |
-| 09 | [Legal AI - LLM RAG and Benchmarks](themes/09-legal-ai-llm-rag-and-benchmarks.md) | 15 |
+| 09 | [Legal AI - LLM RAG and Benchmarks](themes/09-legal-ai-llm-rag-and-benchmarks.md) | 17 |
 | 10 | [Legal AI - Formal Logic and Data Protection](themes/10-legal-ai-formal-logic-and-data-protection.md) | 6 |
 | 11 | [Scientific and High-Stakes Applications](themes/11-scientific-and-high-stakes-applications.md) | 6 |
 | 12 | [Agentic Tools and Memory](themes/12-agentic-tools-and-memory.md) | 23 |

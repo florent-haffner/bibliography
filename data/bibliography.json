@@ -106,6 +106,7 @@
         "Legal RAG: complexity-adaptive parameters (HyPA-RAG), reference and content embeddings (Poly-Vector), access-to-justice chatbots (LawPal).",
         "Benchmarks: LegalBench-RAG (retrieval), LexRAG (multi-turn), Legal RAG Bench (end-to-end), claim-level (Das), Eval-RAG.",
         "Even commercial hallucination-free tools hallucinate (Magesh): fine-grained evaluation remains necessary.",
+        "Legal reasoning frameworks: an IRAC prompt alone is unstable (Yu); IRAC analyses reach plausible conclusions by wrong paths, and hand decomposition helps (Kang).",
         "Legal experts call for responsible answering policies (Cheong)."
       ],
       "see_also": "02, 08, 10"
@@ -1848,6 +1849,28 @@
       "doi": null,
       "url": null,
       "summary": "Uses mechanistic interpretability to move beyond correlation. The authors locate model components that predict creativity scores on established benchmarks, then attenuate a small subset of them: creativity drops and factuality improves under fixed decoding. Creativity steering directions also align with hallucination directions across models. The creativity/hallucination trade-off is therefore a structural property of internal representations, not only a behaviour."
+    },
+    {
+      "theme": "09",
+      "first_author": "Yu",
+      "year": 2022,
+      "title": "Legal Prompting: Teaching a Language Model to Think Like a Lawyer",
+      "arxiv": "2212.01326",
+      "doi": null,
+      "url": null,
+      "summary": "Compares zero-shot, few-shot, chain-of-thought and fine-tuning on the COLIEE entailment task built from the Japanese bar exam (GPT-3), and adds prompts modeled on legal reasoning frameworks such as IRAC (Issue, Rule, Application, Conclusion). The best 2021 score, 0.8148 against a previous best of 0.7037, comes from one such framework (TRRAC), while the plain IRAC prompt (0.728) stays below plain zero-shot, and the best framework changes from one test year to the next. Few-shot is the most consistent; a legal-method prompt alone is weak evidence for structured legal reasoning (NLLP 2022).",
+      "file": null
+    },
+    {
+      "theme": "09",
+      "first_author": "Kang",
+      "year": 2023,
+      "title": "Can ChatGPT Perform Reasoning Using the IRAC Method in Analyzing Legal Scenarios Like a Lawyer?",
+      "arxiv": "2310.14880",
+      "doi": "10.18653/v1/2023.findings-emnlp.929",
+      "url": null,
+      "summary": "Builds SIRAC, a corpus of 50 legal scenarios on Malaysian contract law and Australian social security law, each annotated with a full IRAC analysis, and asks ChatGPT to analyze them step by step, the issues being given. ChatGPT often reaches a plausible conclusion by a wrong path: of 40 reasoning paths, one had correct references; the analysis scores an F1 of 0.34, 0.52 with questions decomposed by hand and 0.66 with a similar worked example. Decomposition helps, but it was written by people, an upper bound for an automatic one (EMNLP 2023 Findings).",
+      "file": null
     }
   ]
 }
