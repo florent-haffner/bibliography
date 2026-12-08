@@ -88,4 +88,4 @@ Lets an LLM agent improve its own harness, without human engineers or a stronger
 
 ## See also
 
-Related themes: 05, 11 (AutoMedPrompt).
+Related themes: 05, 11 (AutoMedPrompt), 12.

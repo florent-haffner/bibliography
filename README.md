@@ -1,20 +1,21 @@
 # Bibliography
 
-An annotated reading list on large language models, retrieval-augmented generation, agents, evaluation and legal AI: 118 papers in 11 themes. Each theme has an overview, key takeaways, a table of papers and a short summary of each paper.
+An annotated reading list on large language models, retrieval-augmented generation, agents, evaluation and legal AI: 156 papers in 12 themes. Each theme has an overview, key takeaways, a table of papers and a short summary of each paper.
 
 | # | Theme | Papers |
 |---|---|---|
 | 01 | [LLM Foundations and Model Families](themes/01-llm-foundations-and-model-families.md) | 17 |
 | 02 | [RAG Retrieval and Embeddings](themes/02-rag-retrieval-and-embeddings.md) | 19 |
-| 03 | [Hallucination and Reliability](themes/03-hallucination-and-reliability.md) | 7 |
+| 03 | [Hallucination and Reliability](themes/03-hallucination-and-reliability.md) | 25 |
 | 04 | [Post-training - RL RLHF and Fine-tuning](themes/04-post-training-rl-rlhf-and-fine-tuning.md) | 15 |
-| 05 | [Agents Reasoning and World Models](themes/05-agents-reasoning-and-world-models.md) | 8 |
+| 05 | [Agents Reasoning and World Models](themes/05-agents-reasoning-and-world-models.md) | 5 |
 | 06 | [Self-Improving Systems and Prompt Optimization](themes/06-self-improving-systems-and-prompt-optimization.md) | 13 |
 | 07 | [LLM Ensembles](themes/07-llm-ensembles.md) | 5 |
 | 08 | [Evaluation and Benchmarks](themes/08-evaluation-and-benchmarks.md) | 7 |
 | 09 | [Legal AI - LLM RAG and Benchmarks](themes/09-legal-ai-llm-rag-and-benchmarks.md) | 15 |
 | 10 | [Legal AI - Formal Logic and Data Protection](themes/10-legal-ai-formal-logic-and-data-protection.md) | 6 |
 | 11 | [Scientific and High-Stakes Applications](themes/11-scientific-and-high-stakes-applications.md) | 6 |
+| 12 | [Agentic Tools and Memory](themes/12-agentic-tools-and-memory.md) | 23 |
 
 ## How it works
 

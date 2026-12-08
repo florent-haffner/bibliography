@@ -1,17 +1,16 @@
 # 05. Agents Reasoning and World Models
 
-> 8 papers · 2022 to 2026
+> 5 papers · 2022 to 2026
 
 ## Overview
 
-The building blocks of LLM agents (chain-of-thought, ReAct, Reflexion), planning, agent memory and world models.
+The building blocks of LLM agents (chain-of-thought, ReAct), search and self-critique, planning and world models. Agent memory, tools and learning from feedback after deployment are in theme 12.
 
 ## Key takeaways
 
-- CoT, then ReAct (reason and act), then Reflexion (learn from verbal feedback without updating weights).
+- CoT, then ReAct (reason and act): reasoning traces interleaved with actions on tools.
 - Agent Q combines MCTS, self-critique and DPO for web agents.
-- Planning: the LLM as a step-wise search policy over PDDL through MCP (Göbel); dependency graphs between tools and procedures (Liu).
-- Memory is becoming a core component of agents (Hu survey).
+- Planning: the LLM as a step-wise search policy over PDDL through MCP (Göbel).
 - World models: PAN simulates an interactive long-horizon world through generative latent prediction.
 
 ## Papers
@@ -20,10 +19,7 @@ The building blocks of LLM agents (chain-of-thought, ReAct, Reflexion), planning
 |---|---|---|---|
 | 2022 | Wei | Chain-of-Thought Prompting Elicits Reasoning in Large Language Models | [arXiv](https://arxiv.org/abs/2201.11903) |
 | 2022 | Yao | ReAct: Synergizing Reasoning and Acting in Language Models | [arXiv](https://arxiv.org/abs/2210.03629) |
-| 2023 | Shinn | Reflexion: Language Agents with Verbal Reinforcement Learning | [arXiv](https://arxiv.org/abs/2303.11366) |
 | 2024 | Putta | Agent Q: Advanced Reasoning and Learning for Autonomous AI Agents | [arXiv](https://arxiv.org/abs/2408.07199) |
-| 2025 | Hu | Memory in the Age of AI Agents: A Survey | [arXiv](https://arxiv.org/abs/2512.13564) |
-| 2025 | Liu | Bridging Tool Dependencies and Domain Knowledge: A Graph-Based Framework for In-Context Planning | [arXiv](https://arxiv.org/abs/2510.24690) |
 | 2025 | PAN Team | PAN: A World Model for General, Interactable, and Long-Horizon World Simulation | [arXiv](https://arxiv.org/abs/2511.09057) |
 | 2026 | Göbel | Agentic LLM Planning via Step-Wise PDDL Simulation: An Empirical Characterisation | [arXiv](https://arxiv.org/abs/2603.06064) |
 
@@ -37,21 +33,9 @@ Shows that giving a few exemplars with intermediate reasoning steps, a chain of 
 
 Prompts LLMs to interleave reasoning traces with task-specific actions: reasoning helps plan and handle exceptions, while actions query external sources such as a Wikipedia API or act in an environment. On HotpotQA and FEVER it reduces hallucination and error propagation compared with chain-of-thought alone, and on ALFWorld and WebShop it beats imitation and RL baselines with only one or two examples, while producing interpretable trajectories.
 
-### Shinn (2023): Reflexion: Language Agents with Verbal Reinforcement Learning
-
-Reinforces language agents without updating weights: after each trial, the agent turns the feedback signal, scalar or free text, into a verbal self-reflection stored in an episodic memory that conditions the next attempt. Reflexion improves sequential decision-making (ALFWorld), reasoning (HotpotQA) and programming, reaching 91% pass@1 on HumanEval against 80% for GPT-4 at the time.
-
 ### Putta (2024): Agent Q: Advanced Reasoning and Learning for Autonomous AI Agents
 
 Supervised fine-tuning on expert demonstrations generalizes poorly to multi-step decisions in dynamic environments such as the web. Agent Q combines guided Monte Carlo Tree Search with AI self-critique and an off-policy variant of DPO to learn from both successful and failed trajectories. On real-world restaurant booking it raises Llama-3 70B's zero-shot success rate from 18.6% to 81.7% after one day of data collection, and to 95.4% with online search.
-
-### Hu (2025): Memory in the Age of AI Agents: A Survey
-
-Comprehensive survey of memory in LLM-based agents. It organizes the field by forms (token-level, parametric and latent memory), functions (what memory is used for, from facts to experience and working context) and dynamics (how memories are formed, evolve and are retrieved over time). It distinguishes agent memory from RAG and context engineering, and reviews benchmarks, frameworks and research frontiers.
-
-### Liu (2025): Bridging Tool Dependencies and Domain Knowledge: A Graph-Based Framework for In-Context Planning
-
-Builds a tool knowledge graph from tool schemas (descriptions, arguments, output payloads) with a DeepResearch-style analysis, and a complementary graph from internal documents and standard operating procedures. The two graphs are fused, and a deep-sparse integration strategy aligns structural tool dependencies with procedural knowledge to generate exemplar plans for in-context planning, which better captures how tools interact.
 
 ### PAN Team (2025): PAN: A World Model for General, Interactable, and Long-Horizon World Simulation
 
@@ -63,4 +47,4 @@ Introduces PyPDDLEngine, an open-source PDDL simulation engine that exposes plan
 
 ## See also
 
-Related themes: 06, 07, 11.
+Related themes: 06, 07, 11, 12.

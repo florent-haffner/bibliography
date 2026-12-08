@@ -1,31 +1,69 @@
 # 03. Hallucination and Reliability
 
-> 7 papers · 2023 to 2026
+> 25 papers · 2021 to 2026
 
 ## Overview
 
-Taxonomies, measurement and mitigation of LLM hallucinations, plus uncertainty quantification.
+Why LLMs hallucinate, how to detect and measure it, and how to reduce it. The theme follows one thread: theory and incentives first (statistical lower bounds, evaluations that reward guessing, fine-tuning on unknown facts), then detection from consistency, semantic entropy or the model's own hidden states, then benchmarks from short answers to long-form and RAG faithfulness, and finally mitigation at decoding time, in training, by self-verification or by abstaining with guarantees.
 
 ## Key takeaways
 
-- Distinguish factuality hallucinations from faithfulness to the context (Huang).
-- Measure without gold answers (FEWL) or with a detector model (HHEM, Tamber).
-- Mitigate at inference (Chain-of-Verification), through RAG and reasoning (Li 2025), or during training (self-distillation, Kaplan 2026).
-- Token entropy provides a usable confidence signal (Chen 2024).
+- Hallucination cannot be removed entirely: it is inevitable for a general problem solver (Xu 2024) and, for facts seen once in training, a calibrated model must hallucinate at about the rate of such singletons (Kalai 2023).
+- It persists because binary grading rewards a confident guess over "I don't know": the fix proposed is to change how benchmarks score errors versus abstentions, not to add more hallucination benchmarks (Kalai 2025).
+- Fine-tuning on facts the model did not know teaches it to hallucinate (Gekhman 2024); preserving pre-training knowledge with self-distillation limits the damage (Kaplan 2026), and preference training on factuality reduces it (Tian 2023).
+- Models often know more than they say: hidden states predict truthfulness (Azaria 2023, Orgad 2024), can be steered towards it (ITI) or contrasted across layers (DoLa), and self-evaluation P(True) is fairly well calibrated (Kadavath 2022). Probes, however, generalize poorly across datasets (Orgad 2024).
+- Without access to internals, disagreement between sampled answers is the signal: sentence-level consistency (SelfCheckGPT) or entropy over meanings rather than tokens (Farquhar 2024); token entropy also works as a confidence score (Chen 2024).
+- Measure at the right grain: imitative falsehoods (TruthfulQA), atomic facts in long text (FActScore, SAFE), faithfulness to a source (HHEM, Tamber), or without gold answers (FEWL).
+- When a guarantee matters, trade specificity for correctness: conformal factuality removes the least certain claims until a target correctness level holds (Mohri 2024); a model can also verify its own draft first (Chain-of-Verification).
+- Reliability has a cost: truthfulness trades against helpfulness (ITI) and creativity (Li 2025), and the creativity trade-off sits in shared internal components (Glazer 2026). Citations need checking: about 300 ACL-family papers contain invented references (Sakai 2026).
 
 ## Papers
 
 | Year | First author | Title | Links |
 |---|---|---|---|
+| 2021 | Lin | TruthfulQA: Measuring How Models Mimic Human Falsehoods | [arXiv](https://arxiv.org/abs/2109.07958) |
+| 2022 | Kadavath | Language Models (Mostly) Know What They Know | [arXiv](https://arxiv.org/abs/2207.05221) |
+| 2023 | Azaria | The Internal State of an LLM Knows When It's Lying | [arXiv](https://arxiv.org/abs/2304.13734) |
+| 2023 | Chuang | DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models | [arXiv](https://arxiv.org/abs/2309.03883) |
 | 2023 | Dhuliawala | Chain-of-Verification Reduces Hallucination in Large Language Models | [arXiv](https://arxiv.org/abs/2309.11495) |
 | 2023 | Huang | A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions | [arXiv](https://arxiv.org/abs/2311.05232) · [DOI](https://doi.org/10.1145/3703155) |
+| 2023 | Kalai | Calibrated Language Models Must Hallucinate | [arXiv](https://arxiv.org/abs/2311.14648) |
+| 2023 | Li | Inference-Time Intervention: Eliciting Truthful Answers from a Language Model | [arXiv](https://arxiv.org/abs/2306.03341) |
+| 2023 | Manakul | SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models | [arXiv](https://arxiv.org/abs/2303.08896) |
+| 2023 | Min | FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | [arXiv](https://arxiv.org/abs/2305.14251) |
+| 2023 | Tian | Fine-tuning Language Models for Factuality | [arXiv](https://arxiv.org/abs/2311.08401) |
 | 2024 | Chen | Out of the Black Box: Uncertainty Quantification for LLMs via Conditional Probabilities | [DOI](https://doi.org/10.3386/w34965) |
+| 2024 | Farquhar | Detecting hallucinations in large language models using semantic entropy | [DOI](https://doi.org/10.1038/s41586-024-07421-0) |
+| 2024 | Gekhman | Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? | [arXiv](https://arxiv.org/abs/2405.05904) |
+| 2024 | Mohri | Language Models with Conformal Factuality Guarantees | [arXiv](https://arxiv.org/abs/2402.10978) |
+| 2024 | Orgad | LLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations | [arXiv](https://arxiv.org/abs/2410.02707) |
 | 2024 | Wei | Measuring and Reducing LLM Hallucination without Gold-Standard Answers | [arXiv](https://arxiv.org/abs/2402.10412) |
+| 2024 | Wei | Long-form factuality in large language models | [arXiv](https://arxiv.org/abs/2403.18802) |
+| 2024 | Xu | Hallucination is Inevitable: An Innate Limitation of Large Language Models | [arXiv](https://arxiv.org/abs/2401.11817) |
+| 2025 | Kalai | Why Language Models Hallucinate | [arXiv](https://arxiv.org/abs/2509.04664) |
 | 2025 | Li | Mitigating Hallucination in Large Language Models: An Application-Oriented Survey on RAG, Reasoning, and Agentic Systems | [arXiv](https://arxiv.org/abs/2510.24476) |
 | 2025 | Tamber | Benchmarking LLM Faithfulness in RAG with Evolving Leaderboards | [arXiv](https://arxiv.org/abs/2505.04847) |
+| 2026 | Glazer | Creativity and Hallucinations Share Mechanisms in LLMs | [arXiv](https://arxiv.org/abs/2611.35273) |
 | 2026 | Kaplan | Why Fine-Tuning Encourages Hallucinations and How to Fix It | [arXiv](https://arxiv.org/abs/2604.15574) |
+| 2026 | Sakai | HalluCitation Matters: Revealing the Impact of Hallucinated References with 300 Hallucinated Papers in ACL Conferences | [arXiv](https://arxiv.org/abs/2601.18724) |
 
 ## Summaries
+
+### Lin (2021): TruthfulQA: Measuring How Models Mimic Human Falsehoods
+
+Benchmark of 817 questions in 38 categories (health, law, finance, politics) written so that some humans would answer them falsely because of a misconception. The best model tested (GPT-3) was truthful on 58% of questions against 94% for humans, and the largest models were often the least truthful: they reproduce falsehoods learned by imitating web text. The authors conclude that scaling alone will not fix truthfulness and that training objectives other than text imitation are needed.
+
+### Kadavath (2022): Language Models (Mostly) Know What They Know
+
+Studies whether models can evaluate their own claims. Large models are well calibrated on multiple-choice and true/false questions in the right format, so a model can propose an answer and then estimate P(True), the probability that it is correct; this works better when it first sees several of its own samples. Models can also be trained to predict P(IK), the probability that they know the answer before answering; it generalizes partly across tasks and rises when relevant documents are in the context, but its calibration degrades on new tasks.
+
+### Azaria (2023): The Internal State of an LLM Knows When It's Lying
+
+Trains a classifier (SAPLMA) on the hidden-layer activations of an LLM to predict whether a statement it reads or generates is true. On balanced sets of true and false sentences it reaches 71% to 83% accuracy depending on the base model. The probability the LLM assigns to a sentence is a weaker signal, because it also depends on sentence length and word frequency: the internal state says more about truthfulness than the output distribution.
+
+### Chuang (2023): DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models
+
+Decoding strategy that needs neither retrieval nor fine-tuning. Factual knowledge tends to emerge in the later transformer layers, so DoLa projects an early and a late layer onto the vocabulary and takes the next token from the difference of their logits, which favours what the later layers add. It improves LLaMA models on TruthfulQA by 12 to 17 absolute points and also helps open-ended generation.
 
 ### Dhuliawala (2023): Chain-of-Verification Reduces Hallucination in Large Language Models
 
@@ -35,13 +73,61 @@ Chain-of-Verification lets a model deliberate on its own answer: it drafts a res
 
 Comprehensive survey of LLM hallucination. Its taxonomy separates factuality hallucinations (conflicts with world knowledge) from faithfulness hallucinations (inconsistency with the instruction or the context), analyzes their causes across data, training and inference, and reviews detection methods, benchmarks and mitigation strategies. It also discusses the limits of retrieval-augmented LLMs against hallucination and lists open questions.
 
+### Kalai (2023): Calibrated Language Models Must Hallucinate
+
+Proves a statistical lower bound on hallucination for pretrained models, independent of architecture and data quality. For "arbitrary" facts that the training data cannot confirm, a model that satisfies a calibration condition hallucinates at roughly the fraction of facts seen exactly once in training (a Good-Turing estimate). Post-training is therefore needed to curb this kind of hallucination, while there is no statistical reason for it on facts seen several times (such as bibliographic references) or on systematic facts like arithmetic.
+
+### Li (2023): Inference-Time Intervention: Eliciting Truthful Answers from a Language Model
+
+ITI finds, with probes trained on a few hundred examples, a small set of attention heads whose activations separate true from false answers, then shifts their activations along these "truthful" directions at inference. On Alpaca, TruthfulQA truthfulness rises from 32.5% to 65.1%, with no fine-tuning and little compute. The intervention strength sets a trade-off between truthfulness and helpfulness, and the results suggest that models represent whether something is true even when they say otherwise.
+
+### Manakul (2023): SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models
+
+Detects hallucinations in black-box models without an external database or token probabilities. The idea: if the model knows a fact, several sampled responses agree on it; if it invents, the samples diverge and contradict each other. Each sentence of a response is scored by its consistency with the samples (via BERTScore, QA, n-grams, NLI or prompting). On GPT-3 biographies from WikiBio, annotated by hand, it beats grey-box baselines for sentence-level detection and passage ranking.
+
+### Min (2023): FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation
+
+Binary judgments do not fit long texts that mix true and false information. FActScore splits a generation into atomic facts and reports the share supported by a reliable source (Wikipedia). On human-annotated biographies, ChatGPT reaches only 58%. An automatic estimator using retrieval and a strong LM stays within 2% of human scores and is used to evaluate 6,500 generations from 13 models, a job that would have cost about $26K with annotators.
+
+### Tian (2023): Fine-tuning Language Models for Factuality
+
+Fine-tunes models to be more factual without human labels. Factuality of open-ended responses is scored automatically, either against a knowledge base (FActScore-style retrieval) or, without retrieval, from the model's own confidence; the scores produce preference pairs for DPO. On Llama-2 7B, compared with Llama-2-chat, the factual error rate falls by 58% on biographies and 40% on medical questions, beating RLHF and factuality-oriented decoding.
+
 ### Chen (2024): Out of the Black Box: Uncertainty Quantification for LLMs via Conditional Probabilities
 
 Builds an entropy-based measure of prediction uncertainty, called inner confidence, from the conditional token probabilities of autoregressive LLMs. In financial news classification, high-confidence predictions are systematically more accurate, and long-short portfolios built on them reach a Sharpe ratio about 20% higher than the benchmark, whereas the model's self-declared confidence shows decoding biases and brings no comparable gain.
 
+### Farquhar (2024): Detecting hallucinations in large language models using semantic entropy
+
+Targets confabulations, a subset of hallucinations where the model gives arbitrary and wrong answers. Several answers are sampled, clustered by meaning through bidirectional entailment, and the entropy is computed over meanings rather than word sequences, so paraphrases of one answer do not count as uncertainty. The method needs no task-specific data, generalizes to unseen tasks and outperforms naive entropy and supervised baselines; it extends to paragraphs by checking each claim (published in Nature, building on Kuhn et al. 2023).
+
+### Gekhman (2024): Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?
+
+Controlled closed-book QA study that varies the share of fine-tuning examples introducing facts the model did not know. These examples are learned much more slowly than known ones, and once they are learned the tendency to hallucinate grows linearly with them. Early stopping or filtering unknown examples reduces the risk. The results support the view that models acquire facts in pre-training and that fine-tuning mostly teaches them to use that knowledge; Kaplan (2026) proposes a fix.
+
+### Mohri (2024): Language Models with Conformal Factuality Guarantees
+
+Links factuality to conformal prediction: an output is correct if it is entailed by the truth, so making it less specific enlarges its uncertainty set. Conformal factuality is a back-off algorithm that removes the least certain claims until a target correctness probability holds. It works with any black-box LM and few labelled examples, and on FActScore, NaturalQuestions and MATH it gives 80% to 90% correctness guarantees while keeping most of the original output.
+
+### Orgad (2024): LLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations
+
+Internal representations encode much more about truthfulness than earlier work found, and this information is concentrated in the tokens of the exact answer; probing them improves error detection. These detectors do not generalize across datasets, so truthfulness is encoded in several task-specific ways rather than one universal direction. Representations also predict the type of error the model will make, and a model can encode the right answer yet keep generating a wrong one.
+
 ### Wei (2024): Measuring and Reducing LLM Hallucination without Gold-Standard Answers
 
 Existing hallucination metrics need gold-standard reference answers, which are costly and error-prone. FEWL (Factualness Evaluations via Weighting LLMs) instead uses several off-the-shelf LLMs as reference answerers and weights them by their estimated expertise on each question. The authors give theoretical guarantees, show that FEWL tracks hallucination reliably, and use it to reduce hallucinations through in-context learning and fine-tuning.
+
+### Wei (2024): Long-form factuality in large language models
+
+Introduces LongFact, thousands of open-domain prompts over 38 topics, and SAFE (Search-Augmented Factuality Evaluator), an LLM agent that splits a long answer into facts and checks each one with Google Search. SAFE agrees with crowd annotators 72% of the time, wins 76% of their disagreements on a sample, and costs over 20 times less. An F1@K metric balances precision (supported facts) with recall relative to a preferred answer length; across 13 models, larger models are generally more factual.
+
+### Xu (2024): Hallucination is Inevitable: An Innate Limitation of Large Language Models
+
+Formalizes hallucination as a mismatch between a computable LLM and a computable ground-truth function. Using results from learning theory, the authors show that no LLM can learn all computable functions, so any LLM used as a general problem solver will hallucinate; the same holds in the real world, which contains this formal world. They describe tasks prone to hallucination for models bounded in time complexity, check them empirically, and discuss what existing mitigations can and cannot achieve.
+
+### Kalai (2025): Why Language Models Hallucinate
+
+Argues that hallucinations are not mysterious. In pre-training they arise as ordinary errors of a binary classification problem (is this output valid?): if false statements cannot be told apart from facts, statistical pressure produces them. They survive post-training because most benchmarks grade answers as right or wrong, so guessing scores better than saying "I don't know", like a student on an exam. The proposed fix is socio-technical: change the scoring of the dominant benchmarks to stop penalizing abstention, for instance with explicit confidence thresholds, rather than add new hallucination evals.
 
 ### Li (2025): Mitigating Hallucination in Large Language Models: An Application-Oriented Survey on RAG, Reasoning, and Agentic Systems
 
@@ -51,10 +137,18 @@ Takes an application-oriented view of hallucination mitigation through capabilit
 
 Measures how often LLMs introduce unsupported information or contradictions when summarizing documents, a proxy for faithfulness in RAG. It presents Vectara's hallucination leaderboard based on the HHEM detector, discusses its limitations (judge reliability, saturation, data coverage), and introduces an evolving leaderboard with new, harder test data so the measure stays relevant as models improve.
 
+### Glazer (2026): Creativity and Hallucinations Share Mechanisms in LLMs
+
+Uses mechanistic interpretability to move beyond correlation. The authors locate model components that predict creativity scores on established benchmarks, then attenuate a small subset of them: creativity drops and factuality improves under fixed decoding. Creativity steering directions also align with hallucination directions across models. The creativity/hallucination trade-off is therefore a structural property of internal representations, not only a behaviour.
+
 ### Kaplan (2026): Why Fine-Tuning Encourages Hallucinations and How to Fix It
 
 Supervised fine-tuning on new factual information is a key source of hallucinations, because it degrades knowledge acquired during pre-training. Treating this as a continual-learning problem, the authors propose a self-distillation-based SFT that regularizes the model's output distribution to preserve existing knowledge while it learns new facts, and show that it reduces hallucinations compared with standard SFT.
 
+### Sakai (2026): HalluCitation Matters: Revealing the Impact of Hallucinated References with 300 Hallucinated Papers in ACL Conferences
+
+Studies hallucinated citations ("HalluCitations"), references to works that do not exist, across all ACL, NAACL and EMNLP papers of 2024 and 2025, workshops included. Nearly 300 papers contain at least one, most from 2025 and half from EMNLP 2025 alone, of which more than 100 were accepted to the main conference or Findings. The problem is growing fast and threatens the credibility of venues: a direct warning for anyone who builds a bibliography with an LLM.
+
 ## See also
 
-Related themes: 02, 08, 09 (Magesh: hallucinations of legal tools).
+Related themes: 02 (RAG as mitigation), 04 (post-training: SFT, DPO), 07 (ensembles and voting), 08 (evaluation and LLM judges), 09 (Magesh: hallucinations of legal tools), 12 (Pan: self-correction of LLMs).

@@ -1,0 +1,144 @@
+# 12. Agentic Tools and Memory
+
+> 23 papers · 2021 to 2026
+
+## Overview
+
+What an agent or a RAG system keeps between runs and the tools it uses: memory surveys and benchmarks, tool knowledge, and above all learning after deployment without retraining, by storing user or expert corrections (or self-judged experience) in an external memory, recalling them for similar inputs and injecting them into the prompt or the retrieval. Model editing is the parametric counterpart; surveys on feedback and self-correction, and a critique of human feedback, frame the setting.
+
+## Key takeaways
+
+- Memory of feedback at deployment, without retraining: FBNet (a corrector applies past feedback), MemPrompt (corrections recalled by question similarity above a threshold and added to the prompt), TeachMe (users correct the model's beliefs, recalled as context): the pattern of most later work.
+- Feedback adaptation in RAG (PatchRAG): measure correction lag and accuracy on related questions after feedback; matching the new question to past questions (Q-to-Q) is what makes a correction travel, content-only retrieval barely moves.
+- Corrections as retrieval content: Iterate Until Retrieved rewrites each factual correction into a knowledge-base nugget until the production RAG finds and cites it; Learning on the Job distils corrections into WHEN-THEN rules (2.6x the static-RAG baseline on τ-bench banking, vs 1.6x from outcome verdicts alone).
+- Scope is the hard part of editing: SERAC stores edits in an explicit memory with a scope classifier, GRACE a local codebook keyed on latent inputs, IKE edits facts in context with fewer side effects on unrelated facts.
+- Reflexion: verbal self-reflection on each trial kept in an episodic memory, the agent-side version of the same idea. Tools as knowledge: a graph of tool dependencies fused with procedures (Liu).
+- Experience memory for agents: ExpeL, Dynamic Cheatsheet, ReasoningBank (strategies from successes and failures), RAM (communicative feedback), benchmarked as streams of tasks by Evo-Memory; the Hu survey maps forms, functions and dynamics of memory.
+- Does the agent use what it recalls? Condensed experience is often ignored (Zhao 2026): check, per run, whether a recalled correction changed the answer.
+- Human feedback is noisy and biased by assertiveness (Hosking): corrections need validation before they enter the memory. Expert-in-the-loop legal drafting in practice: LegalCheck.
+
+## Papers
+
+| Year | First author | Title | Links |
+|---|---|---|---|
+| 2021 | Tandon | Learning to Repair: Repairing Model Output Errors After Deployment Using a Dynamic Memory of Feedback | [arXiv](https://arxiv.org/abs/2112.09737) |
+| 2022 | Dalvi Mishra | Towards Teachable Reasoning Systems: Using a Dynamic Memory of User Feedback for Continual System Improvement | [arXiv](https://arxiv.org/abs/2204.13074) |
+| 2022 | Hartvigsen | Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors | [arXiv](https://arxiv.org/abs/2211.11031) |
+| 2022 | Madaan | Memory-assisted prompt editing to improve GPT-3 after deployment | [arXiv](https://arxiv.org/abs/2201.06009) |
+| 2022 | Mitchell | Memory-Based Model Editing at Scale | [arXiv](https://arxiv.org/abs/2206.06520) |
+| 2023 | Fernandes | Bridging the Gap: A Survey on Integrating (Human) Feedback for Natural Language Generation | [arXiv](https://arxiv.org/abs/2305.00955) |
+| 2023 | Hosking | Human Feedback is not Gold Standard | [arXiv](https://arxiv.org/abs/2309.16349) |
+| 2023 | Pan | Automatically Correcting Large Language Models: Surveying the landscape of diverse self-correction strategies | [arXiv](https://arxiv.org/abs/2308.03188) |
+| 2023 | Shinn | Reflexion: Language Agents with Verbal Reinforcement Learning | [arXiv](https://arxiv.org/abs/2303.11366) |
+| 2023 | Zhao | ExpeL: LLM Agents Are Experiential Learners | [arXiv](https://arxiv.org/abs/2308.10144) |
+| 2023 | Zheng | Can We Edit Factual Knowledge by In-Context Learning? | [arXiv](https://arxiv.org/abs/2305.12740) |
+| 2024 | Li | RAM: Towards an Ever-Improving Memory System by Learning from Communications | [arXiv](https://arxiv.org/abs/2404.12045) |
+| 2025 | Bai | DMA: Online RAG Alignment with Human Feedback | [arXiv](https://arxiv.org/abs/2511.04880) |
+| 2025 | Hu | Memory in the Age of AI Agents: A Survey | [arXiv](https://arxiv.org/abs/2512.13564) |
+| 2025 | Liu | Bridging Tool Dependencies and Domain Knowledge: A Graph-Based Framework for In-Context Planning | [arXiv](https://arxiv.org/abs/2510.24690) |
+| 2025 | Ouyang | ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory | [arXiv](https://arxiv.org/abs/2509.25140) |
+| 2025 | Suzgun | Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory | [arXiv](https://arxiv.org/abs/2504.07952) |
+| 2025 | Wei | Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory | [arXiv](https://arxiv.org/abs/2511.20857) |
+| 2026 | Bang | Feedback Adaptation for Retrieval-Augmented Generation | [arXiv](https://arxiv.org/abs/2604.06647) |
+| 2026 | Hazoom | Iterate Until Retrieved: Factual Nugget Optimization for Discoverable Continual Corrections in Agentic RAG | [arXiv](https://arxiv.org/abs/2605.25641) |
+| 2026 | Tablan | Learning on the Job: Continual Learning from Deployment Feedback for Frozen-Weights Agents | [arXiv](https://arxiv.org/abs/2607.22157) |
+| 2026 | Zhao | Large Language Model Agents Are Not Always Faithful Self-Evolvers | [arXiv](https://arxiv.org/abs/2601.22436) |
+| 2026 | van der Meer | LegalCheck: Retrieval- and Context-Augmented Generation for Drafting Municipal Legal Advice Letters | [arXiv](https://arxiv.org/abs/2605.12012) |
+
+## Summaries
+
+### Tandon (2021): Learning to Repair: Repairing Model Output Errors After Deployment Using a Dynamic Memory of Feedback
+
+Lets a deployed, frozen LM keep improving from user feedback without retraining. The system pairs the model with a growing memory of cases where a user flagged an output error and gave general feedback on how to fix it, and a corrector model trained to turn that general feedback into specific edits of the output. For a new input, feedback from similar past cases is retrieved and applied. On script generation (a goal such as "bake a cake" mapped to a partially ordered list of steps), FBNet repairs errors with up to 30 points of improvement and starts to avoid similar mistakes on unseen inputs (up to 7 points in a controlled setting). NAACL 2022 Findings.
+
+### Dalvi Mishra (2022): Towards Teachable Reasoning Systems: Using a Dynamic Memory of User Feedback for Continual System Improvement
+
+TeachMe is a QA system whose answers come with faithful, inspectable chains of reasoning from its own beliefs; a user who spots a false belief corrects it, and the correction is stored in a dynamic memory. Retrievals from that memory are added as context for later questions, so the system avoids the same mistake in similar situations, without retraining the frozen model. With simulated feedback it reaches within 1% of the upper bound (feedback on every example) with feedback on only 25% of the training examples; with real users, accuracy on a hidden test set rises by over 15% after teaching. EMNLP 2022.
+
+### Hartvigsen (2022): Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors
+
+Deployed models decay as inputs and needs shift, and existing editors degrade quickly over many sequential edits. GRACE spot-fixes streaming errors by writing new mappings into a discrete, local codebook in the model's latent space (keys are hidden states of the failing inputs, values the corrected activations, each with a deferral radius), without changing the weights, so unrelated inputs are untouched. It is the first method to sustain thousands of sequential edits from streaming errors, with state-of-the-art edit and retention on T5, BERT and GPT models while generalizing to unseen inputs. NeurIPS 2023.
+
+### Madaan (2022): Memory-assisted prompt editing to improve GPT-3 after deployment
+
+MemPrompt pairs GPT-3 with a growing memory of cases where it misunderstood the user's intent, each with the user's clarifying feedback. For a new query, the closest past case is looked up (sentence-embedding cosine, with a similarity threshold so that feedback is added only when relevant) and its feedback is appended to the prompt; the model is never retrained. On two lexical tasks and two ethical reasoning tasks, a simulated user teaches the deployed model and accuracy rises substantially on queries with the same kinds of misunderstanding. The closest early analogue of a feedback memory recalled by question similarity and injected into the prompt. EMNLP 2022.
+
+### Mitchell (2022): Memory-Based Model Editing at Scale
+
+Model editors make local fixes to a pre-trained model, but struggle with an edit's scope (which inputs it should affect) and fail after many edits. SERAC (Semi-Parametric Editing with a Retrieval-Augmented Counterfactual model) keeps the base model frozen and stores edits in an explicit memory; a scope classifier decides whether a new input falls under a stored edit, and if so a small counterfactual model answers in light of it, otherwise the base model answers. On new editing problems for question answering, fact-checking and dialogue, only SERAC performs well on all three, clearly ahead of earlier editors. ICML 2022.
+
+### Fernandes (2023): Bridging the Gap: A Survey on Integrating (Human) Feedback for Natural Language Generation
+
+Survey of how human feedback is used to improve text generation. It formalizes feedback and builds a taxonomy by format (numerical, ranking, natural language) and objective, and separates two ways of using it, for training or at decoding: using the feedback directly, or training a feedback (reward) model first. It also covers datasets, the practical concerns of collecting feedback, and AI feedback that replaces human judges with LLMs following principles.
+
+### Hosking (2023): Human Feedback is not Gold Standard
+
+Questions whether a single human preference score captures what matters in an LLM output. Preference scores cover most error types fairly well but under-represent factuality. With outputs generated to vary in assertiveness and complexity, more assertive answers are perceived as having fewer factual errors, so human annotation is not a fully reliable evaluation or training signal; preliminary evidence suggests that training on human feedback makes outputs disproportionately more assertive. A caution for any system that stores reader feedback: it needs validation. ICLR 2024.
+
+### Pan (2023): Automatically Correcting Large Language Models: Surveying the landscape of diverse self-correction strategies
+
+Survey of correcting LLM outputs (hallucination, unfaithful reasoning, toxicity) with automated feedback, produced by the model itself or by external tools, metrics or knowledge, so that little human feedback is needed. It sorts methods by when the correction happens: training-time, generation-time (re-ranking, feedback-guided decoding) and post-hoc (self-correction, external tools, multi-agent debate), reviews the applications and discusses open problems.
+
+### Shinn (2023): Reflexion: Language Agents with Verbal Reinforcement Learning
+
+Reinforces language agents without updating weights: after each trial, the agent turns the feedback signal, scalar or free text, into a verbal self-reflection stored in an episodic memory that conditions the next attempt. Reflexion improves sequential decision-making (ALFWorld), reasoning (HotpotQA) and programming, reaching 91% pass@1 on HumanEval against 80% for GPT-4 at the time.
+
+### Zhao (2023): ExpeL: LLM Agents Are Experiential Learners
+
+Fine-tuning an LLM for a decision-making task is costly and often impossible for API-only models. The Experiential Learning (ExpeL) agent gathers experience on training tasks through trial and error, keeps successful trajectories, and extracts natural-language insights by comparing successes and failures. At inference it recalls similar successful trajectories as examples and adds the insights to its prompt, with no parameter update. Performance rises steadily as experience accumulates on HotpotQA, ALFWorld and WebShop, and insights transfer to related tasks. AAAI 2024.
+
+### Zheng (2023): Can We Edit Factual Knowledge by In-Context Learning?
+
+Studies in-context knowledge editing (IKE): updating a fact the model holds by putting demonstrations in the prompt (copy, update and retain examples) instead of changing weights, which also works for black-box models served through an API. On GPT-J (6B), IKE reaches a success rate competitive with gradient-based editors with fewer side effects: less over-editing of similar but unrelated facts and less forgetting of other knowledge. It scales to models of tens to hundreds of billions of parameters such as OPT-175B.
+
+### Li (2024): RAM: Towards an Ever-Improving Memory System by Learning from Communications
+
+A RAG framework whose memory keeps improving from conversations with users. Inspired by how people learn from teaching, RAM retrieves with recursive reasoning, reflects on each exchange, and updates its memory from the user's communicative feedback (corrections and hints in natural language). With simulated and real users it clearly beats standard RAG and self-knowledge baselines, especially on false-premise and multi-hop questions, and adapts to different kinds of feedback and retrievers.
+
+### Bai (2025): DMA: Online RAG Alignment with Human Feedback
+
+Dynamic Memory Alignment adapts the ranking of a RAG system online from human feedback at three granularities: document, list and response. Document and list signals train pointwise and listwise rankers, response-level preferences drive policy optimization, and the result is distilled into a light scorer for low-latency serving (here memory means the context the LLM sees). Online A/B ablations isolate each feedback source and a multi-month industrial deployment improves user engagement; offline, retrieval stays competitive with gains on conversational QA (TriviaQA, HotpotQA).
+
+### Hu (2025): Memory in the Age of AI Agents: A Survey
+
+Comprehensive survey of memory in LLM-based agents. It organizes the field by forms (token-level, parametric and latent memory), functions (what memory is used for, from facts to experience and working context) and dynamics (how memories are formed, evolve and are retrieved over time). It distinguishes agent memory from RAG and context engineering, and reviews benchmarks, frameworks and research frontiers.
+
+### Liu (2025): Bridging Tool Dependencies and Domain Knowledge: A Graph-Based Framework for In-Context Planning
+
+Builds a tool knowledge graph from tool schemas (descriptions, arguments, output payloads) with a DeepResearch-style analysis, and a complementary graph from internal documents and standard operating procedures. The two graphs are fused, and a deep-sparse integration strategy aligns structural tool dependencies with procedural knowledge to generate exemplar plans for in-context planning, which better captures how tools interact.
+
+### Ouyang (2025): ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory
+
+Agents in persistent roles repeat past errors because they do not learn from their history. ReasoningBank distils generalizable reasoning strategies from the agent's own successful and failed trajectories, judged by the agent itself; at test time relevant memories are retrieved to guide the task and new lessons are written back. Memory-aware test-time scaling (MaTTS) spends more compute per task to produce diverse experiences, which give contrastive signals for better memories. On web browsing and software engineering benchmarks it beats memories of raw trajectories or of successful routines only, in effectiveness and efficiency. ICLR 2026.
+
+### Suzgun (2025): Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory
+
+Gives a black-box LM a persistent memory that it curates itself at inference time: after each query it keeps short, reusable strategies, code snippets and insights rather than whole transcripts, and reads them back on later queries, without labels or human feedback. Claude 3.5 Sonnet's accuracy on AIME more than doubles, GPT-4o on Game of 24 goes from 10% to 99% once it reuses a Python solution, equation balancing reaches near-perfect accuracy, and GPQA-Diamond and MMLU-Pro gain 9% and 8% for Claude.
+
+### Wei (2025): Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory
+
+Most memory evaluations recall facts from past dialogue; Evo-Memory instead tests whether an agent accumulates and reuses experience over a stream of tasks, updating its memory after each one. The benchmark turns 10 multi-turn goal-oriented and single-turn reasoning and QA datasets into sequential task streams and implements over ten memory modules in one framework. It adds ExpRAG, a baseline that retrieves past experiences, and ReMem, an action-think-memory refine loop that interleaves reasoning, actions and memory updates.
+
+### Bang (2026): Feedback Adaptation for Retrieval-Augmented Generation
+
+RAG systems are corrected by users and experts in deployment, but evaluated as if static. The paper defines feedback adaptation with two metrics: correction lag (how long until behaviour changes after feedback) and post-feedback performance (accuracy on semantically related queries afterwards). Training-based approaches trade lag against reliability. PatchRAG, a minimal inference-time baseline, stores each correction as (question, corrected answer, evidence), scores it against a new question by a weighted sum of question-to-question and question-to-evidence cosine, and puts the top ones in the prompt: correction is immediate and generalizes; content-only retrieval barely benefits from feedback, while question-to-question matching adds 21 F1 points on HotpotQA. ACL 2026 Findings.
+
+### Hazoom (2026): Iterate Until Retrieved: Factual Nugget Optimization for Discoverable Continual Corrections in Agentic RAG
+
+In B2B agentic RAG, users send free-form feedback; the paper keeps the actionable factual corrections and turns each into a factual nugget, a short standalone knowledge-base entry. Iterative Nugget Optimization (INO) uses the production RAG as a test harness: it probes the nugget with the triggering query and paraphrases, reflects on failed retrieval and answer traces, and rewrites the nugget until it is retrieved and cited. On two production agents (product support, support tickets) across several companies, INO improves discoverability and use of corrections in automated and human evaluations, and a controlled production experiment shows higher user satisfaction.
+
+### Tablan (2026): Learning on the Job: Continual Learning from Deployment Feedback for Frozen-Weights Agents
+
+Agents with frozen models discard what each episode teaches. Pairing the model with an external memory that distils each episode into one retrievable natural-language rule (WHEN-THEN, checked by a write-time validator, searched by the agent itself) turns ordinary feedback into continual learning. On the banking domain of τ-bench, against a static RAG over the whole policy corpus, learning from the one-bit outcome verdict lifts single-trial success to 1.6x the baseline and learning from after-the-fact corrections to 2.6x, solving 22 of the 84 tasks the baseline never solves; results hold on Mistral Large (self-hostable) and Claude Sonnet 5, and each model gains from the store built by the other.
+
+### Zhao (2026): Large Language Model Agents Are Not Always Faithful Self-Evolvers
+
+Self-evolving agents accumulate experience, but do their decisions actually depend on it? With causal interventions on raw and condensed experience across four frameworks, 13 LLM backbones and 9 environments, the paper finds an asymmetry: agents rely on raw experience but often ignore or misread condensed experience (insights, rules), even when it is all they are given, in single- and multi-agent settings and at every scale. Causes: the semantic limits of condensed content, processing biases that suppress it, and tasks where pretrained priors are enough. A reason to measure whether recalled lessons change the output. ICML 2026.
+
+### van der Meer (2026): LegalCheck: Retrieval- and Context-Augmented Generation for Drafting Municipal Legal Advice Letters
+
+A system deployed at the Municipality of Amsterdam that drafts responses to objections with an LLM, retrieval of laws and precedents from curated legal knowledge bases (RAG) and case-specific context (CAG), under controlled prompting; an expert reviews each letter before it goes out. Drafts take minutes instead of hours and capture most of the required legal reasoning (often 80% to 100% of the essential content); legal staff report less workload and more consistent application of the law, without replacing their judgment. ICAIL 2026 short paper.
+
+## See also
+
+Related themes: 02, 04 (feedback through training), 05, 06 (optimization of prompts and harnesses from traces), 09.
