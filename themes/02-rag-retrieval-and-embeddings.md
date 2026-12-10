@@ -1,6 +1,6 @@
 # 02. RAG Retrieval and Embeddings
 
-> 19 papers · 2020 to 2026
+> 20 papers · 2020 to 2026
 
 ## Overview
 
@@ -25,6 +25,7 @@ Click a title to read its summary.
 | 2022 | Gao | [Precise Zero-Shot Dense Retrieval without Relevance Labels](#gao-2022) | [arXiv](https://arxiv.org/abs/2212.10496) |
 | 2023 | Asai | [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](#asai-2023) | [arXiv](https://arxiv.org/abs/2310.11511) |
 | 2023 | Gao | [Retrieval-Augmented Generation for Large Language Models: A Survey](#gao-2023) | [arXiv](https://arxiv.org/abs/2312.10997) |
+| 2023 | Liu | [Lost in the Middle: How Language Models Use Long Contexts](#liu-2023) | [arXiv](https://arxiv.org/abs/2307.03172) |
 | 2024 | Auer | [Docling Technical Report](#auer-2024) | [arXiv](https://arxiv.org/abs/2408.09869) |
 | 2024 | Cao | [Recent Advances in Text Embedding: A Comprehensive Review of Top-Performing Methods on the MTEB Benchmark](#cao-2024) | [arXiv](https://arxiv.org/abs/2406.01607) |
 | 2024 | Chen | [M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation](#chen-2024) | [arXiv](https://arxiv.org/abs/2402.03216) |
@@ -86,6 +87,18 @@ Trains a single language model to retrieve on demand and to critique its own out
 **Links:** [arXiv](https://arxiv.org/abs/2312.10997)
 
 Widely cited survey that organizes RAG into three paradigms: naive, advanced and modular. It reviews the retrieval, generation and augmentation components and the techniques used in each (query rewriting, chunking, reranking, iterative and adaptive retrieval), then evaluation frameworks and benchmarks. It ends with open challenges such as robustness, long context and multimodal RAG.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="liu-2023"></a>
+
+### Liu (2023): Lost in the Middle: How Language Models Use Long Contexts
+
+**Links:** [arXiv](https://arxiv.org/abs/2307.03172)
+
+Measures how the position of relevant information in a long context affects multi-document question answering and key-value retrieval. Accuracy follows a U-shaped curve: highest when the relevant passage is at the beginning or the end of the input, markedly lower in the middle, even for models built for long contexts. Query-aware contextualisation and fewer, better-ranked retrieved documents reduce the effect.
 
 [↑ Back to the list](#papers)
 

@@ -1,6 +1,6 @@
 # 05. Agents Reasoning and World Models
 
-> 5 papers · 2022 to 2026
+> 9 papers · 2022 to 2026
 
 ## Overview
 
@@ -22,6 +22,10 @@ Click a title to read its summary.
 | 2022 | Wei | [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](#wei-2022) | [arXiv](https://arxiv.org/abs/2201.11903) |
 | 2022 | Yao | [ReAct: Synergizing Reasoning and Acting in Language Models](#yao-2022) | [arXiv](https://arxiv.org/abs/2210.03629) |
 | 2024 | Putta | [Agent Q: Advanced Reasoning and Learning for Autonomous AI Agents](#putta-2024) | [arXiv](https://arxiv.org/abs/2408.07199) |
+| 2024 | Wang | [Executable Code Actions Elicit Better LLM Agents](#wang-2024) | [arXiv](https://arxiv.org/abs/2402.01030) |
+| 2024 | Wang | [OpenHands: An Open Platform for AI Software Developers as Generalist Agents](#wang-2024-2) | [arXiv](https://arxiv.org/abs/2407.16741) |
+| 2024 | Xia | [Agentless: Demystifying LLM-based Software Engineering Agents](#xia-2024) | [arXiv](https://arxiv.org/abs/2407.01489) |
+| 2024 | Yang | [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](#yang-2024) | [arXiv](https://arxiv.org/abs/2405.15793) |
 | 2025 | PAN Team | [PAN: A World Model for General, Interactable, and Long-Horizon World Simulation](#pan-team-2025) | [arXiv](https://arxiv.org/abs/2511.09057) |
 | 2026 | Göbel | [Agentic LLM Planning via Step-Wise PDDL Simulation: An Empirical Characterisation](#g-bel-2026) | [arXiv](https://arxiv.org/abs/2603.06064) |
 
@@ -58,6 +62,54 @@ Prompts LLMs to interleave reasoning traces with task-specific actions: reasonin
 **Links:** [arXiv](https://arxiv.org/abs/2408.07199)
 
 Supervised fine-tuning on expert demonstrations generalizes poorly to multi-step decisions in dynamic environments such as the web. Agent Q combines guided Monte Carlo Tree Search with AI self-critique and an off-policy variant of DPO to learn from both successful and failed trajectories. On real-world restaurant booking it raises Llama-3 70B's zero-shot success rate from 18.6% to 81.7% after one day of data collection, and to 95.4% with online search.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="wang-2024"></a>
+
+### Wang (2024): Executable Code Actions Elicit Better LLM Agents
+
+**Links:** [arXiv](https://arxiv.org/abs/2402.01030)
+
+Proposes CodeAct: the agent acts by emitting executable Python instead of JSON or text tool calls, so that one action can compose several tools, keep state and be revised from the interpreter's output over several turns. Across 17 models on API-Bank and a new benchmark, code actions reach up to 20% higher success rates than the usual formats. The authors also release CodeActInstruct (7k multi-turn interactions) and an open-source agent fine-tuned on it.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="wang-2024-2"></a>
+
+### Wang (2024): OpenHands: An Open Platform for AI Software Developers as Generalist Agents
+
+**Links:** [arXiv](https://arxiv.org/abs/2407.16741)
+
+Presents OpenHands (formerly OpenDevin), an MIT-licensed platform for agents that work as a developer does: writing code, using a command line and browsing the web. It provides an event-stream architecture, a sandboxed runtime for execution, an agent hub (including a CodeAct-based generalist), delegation between agents and built-in evaluation over 15 benchmarks such as SWE-bench and WebArena.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="xia-2024"></a>
+
+### Xia (2024): Agentless: Demystifying LLM-based Software Engineering Agents
+
+**Links:** [arXiv](https://arxiv.org/abs/2407.01489)
+
+Asks whether software-engineering tasks need autonomous agents at all. Agentless is a fixed three-phase pipeline, hierarchical localisation of the fault, repair by sampling several patches, and patch validation with regression and reproduction tests, in which the model never chooses its next action or tool. On SWE-bench Lite it resolved 32.0% of the issues at about $0.70 each, ahead of the open-source agents of the time, and the paper's manual audit of the benchmark led to the filtered SWE-bench Lite-S.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="yang-2024"></a>
+
+### Yang (2024): SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering
+
+**Links:** [arXiv](https://arxiv.org/abs/2405.15793)
+
+Treats the language-model agent as a new kind of software user that needs its own interface. SWE-agent's agent-computer interface (ACI) gives the model a few purpose-built commands to browse a repository, view and edit files and run tests, with concise feedback and guardrails such as a linter run on every edit. With GPT-4 Turbo it resolved 12.5% of SWE-bench and 87.7% of HumanEvalFix at pass@1, and the ablations show that the interface design, not only the model, drives the result.
 
 [↑ Back to the list](#papers)
 

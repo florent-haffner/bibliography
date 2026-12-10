@@ -1988,6 +1988,105 @@
       "url": null,
       "summary": "Turns legal QA datasets into contextual preference pairs: the gold passage is mixed with distractors or removed, answers from several open models are labeled by LLM judges on answering, faithfulness, completeness and correctness, and the preferred response is the grounded one, or an abstention when the evidence is insufficient. This yields LegalRewardBench, mostly on Victorian (Australian) criminal law. Contextual DPO improves reward models' grounded judgments, but longer responses bias the scores: length-balanced pairs, legal and general together, give up to +25.6 points over the baseline, and gains transfer to US benchmarks (+16.2 on Housing Statute QA). The labels come from LLM judges, not legal experts.",
       "file": "09 - Legal AI - LLM RAG and Benchmarks/Franzone - 2026_Building Legal Reward Models for Grounding and Abstention.pdf"
+    },
+    {
+      "theme": "05",
+      "arxiv": "2405.15793",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "first_author": "Yang",
+      "year": 2024,
+      "doi": null,
+      "url": null,
+      "summary": "Treats the language-model agent as a new kind of software user that needs its own interface. SWE-agent's agent-computer interface (ACI) gives the model a few purpose-built commands to browse a repository, view and edit files and run tests, with concise feedback and guardrails such as a linter run on every edit. With GPT-4 Turbo it resolved 12.5% of SWE-bench and 87.7% of HumanEvalFix at pass@1, and the ablations show that the interface design, not only the model, drives the result.",
+      "file": "05 - Agents Reasoning and World Models/Yang - 2024_SWE-agent - Agent-Computer Interfaces Enable Automated Software Engineering.pdf"
+    },
+    {
+      "theme": "05",
+      "arxiv": "2402.01030",
+      "title": "Executable Code Actions Elicit Better LLM Agents",
+      "first_author": "Wang",
+      "year": 2024,
+      "doi": null,
+      "url": null,
+      "summary": "Proposes CodeAct: the agent acts by emitting executable Python instead of JSON or text tool calls, so that one action can compose several tools, keep state and be revised from the interpreter's output over several turns. Across 17 models on API-Bank and a new benchmark, code actions reach up to 20% higher success rates than the usual formats. The authors also release CodeActInstruct (7k multi-turn interactions) and an open-source agent fine-tuned on it.",
+      "file": "05 - Agents Reasoning and World Models/Wang - 2024_Executable Code Actions Elicit Better LLM Agents.pdf"
+    },
+    {
+      "theme": "05",
+      "arxiv": "2407.01489",
+      "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+      "first_author": "Xia",
+      "year": 2024,
+      "doi": null,
+      "url": null,
+      "summary": "Asks whether software-engineering tasks need autonomous agents at all. Agentless is a fixed three-phase pipeline, hierarchical localisation of the fault, repair by sampling several patches, and patch validation with regression and reproduction tests, in which the model never chooses its next action or tool. On SWE-bench Lite it resolved 32.0% of the issues at about $0.70 each, ahead of the open-source agents of the time, and the paper's manual audit of the benchmark led to the filtered SWE-bench Lite-S.",
+      "file": "05 - Agents Reasoning and World Models/Xia - 2024_Agentless - Demystifying LLM-based Software Engineering Agents.pdf"
+    },
+    {
+      "theme": "05",
+      "arxiv": "2407.16741",
+      "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+      "first_author": "Wang",
+      "year": 2024,
+      "doi": null,
+      "url": null,
+      "summary": "Presents OpenHands (formerly OpenDevin), an MIT-licensed platform for agents that work as a developer does: writing code, using a command line and browsing the web. It provides an event-stream architecture, a sandboxed runtime for execution, an agent hub (including a CodeAct-based generalist), delegation between agents and built-in evaluation over 15 benchmarks such as SWE-bench and WebArena.",
+      "file": "05 - Agents Reasoning and World Models/Wang - 2024_OpenHands - An Open Platform for AI Software Developers as Generalist Agents.pdf"
+    },
+    {
+      "theme": "08",
+      "arxiv": "2310.06770",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "first_author": "Jimenez",
+      "year": 2023,
+      "doi": null,
+      "url": null,
+      "summary": "Introduces SWE-bench: 2,294 problems taken from real GitHub issues and their pull requests across 12 popular Python repositories. Given the codebase and the issue text, a model must produce a patch that makes the hidden fail-to-pass tests succeed without breaking the others, which often means coordinated edits across several files. At release, retrieval-augmented models solved almost nothing: Claude 2, the best, resolved 1.96% of the issues.",
+      "file": "08 - Evaluation and Benchmarks/Jimenez - 2023_SWE-bench - Can Language Models Resolve Real-World GitHub Issues.pdf"
+    },
+    {
+      "theme": "08",
+      "arxiv": "2406.12045",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "first_author": "Yao",
+      "year": 2024,
+      "doi": null,
+      "url": null,
+      "summary": "A benchmark of conversations between a simulated user and an agent equipped with domain API tools and a written policy (retail and airline). Success is judged by comparing the final database state with an annotated goal state, and a new metric, pass^k, measures whether the agent succeeds on all of k repeated trials. Function-calling agents such as GPT-4o solved fewer than half of the tasks and were inconsistent (pass^8 under 25% in retail).",
+      "file": "08 - Evaluation and Benchmarks/Yao - 2024_tau-bench - A Benchmark for Tool-Agent-User Interaction in Real-World Domains.pdf"
+    },
+    {
+      "theme": "12",
+      "arxiv": "2303.17651",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "first_author": "Madaan",
+      "year": 2023,
+      "doi": null,
+      "url": null,
+      "summary": "Improves an output at test time without training: the same model generates a draft, writes specific feedback on it, and refines it, in a loop. Across seven tasks from dialogue response to code optimisation and maths reasoning, with GPT-3.5, ChatGPT and GPT-4, the refined outputs are preferred by humans and automatic metrics, by about 20 points on average. Gains are small on maths reasoning, where the model's own feedback rarely detects the error.",
+      "file": "12 - Agentic Tools and Memory/Madaan - 2023_Self-Refine - Iterative Refinement with Self-Feedback.pdf"
+    },
+    {
+      "theme": "12",
+      "arxiv": "2310.01798",
+      "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+      "first_author": "Huang",
+      "year": 2023,
+      "doi": null,
+      "url": null,
+      "summary": "Examines intrinsic self-correction, where a model revises its answer from its own judgement alone, without external feedback. On reasoning benchmarks the models rarely fix their errors and performance often drops after the correction round, because they cannot reliably judge the correctness of their answer; earlier reported gains relied on oracle labels to decide when to stop. The authors recommend reserving self-correction for settings with reliable external feedback and comparing it with baselines of equal inference cost.",
+      "file": "12 - Agentic Tools and Memory/Huang - 2023_Large Language Models Cannot Self-Correct Reasoning Yet.pdf"
+    },
+    {
+      "theme": "02",
+      "arxiv": "2307.03172",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "first_author": "Liu",
+      "year": 2023,
+      "doi": null,
+      "url": null,
+      "summary": "Measures how the position of relevant information in a long context affects multi-document question answering and key-value retrieval. Accuracy follows a U-shaped curve: highest when the relevant passage is at the beginning or the end of the input, markedly lower in the middle, even for models built for long contexts. Query-aware contextualisation and fewer, better-ranked retrieved documents reduce the effect.",
+      "file": "02 - RAG Retrieval and Embeddings/Liu - 2023_Lost in the Middle - How Language Models Use Long Contexts.pdf"
     }
   ]
 }

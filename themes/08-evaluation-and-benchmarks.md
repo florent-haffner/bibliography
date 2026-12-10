@@ -1,6 +1,6 @@
 # 08. Evaluation and Benchmarks
 
-> 7 papers · 2023 to 2026
+> 9 papers · 2023 to 2026
 
 ## Overview
 
@@ -20,8 +20,10 @@ Click a title to read its summary.
 | Year | First author | Title | Links |
 |---|---|---|---|
 | 2023 | Es | [Ragas: Automated Evaluation of Retrieval Augmented Generation](#es-2023) | [arXiv](https://arxiv.org/abs/2309.15217) |
+| 2023 | Jimenez | [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](#jimenez-2023) | [arXiv](https://arxiv.org/abs/2310.06770) |
 | 2023 | Saad-Falcon | [ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems](#saad-falcon-2023) | [arXiv](https://arxiv.org/abs/2311.09476) |
 | 2024 | Gu | [A Survey on LLM-as-a-Judge](#gu-2024) | [arXiv](https://arxiv.org/abs/2411.15594) · [DOI](https://doi.org/10.1016/j.xinn.2025.101253) |
+| 2024 | Yao | [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](#yao-2024) | [arXiv](https://arxiv.org/abs/2406.12045) |
 | 2025 | Lee | [GRADE: Generating Multi-hop QA and Fine-grained Difficulty Matrix for RAG Evaluation](#lee-2025) | [arXiv](https://arxiv.org/abs/2508.16994) |
 | 2025 | Sabra | [Assessing the Quality and Security of AI-Generated Code: A Quantitative Analysis](#sabra-2025) | [arXiv](https://arxiv.org/abs/2508.14727) |
 | 2026 | Akkil | [Emergence World: A Platform for Evaluating Long-Horizon Multi-Agent Autonomy](#akkil-2026) | [arXiv](https://arxiv.org/abs/2606.08367) |
@@ -36,6 +38,18 @@ Click a title to read its summary.
 **Links:** [arXiv](https://arxiv.org/abs/2309.15217)
 
 Framework for reference-free evaluation of RAG pipelines, with no human-annotated ground truth. LLM prompts score three dimensions: faithfulness (are the answer's claims supported by the retrieved context), answer relevance (does the answer address the question) and context relevance (is the retrieved context focused). It enables fast evaluation cycles and agrees well with human judgments on the WikiEval dataset it introduces.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="jimenez-2023"></a>
+
+### Jimenez (2023): SWE-bench: Can Language Models Resolve Real-World GitHub Issues?
+
+**Links:** [arXiv](https://arxiv.org/abs/2310.06770)
+
+Introduces SWE-bench: 2,294 problems taken from real GitHub issues and their pull requests across 12 popular Python repositories. Given the codebase and the issue text, a model must produce a patch that makes the hidden fail-to-pass tests succeed without breaking the others, which often means coordinated edits across several files. At release, retrieval-augmented models solved almost nothing: Claude 2, the best, resolved 1.96% of the issues.
 
 [↑ Back to the list](#papers)
 
@@ -60,6 +74,18 @@ Evaluating RAG usually requires hand annotations. ARES generates its own synthet
 **Links:** [arXiv](https://arxiv.org/abs/2411.15594) · [DOI](https://doi.org/10.1016/j.xinn.2025.101253)
 
 Survey of LLM-as-a-judge, where LLMs evaluate complex outputs in place of humans. It gives formal and informal definitions, categorizes how judges are used, and focuses on building reliable judges: improving consistency, mitigating biases such as position or length bias, and adapting to different scenarios. It also proposes a benchmark to evaluate judge reliability and discusses applications such as peer review.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="yao-2024"></a>
+
+### Yao (2024): τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains
+
+**Links:** [arXiv](https://arxiv.org/abs/2406.12045)
+
+A benchmark of conversations between a simulated user and an agent equipped with domain API tools and a written policy (retail and airline). Success is judged by comparing the final database state with an annotated goal state, and a new metric, pass^k, measures whether the agent succeeds on all of k repeated trials. Function-calling agents such as GPT-4o solved fewer than half of the tasks and were inconsistent (pass^8 under 25% in retail).
 
 [↑ Back to the list](#papers)
 

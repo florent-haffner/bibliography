@@ -1,6 +1,6 @@
 # 12. Agentic Tools and Memory
 
-> 23 papers · 2021 to 2026
+> 25 papers · 2021 to 2026
 
 ## Overview
 
@@ -30,6 +30,8 @@ Click a title to read its summary.
 | 2022 | Mitchell | [Memory-Based Model Editing at Scale](#mitchell-2022) | [arXiv](https://arxiv.org/abs/2206.06520) |
 | 2023 | Fernandes | [Bridging the Gap: A Survey on Integrating (Human) Feedback for Natural Language Generation](#fernandes-2023) | [arXiv](https://arxiv.org/abs/2305.00955) |
 | 2023 | Hosking | [Human Feedback is not Gold Standard](#hosking-2023) | [arXiv](https://arxiv.org/abs/2309.16349) |
+| 2023 | Huang | [Large Language Models Cannot Self-Correct Reasoning Yet](#huang-2023) | [arXiv](https://arxiv.org/abs/2310.01798) |
+| 2023 | Madaan | [Self-Refine: Iterative Refinement with Self-Feedback](#madaan-2023) | [arXiv](https://arxiv.org/abs/2303.17651) |
 | 2023 | Pan | [Automatically Correcting Large Language Models: Surveying the landscape of diverse self-correction strategies](#pan-2023) | [arXiv](https://arxiv.org/abs/2308.03188) |
 | 2023 | Shinn | [Reflexion: Language Agents with Verbal Reinforcement Learning](#shinn-2023) | [arXiv](https://arxiv.org/abs/2303.11366) |
 | 2023 | Zhao | [ExpeL: LLM Agents Are Experiential Learners](#zhao-2023) | [arXiv](https://arxiv.org/abs/2308.10144) |
@@ -128,6 +130,30 @@ Survey of how human feedback is used to improve text generation. It formalizes f
 **Links:** [arXiv](https://arxiv.org/abs/2309.16349)
 
 Questions whether a single human preference score captures what matters in an LLM output. Preference scores cover most error types fairly well but under-represent factuality. With outputs generated to vary in assertiveness and complexity, more assertive answers are perceived as having fewer factual errors, so human annotation is not a fully reliable evaluation or training signal; preliminary evidence suggests that training on human feedback makes outputs disproportionately more assertive. A caution for any system that stores reader feedback: it needs validation. ICLR 2024.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="huang-2023"></a>
+
+### Huang (2023): Large Language Models Cannot Self-Correct Reasoning Yet
+
+**Links:** [arXiv](https://arxiv.org/abs/2310.01798)
+
+Examines intrinsic self-correction, where a model revises its answer from its own judgement alone, without external feedback. On reasoning benchmarks the models rarely fix their errors and performance often drops after the correction round, because they cannot reliably judge the correctness of their answer; earlier reported gains relied on oracle labels to decide when to stop. The authors recommend reserving self-correction for settings with reliable external feedback and comparing it with baselines of equal inference cost.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="madaan-2023"></a>
+
+### Madaan (2023): Self-Refine: Iterative Refinement with Self-Feedback
+
+**Links:** [arXiv](https://arxiv.org/abs/2303.17651)
+
+Improves an output at test time without training: the same model generates a draft, writes specific feedback on it, and refines it, in a loop. Across seven tasks from dialogue response to code optimisation and maths reasoning, with GPT-3.5, ChatGPT and GPT-4, the refined outputs are preferred by humans and automatic metrics, by about 20 points on average. Gains are small on maths reasoning, where the model's own feedback rarely detects the error.
 
 [↑ Back to the list](#papers)
 
