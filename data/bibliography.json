@@ -2087,6 +2087,83 @@
       "url": null,
       "summary": "Measures how the position of relevant information in a long context affects multi-document question answering and key-value retrieval. Accuracy follows a U-shaped curve: highest when the relevant passage is at the beginning or the end of the input, markedly lower in the middle, even for models built for long contexts. Query-aware contextualisation and fewer, better-ranked retrieved documents reduce the effect.",
       "file": "02 - RAG Retrieval and Embeddings/Liu - 2023_Lost in the Middle - How Language Models Use Long Contexts.pdf"
+    },
+    {
+      "theme": "12",
+      "arxiv": "2305.19308",
+      "title": "SheetCopilot: Bringing Software Productivity to the Next Level through Large Language Models",
+      "first_author": "Li",
+      "year": 2023,
+      "doi": null,
+      "url": null,
+      "summary": "An agent that carries out spreadsheet tasks stated in natural language. It gives the model a small set of atomic actions that abstract what spreadsheet software can do, and plans with a state machine that observes the sheet, proposes a step, checks it and revises. On a curated set of 221 spreadsheet control tasks with automatic evaluation, it completes 44.3% in a single generation, well ahead of a direct code-generation baseline.",
+      "file": "12 - Agentic Tools and Memory/Li - 2023_SheetCopilot - Bringing Software Productivity to the Next Level through Large Language Models.pdf"
+    },
+    {
+      "theme": "12",
+      "arxiv": "2501.03936",
+      "title": "PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides",
+      "first_author": "Zheng",
+      "year": 2025,
+      "doi": null,
+      "url": null,
+      "summary": "Presentation generation in two stages modelled on how people work: first analyse reference decks to extract the functional types of slides and their content schemas, then draft an outline and produce each slide as a sequence of editing actions on a chosen reference slide. It also introduces PPTEval, which scores a deck on content, design and coherence; PPTAgent outperforms earlier text-to-slides methods on all three.",
+      "file": "12 - Agentic Tools and Memory/Zheng - 2025_PPTAgent - Generating and Evaluating Presentations Beyond Text-to-Slides.pdf"
+    },
+    {
+      "theme": "12",
+      "arxiv": "2409.00608",
+      "title": "TinyAgent: Function Calling at the Edge",
+      "first_author": "Erdogan",
+      "year": 2024,
+      "doi": null,
+      "url": null,
+      "summary": "An end-to-end recipe for small language models that call functions on a laptop. Open models are first made to plan tool calls with the LLMCompiler framework, then a curated function-calling dataset is used to fine-tune 1.1B and 7B models; a tool-retrieval step shortens the prompt and quantization speeds up inference. The demonstration is a local assistant for the MacBook, and the fine-tuned models match or exceed GPT-4-Turbo on that function-calling task while running entirely on the device.",
+      "file": "12 - Agentic Tools and Memory/Erdogan - 2024_TinyAgent - Function Calling at the Edge.pdf"
+    },
+    {
+      "theme": "12",
+      "arxiv": "2306.14898",
+      "title": "InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback",
+      "first_author": "Yang",
+      "year": 2023,
+      "doi": null,
+      "url": null,
+      "summary": "A framework that treats interactive coding as a reinforcement-learning environment: the action is code, the observation is what running it returned, inside self-contained Docker containers. Three environments (Bash, SQL, Python) are built from NL2Bash, Spider and MBPP. Models evaluated with strategies such as ReAct and Plan & Solve do better when they can act and read execution feedback than when they emit a single answer, and the tasks remain far from solved.",
+      "file": "12 - Agentic Tools and Memory/Yang - 2023_InterCode - Standardizing and Benchmarking Interactive Coding with Execution Feedback.pdf"
+    },
+    {
+      "theme": "08",
+      "arxiv": "2406.14991",
+      "title": "SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation",
+      "first_author": "Ma",
+      "year": 2024,
+      "doi": null,
+      "url": null,
+      "summary": "A spreadsheet manipulation benchmark built from 912 real questions collected on Excel forums, with their original workbooks: several tables per sheet, non-standard layouts, non-textual elements. Each instruction is checked like an online judge, on several workbook variants with different values, so a solution must be general and not fitted to one file. In single-round and multi-round settings the best models stay far below human performance.",
+      "file": "08 - Evaluation and Benchmarks/Ma - 2024_SpreadsheetBench - Towards Challenging Real World Spreadsheet Manipulation.pdf"
+    },
+    {
+      "theme": "08",
+      "arxiv": "2501.06706",
+      "title": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds",
+      "first_author": "Chen",
+      "year": 2025,
+      "doi": null,
+      "url": null,
+      "summary": "A framework to evaluate agents on operations tasks across the life of an incident (detection, localization, root-cause analysis, mitigation). It deploys microservice environments, injects faults, generates workload, exports telemetry and exposes an interface through which an agent observes and acts, with the orchestration needed to score it. Evaluations of current LLM agents on the resulting benchmark show what they handle and where they fail on complex operational tasks.",
+      "file": "08 - Evaluation and Benchmarks/Chen - 2025_AIOpsLab - A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds.pdf"
+    },
+    {
+      "theme": "05",
+      "arxiv": "2506.02153",
+      "title": "Small Language Models are the Future of Agentic AI",
+      "first_author": "Belcak",
+      "year": 2025,
+      "doi": null,
+      "url": null,
+      "summary": "A position paper: most calls in an agentic system are narrow, repetitive and specialized, so small language models are capable enough, better suited and far cheaper for them; where general conversation is needed, a heterogeneous system that calls several models is the natural design. It discusses the barriers to adoption and outlines an algorithm to convert an LLM-based agent into one built on small models.",
+      "file": "05 - Agents Reasoning and World Models/Belcak - 2025_Small Language Models are the Future of Agentic AI.pdf"
     }
   ]
 }

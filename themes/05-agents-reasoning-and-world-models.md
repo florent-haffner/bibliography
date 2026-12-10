@@ -1,6 +1,6 @@
 # 05. Agents Reasoning and World Models
 
-> 9 papers · 2022 to 2026
+> 10 papers · 2022 to 2026
 
 ## Overview
 
@@ -26,6 +26,7 @@ Click a title to read its summary.
 | 2024 | Wang | [OpenHands: An Open Platform for AI Software Developers as Generalist Agents](#wang-2024-2) | [arXiv](https://arxiv.org/abs/2407.16741) |
 | 2024 | Xia | [Agentless: Demystifying LLM-based Software Engineering Agents](#xia-2024) | [arXiv](https://arxiv.org/abs/2407.01489) |
 | 2024 | Yang | [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](#yang-2024) | [arXiv](https://arxiv.org/abs/2405.15793) |
+| 2025 | Belcak | [Small Language Models are the Future of Agentic AI](#belcak-2025) | [arXiv](https://arxiv.org/abs/2506.02153) |
 | 2025 | PAN Team | [PAN: A World Model for General, Interactable, and Long-Horizon World Simulation](#pan-team-2025) | [arXiv](https://arxiv.org/abs/2511.09057) |
 | 2026 | Göbel | [Agentic LLM Planning via Step-Wise PDDL Simulation: An Empirical Characterisation](#g-bel-2026) | [arXiv](https://arxiv.org/abs/2603.06064) |
 
@@ -110,6 +111,18 @@ Asks whether software-engineering tasks need autonomous agents at all. Agentless
 **Links:** [arXiv](https://arxiv.org/abs/2405.15793)
 
 Treats the language-model agent as a new kind of software user that needs its own interface. SWE-agent's agent-computer interface (ACI) gives the model a few purpose-built commands to browse a repository, view and edit files and run tests, with concise feedback and guardrails such as a linter run on every edit. With GPT-4 Turbo it resolved 12.5% of SWE-bench and 87.7% of HumanEvalFix at pass@1, and the ablations show that the interface design, not only the model, drives the result.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="belcak-2025"></a>
+
+### Belcak (2025): Small Language Models are the Future of Agentic AI
+
+**Links:** [arXiv](https://arxiv.org/abs/2506.02153)
+
+A position paper: most calls in an agentic system are narrow, repetitive and specialized, so small language models are capable enough, better suited and far cheaper for them; where general conversation is needed, a heterogeneous system that calls several models is the natural design. It discusses the barriers to adoption and outlines an algorithm to convert an LLM-based agent into one built on small models.
 
 [↑ Back to the list](#papers)
 

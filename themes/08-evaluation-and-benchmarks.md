@@ -1,6 +1,6 @@
 # 08. Evaluation and Benchmarks
 
-> 9 papers · 2023 to 2026
+> 11 papers · 2023 to 2026
 
 ## Overview
 
@@ -23,7 +23,9 @@ Click a title to read its summary.
 | 2023 | Jimenez | [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](#jimenez-2023) | [arXiv](https://arxiv.org/abs/2310.06770) |
 | 2023 | Saad-Falcon | [ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems](#saad-falcon-2023) | [arXiv](https://arxiv.org/abs/2311.09476) |
 | 2024 | Gu | [A Survey on LLM-as-a-Judge](#gu-2024) | [arXiv](https://arxiv.org/abs/2411.15594) · [DOI](https://doi.org/10.1016/j.xinn.2025.101253) |
+| 2024 | Ma | [SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation](#ma-2024) | [arXiv](https://arxiv.org/abs/2406.14991) |
 | 2024 | Yao | [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](#yao-2024) | [arXiv](https://arxiv.org/abs/2406.12045) |
+| 2025 | Chen | [AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds](#chen-2025) | [arXiv](https://arxiv.org/abs/2501.06706) |
 | 2025 | Lee | [GRADE: Generating Multi-hop QA and Fine-grained Difficulty Matrix for RAG Evaluation](#lee-2025) | [arXiv](https://arxiv.org/abs/2508.16994) |
 | 2025 | Sabra | [Assessing the Quality and Security of AI-Generated Code: A Quantitative Analysis](#sabra-2025) | [arXiv](https://arxiv.org/abs/2508.14727) |
 | 2026 | Akkil | [Emergence World: A Platform for Evaluating Long-Horizon Multi-Agent Autonomy](#akkil-2026) | [arXiv](https://arxiv.org/abs/2606.08367) |
@@ -79,6 +81,18 @@ Survey of LLM-as-a-judge, where LLMs evaluate complex outputs in place of humans
 
 ---
 
+<a id="ma-2024"></a>
+
+### Ma (2024): SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation
+
+**Links:** [arXiv](https://arxiv.org/abs/2406.14991)
+
+A spreadsheet manipulation benchmark built from 912 real questions collected on Excel forums, with their original workbooks: several tables per sheet, non-standard layouts, non-textual elements. Each instruction is checked like an online judge, on several workbook variants with different values, so a solution must be general and not fitted to one file. In single-round and multi-round settings the best models stay far below human performance.
+
+[↑ Back to the list](#papers)
+
+---
+
 <a id="yao-2024"></a>
 
 ### Yao (2024): τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains
@@ -86,6 +100,18 @@ Survey of LLM-as-a-judge, where LLMs evaluate complex outputs in place of humans
 **Links:** [arXiv](https://arxiv.org/abs/2406.12045)
 
 A benchmark of conversations between a simulated user and an agent equipped with domain API tools and a written policy (retail and airline). Success is judged by comparing the final database state with an annotated goal state, and a new metric, pass^k, measures whether the agent succeeds on all of k repeated trials. Function-calling agents such as GPT-4o solved fewer than half of the tasks and were inconsistent (pass^8 under 25% in retail).
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="chen-2025"></a>
+
+### Chen (2025): AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds
+
+**Links:** [arXiv](https://arxiv.org/abs/2501.06706)
+
+A framework to evaluate agents on operations tasks across the life of an incident (detection, localization, root-cause analysis, mitigation). It deploys microservice environments, injects faults, generates workload, exports telemetry and exposes an interface through which an agent observes and acts, with the orchestration needed to score it. Evaluations of current LLM agents on the resulting benchmark show what they handle and where they fail on complex operational tasks.
 
 [↑ Back to the list](#papers)
 

@@ -1,6 +1,6 @@
 # 12. Agentic Tools and Memory
 
-> 25 papers · 2021 to 2026
+> 29 papers · 2021 to 2026
 
 ## Overview
 
@@ -31,11 +31,14 @@ Click a title to read its summary.
 | 2023 | Fernandes | [Bridging the Gap: A Survey on Integrating (Human) Feedback for Natural Language Generation](#fernandes-2023) | [arXiv](https://arxiv.org/abs/2305.00955) |
 | 2023 | Hosking | [Human Feedback is not Gold Standard](#hosking-2023) | [arXiv](https://arxiv.org/abs/2309.16349) |
 | 2023 | Huang | [Large Language Models Cannot Self-Correct Reasoning Yet](#huang-2023) | [arXiv](https://arxiv.org/abs/2310.01798) |
+| 2023 | Li | [SheetCopilot: Bringing Software Productivity to the Next Level through Large Language Models](#li-2023) | [arXiv](https://arxiv.org/abs/2305.19308) |
 | 2023 | Madaan | [Self-Refine: Iterative Refinement with Self-Feedback](#madaan-2023) | [arXiv](https://arxiv.org/abs/2303.17651) |
 | 2023 | Pan | [Automatically Correcting Large Language Models: Surveying the landscape of diverse self-correction strategies](#pan-2023) | [arXiv](https://arxiv.org/abs/2308.03188) |
 | 2023 | Shinn | [Reflexion: Language Agents with Verbal Reinforcement Learning](#shinn-2023) | [arXiv](https://arxiv.org/abs/2303.11366) |
+| 2023 | Yang | [InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback](#yang-2023) | [arXiv](https://arxiv.org/abs/2306.14898) |
 | 2023 | Zhao | [ExpeL: LLM Agents Are Experiential Learners](#zhao-2023) | [arXiv](https://arxiv.org/abs/2308.10144) |
 | 2023 | Zheng | [Can We Edit Factual Knowledge by In-Context Learning?](#zheng-2023) | [arXiv](https://arxiv.org/abs/2305.12740) |
+| 2024 | Erdogan | [TinyAgent: Function Calling at the Edge](#erdogan-2024) | [arXiv](https://arxiv.org/abs/2409.00608) |
 | 2024 | Li | [RAM: Towards an Ever-Improving Memory System by Learning from Communications](#li-2024) | [arXiv](https://arxiv.org/abs/2404.12045) |
 | 2025 | Bai | [DMA: Online RAG Alignment with Human Feedback](#bai-2025) | [arXiv](https://arxiv.org/abs/2511.04880) |
 | 2025 | Hu | [Memory in the Age of AI Agents: A Survey](#hu-2025) | [arXiv](https://arxiv.org/abs/2512.13564) |
@@ -43,6 +46,7 @@ Click a title to read its summary.
 | 2025 | Ouyang | [ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory](#ouyang-2025) | [arXiv](https://arxiv.org/abs/2509.25140) |
 | 2025 | Suzgun | [Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory](#suzgun-2025) | [arXiv](https://arxiv.org/abs/2504.07952) |
 | 2025 | Wei | [Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory](#wei-2025) | [arXiv](https://arxiv.org/abs/2511.20857) |
+| 2025 | Zheng | [PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides](#zheng-2025) | [arXiv](https://arxiv.org/abs/2501.03936) |
 | 2026 | Bang | [Feedback Adaptation for Retrieval-Augmented Generation](#bang-2026) | [arXiv](https://arxiv.org/abs/2604.06647) |
 | 2026 | Hazoom | [Iterate Until Retrieved: Factual Nugget Optimization for Discoverable Continual Corrections in Agentic RAG](#hazoom-2026) | [arXiv](https://arxiv.org/abs/2605.25641) |
 | 2026 | Tablan | [Learning on the Job: Continual Learning from Deployment Feedback for Frozen-Weights Agents](#tablan-2026) | [arXiv](https://arxiv.org/abs/2607.22157) |
@@ -147,6 +151,18 @@ Examines intrinsic self-correction, where a model revises its answer from its ow
 
 ---
 
+<a id="li-2023"></a>
+
+### Li (2023): SheetCopilot: Bringing Software Productivity to the Next Level through Large Language Models
+
+**Links:** [arXiv](https://arxiv.org/abs/2305.19308)
+
+An agent that carries out spreadsheet tasks stated in natural language. It gives the model a small set of atomic actions that abstract what spreadsheet software can do, and plans with a state machine that observes the sheet, proposes a step, checks it and revises. On a curated set of 221 spreadsheet control tasks with automatic evaluation, it completes 44.3% in a single generation, well ahead of a direct code-generation baseline.
+
+[↑ Back to the list](#papers)
+
+---
+
 <a id="madaan-2023"></a>
 
 ### Madaan (2023): Self-Refine: Iterative Refinement with Self-Feedback
@@ -183,6 +199,18 @@ Reinforces language agents without updating weights: after each trial, the agent
 
 ---
 
+<a id="yang-2023"></a>
+
+### Yang (2023): InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback
+
+**Links:** [arXiv](https://arxiv.org/abs/2306.14898)
+
+A framework that treats interactive coding as a reinforcement-learning environment: the action is code, the observation is what running it returned, inside self-contained Docker containers. Three environments (Bash, SQL, Python) are built from NL2Bash, Spider and MBPP. Models evaluated with strategies such as ReAct and Plan & Solve do better when they can act and read execution feedback than when they emit a single answer, and the tasks remain far from solved.
+
+[↑ Back to the list](#papers)
+
+---
+
 <a id="zhao-2023"></a>
 
 ### Zhao (2023): ExpeL: LLM Agents Are Experiential Learners
@@ -202,6 +230,18 @@ Fine-tuning an LLM for a decision-making task is costly and often impossible for
 **Links:** [arXiv](https://arxiv.org/abs/2305.12740)
 
 Studies in-context knowledge editing (IKE): updating a fact the model holds by putting demonstrations in the prompt (copy, update and retain examples) instead of changing weights, which also works for black-box models served through an API. On GPT-J (6B), IKE reaches a success rate competitive with gradient-based editors with fewer side effects: less over-editing of similar but unrelated facts and less forgetting of other knowledge. It scales to models of tens to hundreds of billions of parameters such as OPT-175B.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="erdogan-2024"></a>
+
+### Erdogan (2024): TinyAgent: Function Calling at the Edge
+
+**Links:** [arXiv](https://arxiv.org/abs/2409.00608)
+
+An end-to-end recipe for small language models that call functions on a laptop. Open models are first made to plan tool calls with the LLMCompiler framework, then a curated function-calling dataset is used to fine-tune 1.1B and 7B models; a tool-retrieval step shortens the prompt and quantization speeds up inference. The demonstration is a local assistant for the MacBook, and the fine-tuned models match or exceed GPT-4-Turbo on that function-calling task while running entirely on the device.
 
 [↑ Back to the list](#papers)
 
@@ -286,6 +326,18 @@ Gives a black-box LM a persistent memory that it curates itself at inference tim
 **Links:** [arXiv](https://arxiv.org/abs/2511.20857)
 
 Most memory evaluations recall facts from past dialogue; Evo-Memory instead tests whether an agent accumulates and reuses experience over a stream of tasks, updating its memory after each one. The benchmark turns 10 multi-turn goal-oriented and single-turn reasoning and QA datasets into sequential task streams and implements over ten memory modules in one framework. It adds ExpRAG, a baseline that retrieves past experiences, and ReMem, an action-think-memory refine loop that interleaves reasoning, actions and memory updates.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="zheng-2025"></a>
+
+### Zheng (2025): PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides
+
+**Links:** [arXiv](https://arxiv.org/abs/2501.03936)
+
+Presentation generation in two stages modelled on how people work: first analyse reference decks to extract the functional types of slides and their content schemas, then draft an outline and produce each slide as a sequence of editing actions on a chosen reference slide. It also introduces PPTEval, which scores a deck on content, design and coherence; PPTAgent outperforms earlier text-to-slides methods on all three.
 
 [↑ Back to the list](#papers)
 
