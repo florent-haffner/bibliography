@@ -37,7 +37,8 @@
         "Without access to internals, disagreement between sampled answers is the signal: sentence-level consistency (SelfCheckGPT) or entropy over meanings rather than tokens (Farquhar 2024); token entropy also works as a confidence score (Chen 2024).",
         "Measure at the right grain: imitative falsehoods (TruthfulQA), atomic facts in long text (FActScore, SAFE), faithfulness to a source (HHEM, Tamber), or without gold answers (FEWL).",
         "When a guarantee matters, trade specificity for correctness: conformal factuality removes the least certain claims until a target correctness level holds (Mohri 2024); a model can also verify its own draft first (Chain-of-Verification).",
-        "Reliability has a cost: truthfulness trades against helpfulness (ITI) and creativity (Li 2025), and the creativity trade-off sits in shared internal components (Glazer 2026). Citations need checking: about 300 ACL-family papers contain invented references (Sakai 2026)."
+        "Reliability has a cost: truthfulness trades against helpfulness (ITI) and creativity (Li 2025), and the creativity trade-off sits in shared internal components (Glazer 2026). Citations need checking: about 300 ACL-family papers contain invented references (Sakai 2026).",
+        "A citation is not evidence by itself: attribution is defined against the source (AIS, Rashkin 2021) and checked by LLM judges or small dedicated checkers (AttrScore, MiniCheck), which still miss partial support (CAQA, Zhang 2024) and claims stronger than their source (ForceBench); a correct citation may also be a post-hoc rationalization of parametric knowledge (Wallat 2024)."
       ],
       "see_also": "02 (RAG as mitigation), 04 (post-training: SFT, DPO), 07 (ensembles and voting), 08 (evaluation and LLM judges), 09 (Magesh: hallucinations of legal tools), 12 (Pan: self-correction of LLMs)"
     },
@@ -107,6 +108,7 @@
         "Benchmarks: LegalBench-RAG (retrieval), LexRAG (multi-turn), Legal RAG Bench (end-to-end), claim-level (Das), Eval-RAG.",
         "Even commercial hallucination-free tools hallucinate (Magesh): fine-grained evaluation remains necessary.",
         "Legal reasoning frameworks: an IRAC prompt alone is unstable (Yu); IRAC analyses reach plausible conclusions by wrong paths, and hand decomposition helps (Kang).",
+        "Legal reward models can learn to prefer grounded answers and abstention under noisy retrieval, if preference pairs are balanced in length (Franzone 2026).",
         "Legal experts call for responsible answering policies (Cheong)."
       ],
       "see_also": "02, 08, 10"
@@ -1871,6 +1873,105 @@
       "url": null,
       "summary": "Builds SIRAC, a corpus of 50 legal scenarios on Malaysian contract law and Australian social security law, each annotated with a full IRAC analysis, and asks ChatGPT to analyze them step by step, the issues being given. ChatGPT often reaches a plausible conclusion by a wrong path: of 40 reasoning paths, one had correct references; the analysis scores an F1 of 0.34, 0.52 with questions decomposed by hand and 0.66 with a similar worked example. Decomposition helps, but it was written by people, an upper bound for an automatic one (EMNLP 2023 Findings).",
       "file": null
+    },
+    {
+      "theme": "03",
+      "first_author": "Rashkin",
+      "year": 2021,
+      "title": "Measuring Attribution in Natural Language Generation Models",
+      "arxiv": "2112.12870",
+      "doi": null,
+      "url": null,
+      "summary": "Defines Attributable to Identified Sources (AIS): a generated sentence is attributable to a source P when a reader would accept \"According to P, s\", its meaning being fixed in context (explicatures). Annotation runs in two stages, first whether the output is interpretable at all, then whether it is fully supported, and is applied to conversational QA (QReCC, Wizard of Wikipedia), summarization (CNN/DM) and table-to-text. Crowd agreement is moderate to high, and AIS separates systems: a QA model fine-tuned without the evidence is interpretable and attributable only 15% of the time. The common reference definition of attribution that later automatic evaluators approximate (Computational Linguistics 2023).",
+      "file": "03 - Hallucination and Reliability/Rashkin - 2021_Measuring Attribution in Natural Language Generation Models.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Yue",
+      "year": 2023,
+      "title": "Automatic Evaluation of Attribution by Large Language Models",
+      "arxiv": "2305.06311",
+      "doi": null,
+      "url": null,
+      "summary": "AttrScore: classifies a (question, answer, reference) triple as attributable, extrapolatory (the reference lacks the information) or contradictory, by prompting LLMs or by fine-tuning smaller models on data repurposed from QA, fact-checking, NLI and summarization. On a test set curated by hand from New Bing answers in 12 domains, GPT-4 reaches about 85% accuracy zero-shot, with contradictions the hardest class (45 F1); open 7-13B models stay near chance zero-shot, and fine-tuned models do well on simulated errors but transfer less to real ones. GPT-4 judging answers produced by a GPT-4-based engine may inflate its score (EMNLP 2023 Findings).",
+      "file": "03 - Hallucination and Reliability/Yue - 2023_Automatic Evaluation of Attribution by Large Language Models.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Hu",
+      "year": 2024,
+      "title": "Can LLMs Evaluate Complex Attribution in QA? Automatic Benchmarking using Knowledge Graphs",
+      "arxiv": "2401.14640",
+      "doi": null,
+      "url": null,
+      "summary": "CAQA: about 161,000 attributed QA examples generated automatically from a knowledge graph and two KGQA datasets, with four attribution categories (supportive, partially supportive, contradictory, irrelevant) and four levels of reasoning over the evidence (single, union, intersection, concatenation). Across 25 evaluators, zero-shot and few-shot, partial support is the weak spot (best F1 0.46 zero-shot and 0.52 few-shot, both GPT-4): evaluators read missing information as support, and complex combinations of evidence lower scores further. Fine-tuning on CAQA brings most LLMs above 90% F1 and beats AutoAIS and AttrScore out of distribution; labels agree well with human annotators.",
+      "file": "03 - Hallucination and Reliability/Hu - 2024_Can LLMs Evaluate Complex Attribution in QA - Automatic Benchmarking using Knowledge Graphs.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Tang",
+      "year": 2024,
+      "title": "MiniCheck: Efficient Fact-Checking of LLMs on Grounding Documents",
+      "arxiv": "2404.10774",
+      "doi": null,
+      "url": null,
+      "summary": "Treats closed-book verification, RAG and summarization as one primitive, checking a sentence against grounding documents, and unifies 10 human-labeled datasets into the LLM-AggreFact benchmark. Small checkers are trained on synthetic data built with GPT-4: claims whose atomic facts each need a pair of sentences, and documents edited so that exactly one fact loses support. MiniCheck-FT5 (770M) beats earlier specialized checkers such as AlignScore by 4 to 10 points of balanced accuracy and matches GPT-4 at about 400 times lower cost, without a separate claim decomposition step (EMNLP 2024).",
+      "file": "03 - Hallucination and Reliability/Tang - 2024_MiniCheck - Efficient Fact-Checking of LLMs on Grounding Documents.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Zhang",
+      "year": 2024,
+      "title": "Towards Fine-Grained Citation Evaluation in Generated Text: A Comparative Analysis of Faithfulness Metrics",
+      "arxiv": "2406.15264",
+      "doi": null,
+      "url": null,
+      "summary": "Tests whether faithfulness metrics used as automatic citation checkers can separate full, partial and no support, not only a binary label, on statements from generative search engines (GenSearch). Similarity-based (BERTScore), entailment-based (SummaC, AlignScore and others) and LLM-based metrics are compared by correlation with human labels, by classification and by ranking the supporting citation among candidates. No metric wins across the three protocols, partial support is where they all struggle, and similarity metrics rank citations better than entailment metrics, which are more sensitive to irrelevant documents; the authors recommend reporting all three protocols.",
+      "file": "03 - Hallucination and Reliability/Zhang - 2024_Towards Fine-Grained Citation Evaluation in Generated Text - A Comparative Analysis of Faithfulness Metrics.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Wallat",
+      "year": 2024,
+      "title": "Correctness is not Faithfulness in RAG Attributions",
+      "arxiv": "2412.18004",
+      "doi": null,
+      "url": null,
+      "summary": "Separates citation correctness (the cited document supports the statement) from citation faithfulness (the model actually used that document), and names post-rationalization: answering from parametric memory, then citing a document that happens to match. With Command-R+, a model tuned for cited RAG, short statements from its answers are inserted into other documents: it cites the forged document in 12% of cases when it is random, but in 57% when it is relevant but previously uncited and 55% when it was cited for something else. A correct citation does not show where an answer came from; the study covers one model and one dataset.",
+      "file": "03 - Hallucination and Reliability/Wallat - 2024_Correctness is not Faithfulness in RAG Attributions.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Metropolitansky",
+      "year": 2025,
+      "title": "Towards Effective Extraction and Evaluation of Factual Claims",
+      "arxiv": "2502.10855",
+      "doi": null,
+      "url": null,
+      "summary": "Proposes how to evaluate claim extraction, the first step of decompose-then-verify fact-checking, on three criteria: entailment (the source implies each claim), coverage (all verifiable content and nothing else, measured down to the element level within a sentence) and decontextualization (whether omitted context would change the verdict on a claim). It also introduces Claimify, an LLM pipeline that selects verifiable sentences, resolves ambiguity and declines to extract when the right interpretation cannot be inferred from context. On BingCheck answers, at least 95% of Claimify claims are entailed with every model tested, and it leads on coverage and on keeping the context needed for the verdict (Microsoft Research).",
+      "file": "03 - Hallucination and Reliability/Metropolitansky - 2025_Towards Effective Extraction and Evaluation of Factual Claims.pdf"
+    },
+    {
+      "theme": "03",
+      "first_author": "Qian",
+      "year": 2026,
+      "title": "Relevant Is Not Warranted: Evidence-Force Calibration for Cited RAG",
+      "arxiv": "2605.28044",
+      "doi": null,
+      "url": null,
+      "summary": "Names citation laundering: a real, relevant source cited for a claim stronger than it licenses, as when an association becomes a cause, \"may\" becomes \"is\", a trial in children becomes all patients, or a range becomes a point value. ForceBench keeps the cited passage fixed and pairs a calibrated claim with a variant raised along one of five axes (relation, modality, scope, temporal validity, numeric specificity); a calibrated evaluator must score the first higher. On 198 pairs, token and entity overlap violate this ordering on 32.8 to 36.4% of pairs, and four LLM judges with a generic support prompt on 47.2%, down to 24.5% when the prompt asks explicitly about warrant strength. A citation's presence or topical relevance says little about whether it supports the wording.",
+      "file": "03 - Hallucination and Reliability/Qian - 2026_Relevant Is Not Warranted - Evidence-Force Calibration for Cited RAG.pdf"
+    },
+    {
+      "theme": "09",
+      "first_author": "Franzone",
+      "year": 2026,
+      "title": "Building Legal Reward Models for Grounding and Abstention",
+      "arxiv": "2609.14739",
+      "doi": null,
+      "url": null,
+      "summary": "Turns legal QA datasets into contextual preference pairs: the gold passage is mixed with distractors or removed, answers from several open models are labeled by LLM judges on answering, faithfulness, completeness and correctness, and the preferred response is the grounded one, or an abstention when the evidence is insufficient. This yields LegalRewardBench, mostly on Victorian (Australian) criminal law. Contextual DPO improves reward models' grounded judgments, but longer responses bias the scores: length-balanced pairs, legal and general together, give up to +25.6 points over the baseline, and gains transfer to US benchmarks (+16.2 on Housing Statute QA). The labels come from LLM judges, not legal experts.",
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Franzone - 2026_Building Legal Reward Models for Grounding and Abstention.pdf"
     }
   ]
 }

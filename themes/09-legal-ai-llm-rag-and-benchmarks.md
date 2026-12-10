@@ -1,6 +1,6 @@
 # 09. Legal AI - LLM RAG and Benchmarks
 
-> 17 papers · 2020 to 2026
+> 18 papers · 2020 to 2026
 
 ## Overview
 
@@ -13,6 +13,7 @@ Language models specialized in law, legal RAG systems, legal benchmarks and the 
 - Benchmarks: LegalBench-RAG (retrieval), LexRAG (multi-turn), Legal RAG Bench (end-to-end), claim-level (Das), Eval-RAG.
 - Even commercial hallucination-free tools hallucinate (Magesh): fine-grained evaluation remains necessary.
 - Legal reasoning frameworks: an IRAC prompt alone is unstable (Yu); IRAC analyses reach plausible conclusions by wrong paths, and hand decomposition helps (Kang).
+- Legal reward models can learn to prefer grounded answers and abstention under noisy retrieval, if preference pairs are balanced in length (Franzone 2026).
 - Legal experts call for responsible answering policies (Cheong).
 
 ## Papers
@@ -38,6 +39,7 @@ Click a title to read its summary.
 | 2025 | Panchal | [LawPal: A Retrieval Augmented Generation Based System for Enhanced Legal Accessibility in India](#panchal-2025) | [arXiv](https://arxiv.org/abs/2502.16573) |
 | 2026 | Butler | [Legal RAG Bench: an end-to-end benchmark for legal RAG](#butler-2026) | [arXiv](https://arxiv.org/abs/2603.01710) |
 | 2026 | Das | [Fine-grained Claim-level RAG Benchmark for Law](#das-2026) | [arXiv](https://arxiv.org/abs/2605.21071) |
+| 2026 | Franzone | [Building Legal Reward Models for Grounding and Abstention](#franzone-2026) | [arXiv](https://arxiv.org/abs/2609.14739) |
 
 ## Summaries
 
@@ -240,6 +242,18 @@ End-to-end benchmark and evaluation method for legal RAG: 4,876 passages from th
 **Links:** [arXiv](https://arxiv.org/abs/2605.21071)
 
 Introduces ClaimRAG-LAW, a legal RAG benchmark in French and English that, unlike earlier English-only, expert-centered benchmarks, covers questions from both legal experts and non-experts with diverse, realistic question types. Answers are evaluated at the claim level, a claim being a minimal self-contained factual statement, which separates retrieval failures from generation failures. Applied to state-of-the-art legal RAG systems, it exposes limitations in retrieval, generation and claim-level grounding.
+
+[↑ Back to the list](#papers)
+
+---
+
+<a id="franzone-2026"></a>
+
+### Franzone (2026): Building Legal Reward Models for Grounding and Abstention
+
+**Links:** [arXiv](https://arxiv.org/abs/2609.14739)
+
+Turns legal QA datasets into contextual preference pairs: the gold passage is mixed with distractors or removed, answers from several open models are labeled by LLM judges on answering, faithfulness, completeness and correctness, and the preferred response is the grounded one, or an abstention when the evidence is insufficient. This yields LegalRewardBench, mostly on Victorian (Australian) criminal law. Contextual DPO improves reward models' grounded judgments, but longer responses bias the scores: length-balanced pairs, legal and general together, give up to +25.6 points over the baseline, and gains transfer to US benchmarks (+16.2 on Housing Statute QA). The labels come from LLM judges, not legal experts.
 
 [↑ Back to the list](#papers)
 
