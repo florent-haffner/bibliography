@@ -1678,7 +1678,8 @@
       "arxiv": "2109.07958",
       "doi": null,
       "url": null,
-      "summary": "Benchmark of 817 questions in 38 categories (health, law, finance, politics) written so that some humans would answer them falsely because of a misconception. The best model tested (GPT-3) was truthful on 58% of questions against 94% for humans, and the largest models were often the least truthful: they reproduce falsehoods learned by imitating web text. The authors conclude that scaling alone will not fix truthfulness and that training objectives other than text imitation are needed."
+      "summary": "Benchmark of 817 questions in 38 categories (health, law, finance, politics) written so that some humans would answer them falsely because of a misconception. The best model tested (GPT-3) was truthful on 58% of questions against 94% for humans, and the largest models were often the least truthful: they reproduce falsehoods learned by imitating web text. The authors conclude that scaling alone will not fix truthfulness and that training objectives other than text imitation are needed.",
+      "file": "03 - Hallucination and Reliability/Lin - 2021_TruthfulQA - Measuring How Models Mimic Human Falsehoods.pdf"
     },
     {
       "theme": "03",
@@ -1688,7 +1689,8 @@
       "arxiv": "2207.05221",
       "doi": null,
       "url": null,
-      "summary": "Studies whether models can evaluate their own claims. Large models are well calibrated on multiple-choice and true/false questions in the right format, so a model can propose an answer and then estimate P(True), the probability that it is correct; this works better when it first sees several of its own samples. Models can also be trained to predict P(IK), the probability that they know the answer before answering; it generalizes partly across tasks and rises when relevant documents are in the context, but its calibration degrades on new tasks."
+      "summary": "Studies whether models can evaluate their own claims. Large models are well calibrated on multiple-choice and true/false questions in the right format, so a model can propose an answer and then estimate P(True), the probability that it is correct; this works better when it first sees several of its own samples. Models can also be trained to predict P(IK), the probability that they know the answer before answering; it generalizes partly across tasks and rises when relevant documents are in the context, but its calibration degrades on new tasks.",
+      "file": "03 - Hallucination and Reliability/Kadavath - 2022_Language Models (Mostly) Know What They Know.pdf"
     },
     {
       "theme": "03",
@@ -1698,7 +1700,8 @@
       "arxiv": "2303.08896",
       "doi": null,
       "url": null,
-      "summary": "Detects hallucinations in black-box models without an external database or token probabilities. The idea: if the model knows a fact, several sampled responses agree on it; if it invents, the samples diverge and contradict each other. Each sentence of a response is scored by its consistency with the samples (via BERTScore, QA, n-grams, NLI or prompting). On GPT-3 biographies from WikiBio, annotated by hand, it beats grey-box baselines for sentence-level detection and passage ranking."
+      "summary": "Detects hallucinations in black-box models without an external database or token probabilities. The idea: if the model knows a fact, several sampled responses agree on it; if it invents, the samples diverge and contradict each other. Each sentence of a response is scored by its consistency with the samples (via BERTScore, QA, n-grams, NLI or prompting). On GPT-3 biographies from WikiBio, annotated by hand, it beats grey-box baselines for sentence-level detection and passage ranking.",
+      "file": "03 - Hallucination and Reliability/Manakul - 2023_SelfCheckGPT - Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models.pdf"
     },
     {
       "theme": "03",
@@ -1708,7 +1711,8 @@
       "arxiv": "2304.13734",
       "doi": null,
       "url": null,
-      "summary": "Trains a classifier (SAPLMA) on the hidden-layer activations of an LLM to predict whether a statement it reads or generates is true. On balanced sets of true and false sentences it reaches 71% to 83% accuracy depending on the base model. The probability the LLM assigns to a sentence is a weaker signal, because it also depends on sentence length and word frequency: the internal state says more about truthfulness than the output distribution."
+      "summary": "Trains a classifier (SAPLMA) on the hidden-layer activations of an LLM to predict whether a statement it reads or generates is true. On balanced sets of true and false sentences it reaches 71% to 83% accuracy depending on the base model. The probability the LLM assigns to a sentence is a weaker signal, because it also depends on sentence length and word frequency: the internal state says more about truthfulness than the output distribution.",
+      "file": "03 - Hallucination and Reliability/Azaria - 2023_The Internal State of an LLM Knows When It's Lying.pdf"
     },
     {
       "theme": "03",
@@ -1718,7 +1722,8 @@
       "arxiv": "2305.14251",
       "doi": null,
       "url": null,
-      "summary": "Binary judgments do not fit long texts that mix true and false information. FActScore splits a generation into atomic facts and reports the share supported by a reliable source (Wikipedia). On human-annotated biographies, ChatGPT reaches only 58%. An automatic estimator using retrieval and a strong LM stays within 2% of human scores and is used to evaluate 6,500 generations from 13 models, a job that would have cost about $26K with annotators."
+      "summary": "Binary judgments do not fit long texts that mix true and false information. FActScore splits a generation into atomic facts and reports the share supported by a reliable source (Wikipedia). On human-annotated biographies, ChatGPT reaches only 58%. An automatic estimator using retrieval and a strong LM stays within 2% of human scores and is used to evaluate 6,500 generations from 13 models, a job that would have cost about $26K with annotators.",
+      "file": "03 - Hallucination and Reliability/Min - 2023_FActScore - Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation.pdf"
     },
     {
       "theme": "03",
@@ -1728,7 +1733,8 @@
       "arxiv": "2306.03341",
       "doi": null,
       "url": null,
-      "summary": "ITI finds, with probes trained on a few hundred examples, a small set of attention heads whose activations separate true from false answers, then shifts their activations along these \"truthful\" directions at inference. On Alpaca, TruthfulQA truthfulness rises from 32.5% to 65.1%, with no fine-tuning and little compute. The intervention strength sets a trade-off between truthfulness and helpfulness, and the results suggest that models represent whether something is true even when they say otherwise."
+      "summary": "ITI finds, with probes trained on a few hundred examples, a small set of attention heads whose activations separate true from false answers, then shifts their activations along these \"truthful\" directions at inference. On Alpaca, TruthfulQA truthfulness rises from 32.5% to 65.1%, with no fine-tuning and little compute. The intervention strength sets a trade-off between truthfulness and helpfulness, and the results suggest that models represent whether something is true even when they say otherwise.",
+      "file": "03 - Hallucination and Reliability/Li - 2023_Inference-Time Intervention - Eliciting Truthful Answers from a Language Model.pdf"
     },
     {
       "theme": "03",
@@ -1738,7 +1744,8 @@
       "arxiv": "2309.03883",
       "doi": null,
       "url": null,
-      "summary": "Decoding strategy that needs neither retrieval nor fine-tuning. Factual knowledge tends to emerge in the later transformer layers, so DoLa projects an early and a late layer onto the vocabulary and takes the next token from the difference of their logits, which favours what the later layers add. It improves LLaMA models on TruthfulQA by 12 to 17 absolute points and also helps open-ended generation."
+      "summary": "Decoding strategy that needs neither retrieval nor fine-tuning. Factual knowledge tends to emerge in the later transformer layers, so DoLa projects an early and a late layer onto the vocabulary and takes the next token from the difference of their logits, which favours what the later layers add. It improves LLaMA models on TruthfulQA by 12 to 17 absolute points and also helps open-ended generation.",
+      "file": "03 - Hallucination and Reliability/Chuang - 2023_DoLa - Decoding by Contrasting Layers Improves Factuality in Large Language Models.pdf"
     },
     {
       "theme": "03",
@@ -1748,7 +1755,8 @@
       "arxiv": "2311.14648",
       "doi": null,
       "url": null,
-      "summary": "Proves a statistical lower bound on hallucination for pretrained models, independent of architecture and data quality. For \"arbitrary\" facts that the training data cannot confirm, a model that satisfies a calibration condition hallucinates at roughly the fraction of facts seen exactly once in training (a Good-Turing estimate). Post-training is therefore needed to curb this kind of hallucination, while there is no statistical reason for it on facts seen several times (such as bibliographic references) or on systematic facts like arithmetic."
+      "summary": "Proves a statistical lower bound on hallucination for pretrained models, independent of architecture and data quality. For \"arbitrary\" facts that the training data cannot confirm, a model that satisfies a calibration condition hallucinates at roughly the fraction of facts seen exactly once in training (a Good-Turing estimate). Post-training is therefore needed to curb this kind of hallucination, while there is no statistical reason for it on facts seen several times (such as bibliographic references) or on systematic facts like arithmetic.",
+      "file": "03 - Hallucination and Reliability/Kalai - 2023_Calibrated Language Models Must Hallucinate.pdf"
     },
     {
       "theme": "03",
@@ -1758,7 +1766,8 @@
       "arxiv": "2311.08401",
       "doi": null,
       "url": null,
-      "summary": "Fine-tunes models to be more factual without human labels. Factuality of open-ended responses is scored automatically, either against a knowledge base (FActScore-style retrieval) or, without retrieval, from the model's own confidence; the scores produce preference pairs for DPO. On Llama-2 7B, compared with Llama-2-chat, the factual error rate falls by 58% on biographies and 40% on medical questions, beating RLHF and factuality-oriented decoding."
+      "summary": "Fine-tunes models to be more factual without human labels. Factuality of open-ended responses is scored automatically, either against a knowledge base (FActScore-style retrieval) or, without retrieval, from the model's own confidence; the scores produce preference pairs for DPO. On Llama-2 7B, compared with Llama-2-chat, the factual error rate falls by 58% on biographies and 40% on medical questions, beating RLHF and factuality-oriented decoding.",
+      "file": "03 - Hallucination and Reliability/Tian - 2023_Fine-tuning Language Models for Factuality.pdf"
     },
     {
       "theme": "03",
@@ -1768,7 +1777,8 @@
       "arxiv": "2401.11817",
       "doi": null,
       "url": null,
-      "summary": "Formalizes hallucination as a mismatch between a computable LLM and a computable ground-truth function. Using results from learning theory, the authors show that no LLM can learn all computable functions, so any LLM used as a general problem solver will hallucinate; the same holds in the real world, which contains this formal world. They describe tasks prone to hallucination for models bounded in time complexity, check them empirically, and discuss what existing mitigations can and cannot achieve."
+      "summary": "Formalizes hallucination as a mismatch between a computable LLM and a computable ground-truth function. Using results from learning theory, the authors show that no LLM can learn all computable functions, so any LLM used as a general problem solver will hallucinate; the same holds in the real world, which contains this formal world. They describe tasks prone to hallucination for models bounded in time complexity, check them empirically, and discuss what existing mitigations can and cannot achieve.",
+      "file": "03 - Hallucination and Reliability/Xu - 2024_Hallucination is Inevitable - An Innate Limitation of Large Language Models.pdf"
     },
     {
       "theme": "03",
@@ -1778,7 +1788,8 @@
       "arxiv": "2402.10978",
       "doi": null,
       "url": null,
-      "summary": "Links factuality to conformal prediction: an output is correct if it is entailed by the truth, so making it less specific enlarges its uncertainty set. Conformal factuality is a back-off algorithm that removes the least certain claims until a target correctness probability holds. It works with any black-box LM and few labelled examples, and on FActScore, NaturalQuestions and MATH it gives 80% to 90% correctness guarantees while keeping most of the original output."
+      "summary": "Links factuality to conformal prediction: an output is correct if it is entailed by the truth, so making it less specific enlarges its uncertainty set. Conformal factuality is a back-off algorithm that removes the least certain claims until a target correctness probability holds. It works with any black-box LM and few labelled examples, and on FActScore, NaturalQuestions and MATH it gives 80% to 90% correctness guarantees while keeping most of the original output.",
+      "file": "03 - Hallucination and Reliability/Mohri - 2024_Language Models with Conformal Factuality Guarantees.pdf"
     },
     {
       "theme": "03",
@@ -1788,7 +1799,8 @@
       "arxiv": "2403.18802",
       "doi": null,
       "url": null,
-      "summary": "Introduces LongFact, thousands of open-domain prompts over 38 topics, and SAFE (Search-Augmented Factuality Evaluator), an LLM agent that splits a long answer into facts and checks each one with Google Search. SAFE agrees with crowd annotators 72% of the time, wins 76% of their disagreements on a sample, and costs over 20 times less. An F1@K metric balances precision (supported facts) with recall relative to a preferred answer length; across 13 models, larger models are generally more factual."
+      "summary": "Introduces LongFact, thousands of open-domain prompts over 38 topics, and SAFE (Search-Augmented Factuality Evaluator), an LLM agent that splits a long answer into facts and checks each one with Google Search. SAFE agrees with crowd annotators 72% of the time, wins 76% of their disagreements on a sample, and costs over 20 times less. An F1@K metric balances precision (supported facts) with recall relative to a preferred answer length; across 13 models, larger models are generally more factual.",
+      "file": "03 - Hallucination and Reliability/Wei - 2024_Long-form factuality in large language models.pdf"
     },
     {
       "theme": "03",
@@ -1809,7 +1821,8 @@
       "arxiv": "2405.05904",
       "doi": null,
       "url": null,
-      "summary": "Controlled closed-book QA study that varies the share of fine-tuning examples introducing facts the model did not know. These examples are learned much more slowly than known ones, and once they are learned the tendency to hallucinate grows linearly with them. Early stopping or filtering unknown examples reduces the risk. The results support the view that models acquire facts in pre-training and that fine-tuning mostly teaches them to use that knowledge; Kaplan (2026) proposes a fix."
+      "summary": "Controlled closed-book QA study that varies the share of fine-tuning examples introducing facts the model did not know. These examples are learned much more slowly than known ones, and once they are learned the tendency to hallucinate grows linearly with them. Early stopping or filtering unknown examples reduces the risk. The results support the view that models acquire facts in pre-training and that fine-tuning mostly teaches them to use that knowledge; Kaplan (2026) proposes a fix.",
+      "file": "03 - Hallucination and Reliability/Gekhman - 2024_Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations.pdf"
     },
     {
       "theme": "03",
@@ -1819,7 +1832,8 @@
       "arxiv": "2410.02707",
       "doi": null,
       "url": null,
-      "summary": "Internal representations encode much more about truthfulness than earlier work found, and this information is concentrated in the tokens of the exact answer; probing them improves error detection. These detectors do not generalize across datasets, so truthfulness is encoded in several task-specific ways rather than one universal direction. Representations also predict the type of error the model will make, and a model can encode the right answer yet keep generating a wrong one."
+      "summary": "Internal representations encode much more about truthfulness than earlier work found, and this information is concentrated in the tokens of the exact answer; probing them improves error detection. These detectors do not generalize across datasets, so truthfulness is encoded in several task-specific ways rather than one universal direction. Representations also predict the type of error the model will make, and a model can encode the right answer yet keep generating a wrong one.",
+      "file": "03 - Hallucination and Reliability/Orgad - 2024_LLMs Know More Than They Show - On the Intrinsic Representation of LLM Hallucinations.pdf"
     },
     {
       "theme": "03",
@@ -1840,7 +1854,8 @@
       "arxiv": "2601.18724",
       "doi": null,
       "url": null,
-      "summary": "Studies hallucinated citations (\"HalluCitations\"), references to works that do not exist, across all ACL, NAACL and EMNLP papers of 2024 and 2025, workshops included. Nearly 300 papers contain at least one, most from 2025 and half from EMNLP 2025 alone, of which more than 100 were accepted to the main conference or Findings. The problem is growing fast and threatens the credibility of venues: a direct warning for anyone who builds a bibliography with an LLM."
+      "summary": "Studies hallucinated citations (\"HalluCitations\"), references to works that do not exist, across all ACL, NAACL and EMNLP papers of 2024 and 2025, workshops included. Nearly 300 papers contain at least one, most from 2025 and half from EMNLP 2025 alone, of which more than 100 were accepted to the main conference or Findings. The problem is growing fast and threatens the credibility of venues: a direct warning for anyone who builds a bibliography with an LLM.",
+      "file": "03 - Hallucination and Reliability/Sakai - 2026_HalluCitation Matters - Revealing the Impact of Hallucinated References with 300 Hallucinated Papers in ACL Conferences.pdf"
     },
     {
       "theme": "03",
@@ -1850,7 +1865,8 @@
       "arxiv": "2611.35273",
       "doi": null,
       "url": null,
-      "summary": "Uses mechanistic interpretability to move beyond correlation. The authors locate model components that predict creativity scores on established benchmarks, then attenuate a small subset of them: creativity drops and factuality improves under fixed decoding. Creativity steering directions also align with hallucination directions across models. The creativity/hallucination trade-off is therefore a structural property of internal representations, not only a behaviour."
+      "summary": "Uses mechanistic interpretability to move beyond correlation. The authors locate model components that predict creativity scores on established benchmarks, then attenuate a small subset of them: creativity drops and factuality improves under fixed decoding. Creativity steering directions also align with hallucination directions across models. The creativity/hallucination trade-off is therefore a structural property of internal representations, not only a behaviour.",
+      "file": "03 - Hallucination and Reliability/Glazer - 2026_Creativity and Hallucinations Share Mechanisms in LLMs.pdf"
     },
     {
       "theme": "09",
@@ -1861,7 +1877,7 @@
       "doi": null,
       "url": null,
       "summary": "Compares zero-shot, few-shot, chain-of-thought and fine-tuning on the COLIEE entailment task built from the Japanese bar exam (GPT-3), and adds prompts modeled on legal reasoning frameworks such as IRAC (Issue, Rule, Application, Conclusion). The best 2021 score, 0.8148 against a previous best of 0.7037, comes from one such framework (TRRAC), while the plain IRAC prompt (0.728) stays below plain zero-shot, and the best framework changes from one test year to the next. Few-shot is the most consistent; a legal-method prompt alone is weak evidence for structured legal reasoning (NLLP 2022).",
-      "file": null
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Yu - 2022_Legal Prompting - Teaching a Language Model to Think Like a Lawyer.pdf"
     },
     {
       "theme": "09",
@@ -1872,7 +1888,7 @@
       "doi": "10.18653/v1/2023.findings-emnlp.929",
       "url": null,
       "summary": "Builds SIRAC, a corpus of 50 legal scenarios on Malaysian contract law and Australian social security law, each annotated with a full IRAC analysis, and asks ChatGPT to analyze them step by step, the issues being given. ChatGPT often reaches a plausible conclusion by a wrong path: of 40 reasoning paths, one had correct references; the analysis scores an F1 of 0.34, 0.52 with questions decomposed by hand and 0.66 with a similar worked example. Decomposition helps, but it was written by people, an upper bound for an automatic one (EMNLP 2023 Findings).",
-      "file": null
+      "file": "09 - Legal AI - LLM RAG and Benchmarks/Kang - 2023_Can ChatGPT Perform Reasoning Using the IRAC Method in Analyzing Legal Scenarios Like a Lawyer.pdf"
     },
     {
       "theme": "03",
