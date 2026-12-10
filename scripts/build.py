@@ -112,6 +112,11 @@ def index_page(rows, local):
             "`python3 scripts/build.py` regenerates this README and the `themes/` pages. "
             "Run locally next to the PDFs, it also writes a local view whose tables link to the PDF when it is present "
             "and to arXiv or the DOI otherwise. PDFs are not part of this repository.", "",
+            "`python3 scripts/add_papers.py --theme NN file.pdf ...` files PDFs dropped at the root: it reads the "
+            "arXiv ID on page 1, takes the title, first author and year from arXiv, renames and moves the PDF into "
+            "the theme folder and adds an entry whose summary is left to write. Without `--theme` it only lists "
+            "what it would add. `--download` takes arXiv IDs or URLs instead of local files, and `--fetch-missing` "
+            "downloads the PDF of every paper that has an arXiv ID but no local copy.", "",
             "`python3 scripts/check_metadata.py` reads the PDFs (it needs `pdftotext` from poppler) and lists papers "
             "with no online link, a year that differs from the first arXiv submission, or a first author that does "
             "not appear on page 1.", "",
