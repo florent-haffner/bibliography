@@ -5,8 +5,9 @@ For each PDF it reads the arXiv ID printed on page 1 (or takes --arxiv), fetches
 first author and first submission year from the arXiv API, renames the file to
 "<Surname> - <Year>_<Title>.pdf", moves it into the theme folder and appends an entry with
 an empty summary to data/bibliography.json. With --download it first fetches the PDFs from
-arXiv to the root, then files them the same way. It does not write summaries: fill them in,
-then run scripts/build.py and scripts/check_metadata.py.
+arXiv to the root, then files them the same way. Whenever it changes the bibliography it runs
+scripts/build.py, so the local view links to the new PDFs. It does not write summaries: fill
+them in, then run scripts/build.py and scripts/check_metadata.py.
 
 --fetch-missing works on papers already in the bibliography: every paper with an arXiv ID
 and no local PDF is downloaded into its theme folder, named from its own entry, and its
@@ -56,6 +57,11 @@ def fetch_pdf(arxiv_id):
     return pdf
 
 
+def rebuild():
+    """Regenerate README, themes/ and the local view (links to the local PDFs)."""
+    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build.py")], check=True)
+
+
 def fetch_missing(data):
     """Download the PDF of every paper with an arXiv ID and no local file, and record it."""
     missing = [p for p in data["papers"]
@@ -69,6 +75,8 @@ def fetch_missing(data):
         save_json(data)
         print(f"[{i}/{len(missing)}] {rel}")
     print(f"{len(missing)} PDF(s) downloaded." if missing else "Every paper with an arXiv ID has its PDF.")
+    if missing:
+        rebuild()
 
 
 def download(ref):
@@ -184,8 +192,9 @@ def main():
 
     if added:
         save_json(data)
+        rebuild()
         print(f"{added} paper(s) added to theme {args.theme} with an empty summary: write the summaries, "
-              "then run scripts/build.py and scripts/check_metadata.py.")
+              "then run scripts/build.py again and scripts/check_metadata.py.")
     elif not folder:
         print("Nothing changed: pass --theme NN and the PDFs to file them.")
 
