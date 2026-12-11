@@ -35,7 +35,7 @@ Click a title to read its summary.
 | 2025 | Behrouz | [Nested Learning: The Illusion of Deep Learning Architectures](#behrouz-2025) | [arXiv](https://arxiv.org/abs/2512.24695) |
 | 2025 | DeepSeek-AI | [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](#deepseek-ai-2025) | [arXiv](https://arxiv.org/abs/2501.12948) |
 | 2025 | Project Apertus | [Apertus: Democratizing Open and Compliant LLMs for Global Language Environments](#project-apertus-2025) | [arXiv](https://arxiv.org/abs/2509.14233) |
-| 2025 | Qwen Team | [Qwen3 Technical Report](#qwen-team-2025) | [arXiv](https://arxiv.org/abs/2505.09388) |
+| 2025 | Yang | [Qwen3 Technical Report](#yang-2025) | [arXiv](https://arxiv.org/abs/2505.09388) |
 | 2025 | Zhang | [Mixture of Experts in Large Language Models](#zhang-2025) | [arXiv](https://arxiv.org/abs/2507.11181) |
 | 2026 | Panferov | [LLM Family Expansion via Distillation and Quantization](#panferov-2026) | [arXiv](https://arxiv.org/abs/2605.29128) |
 
@@ -209,9 +209,9 @@ Technical report of Apertus, fully open LLMs (8B and 70B) from the Swiss AI init
 
 ---
 
-<a id="qwen-team-2025"></a>
+<a id="yang-2025"></a>
 
-### Qwen Team (2025): Qwen3 Technical Report
+### Yang (2025): Qwen3 Technical Report
 
 **Links:** [arXiv](https://arxiv.org/abs/2505.09388)
 

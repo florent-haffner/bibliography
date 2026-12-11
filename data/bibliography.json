@@ -308,14 +308,14 @@
     },
     {
       "theme": "01",
-      "first_author": "Qwen Team",
+      "first_author": "Yang",
       "year": 2025,
       "title": "Qwen3 Technical Report",
       "arxiv": "2505.09388",
       "doi": null,
       "url": null,
       "summary": "Technical report of Qwen3, dense and MoE models from 0.6B to 235B parameters. A single model integrates a thinking mode for multi-step reasoning and a non-thinking mode for fast answers, with a thinking budget to trade latency for quality. Knowledge from the flagship models is distilled into the small ones, and language coverage grows from 29 to 119 languages and dialects.",
-      "file": "01 - LLM Foundations and Model Families/Qwen Team - 2025_Qwen3 Technical Report.pdf"
+      "file": "01 - LLM Foundations and Model Families/Yang - 2025_Qwen3 Technical Report.pdf"
     },
     {
       "theme": "01",
