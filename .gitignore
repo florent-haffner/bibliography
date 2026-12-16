@@ -6,3 +6,6 @@ Index - local.md
 .DS_Store
 __pycache__/
 .idea/
+
+# Local material (ideas, drafts, private notes): never published
+/notes/
